@@ -1,0 +1,24 @@
+#!/bin/bash
+# ❌✅
+echo "42sh tester"
+
+passed=0
+tests=0
+
+files="tests/basic tests/builtins tests/pipes tests/redirections"
+for file in $files; do
+    echo "------------ $file"
+    while IFS= read -r line; do
+        ((tests++))
+        echo -e "- $line" ❌
+        OUTPUT=$(echo -e "$line" | bash --posix 2>/dev/null)
+        OUTPUTERR=$(echo -e $line | bash --posix 2>&1 >/dev/null)
+        EXITCODE=$(echo $?)
+        echo output: $OUTPUT
+        echo outputerr: $OUTPUTERR
+        echo exitcode: $EXITCODE 
+
+    done < "$file"
+done
+
+echo "tests $passed / $tests passed"
