@@ -2,3 +2,149 @@ echo salut
 echo ab cd ef
 echo
 echo -nnnk lourd
+echoSalut
+echo-nSalut
+echo ca va
+echo        ca         va    k
+echo "          " | cat -e
+ ""''echo hola""'''' que""'' tal""''
+echo -p
+echo --------n
+echo $? | echo $? | echo $?
+echo $?$
+echo $?
+echo $UID
+echo $HOME9
+echo $9HOME
+echo $HOME%
+echo $PWD$HOME
+echo Le path de mon HOME est $HOME
+echo $USER$var\$USER$USER\$USERtest$USER
+echo $hola*
+echo -nnnn $hola
+echo > <
+echo | |
+EechoE
+.echo.
+>echo>
+<echo<
+>>echo>>
+|echo|
+|echo -n hola
+echo *
+echo '*'
+echo D*
+echo *Z
+echo *t hola
+echo S*
+echo hola*hola *
+echo $hola*
+echo $HOME*
+echo $""
+echo "$"""
+echo '$'''
+echo $"HOME"
+echo $''HOME"
+echo $''HHOME
+echo $""HOME
+echo $"$HO"ME
+echo '$HO'ME
+echo "$HO""ME"
+echo '$HO''ME'
+echo "'$HO''ME'"
+echo ""$HOME
+echo "" $HOME
+echo ''$HOME
+echo '' $HOME
+echo $"HO""ME"
+echo $'HO''ME'
+echo $'HOME'
+echo "$"HOME
+echo $=HOME
+echo $"HOLA"
+echo $'HOLA'
+echo $DONTEXIST Hola
+echo "hola"
+echo 'hola'
+echo ''hola''
+echo ''h'o'la''
+echo "''h'o'la''"
+echo "'"h'o'la"'"
+echo"'hola'"
+echo "'hola'"
+echo '"hola"'
+echo '''ho"''''l"a'''
+echo hola""""""""""""
+echo hola"''''''''''"
+echo hola''''''''''''
+echo hola'""""""""""'
+e"cho hola"
+e'cho hola'
+echo "hola     " | cat -e
+echo ""hola
+echo "" hola
+echo ""             hola
+echo ""hola
+echo "" hola
+echo hola""bonjour
+"e"'c'ho 'b'"o"nj"o"'u'r
+""e"'c'ho 'b'"o"nj"o"'u'r"
+echo "$DONTEXIST"Makefile
+echo "$DONTEXIST""Makefile"
+echo "$DONTEXIST" "Makefile"
+$?
+$?$?
+?$HOME
+$
+$HOME
+$HOMEdskjhfkdshfsd
+"$HOMEdskjhfkdshfsd"
+'$HOMEdskjhfkdshfsd'
+$DONTEXIST
+$LESS$VAR
+exit
+exit exit
+exit hola
+exit hola que tal
+exit 42
+exit 000042
+exit 666
+exit 666 666
+exit -666 666
+exit hola 666
+exit 666 666 666 666
+exit 666 hola 666
+exit hola 666 666
+exit 259
+exit -4
+exit -42
+exit -0000042
+exit -259
+exit -666
+exit +666
+exit 0
+exit +0
+exit -0
+exit +42
+exit -69 -96
+exit --666
+exit ++++666
+exit ++++++0
+exit ------0
+exit "666"
+exit '666'
+exit '-666'
+exit '+666'
+exit '----666'
+exit '++++666'
+exit '6'66
+exit '2'66'32'
+exit "'666'"
+exit '"666"'
+exit '666'"666"666
+exit +'666'"666"666
+exit -'666'"666"666
+exit 9223372036854775807
+exit 9223372036854775808
+exit -9223372036854775808
+exit -9223372036854775809

@@ -99,7 +99,7 @@ run_tests()
 # PROGRAM
 
 if [ $# -eq 0 ]; then
-    files="basic builtins pipes redirections syntax"
+    files="basic echo pipes redirections syntax"
 elif [ $# -eq 1 ] && [ "$1" == "help" ]; then
     echo "run all tests: ./checker"
     echo "run some particular tests: ./checker [testfile1] [testfile2] ..."
