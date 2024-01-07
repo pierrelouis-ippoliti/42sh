@@ -115,5 +115,6 @@ if [ $tests -eq 0 ]; then
     exit 0
 fi
 
-percentage=$(echo "scale=2; $passed / $tests * 100" | bc)
-echo -e $BOLD "$percentage% tests passed ($passed / $tests)." $END
+percentage=$(echo "scale=4; $passed / $tests * 100" | bc)
+formatted_percentage=$(printf "%.2f" $percentage)
+echo -e $BOLD "$formatted_percentage% tests passed ($passed / $tests)." $END

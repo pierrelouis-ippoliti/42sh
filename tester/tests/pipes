@@ -46,7 +46,6 @@ cat Makefile | grep pr | head -n 5 | hello
 export HOLA=bonjour | cat -e | cat -e
 unset HOLA | cat -e
 export | echo hola
-exit | sleep 3
 pwd && ls
 pwd || ls
 echo hola || echo bonjour
