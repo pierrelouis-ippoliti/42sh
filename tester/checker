@@ -1,75 +1,119 @@
 #!/bin/bash
-# ❌✅
-echo "42sh tester"
 
-
-mkdir outfiles
-mkdir bash_outfiles
-mkdir bin_outfiles
-
+# PARAMS
 BIN="./minishell"
 REF="bash --posix"
+
+# variables
+BOLD="\e[1m"
+YELLOW="\033[0;33m"
+GREY="\033[38;5;244m"
+PURPLE="\033[0;35m"
+BLUE="\033[0;36m"
+RED="\e[0;31m"
+END="\033[0m"
 passed=0
 tests=0
 
-PRT=$(echo -e "\nexit\n" | $BIN | tail -n 2| head -n 1 | sed "s/\x1B\[[0-9;]\{1,\}[A-Za-z]//g" | sed 's/exit$//')
-echo prompt: "'"$PRT"'"
+# FUNCTIONS
 
+PRT=$(echo -e "\nexit\n" | $BIN | tail -n 2| head -n 1 | sed "s/\x1B\[[0-9;]\{1,\}[A-Za-z]//g" | sed 's/exit$//')
 REMOVE_COLORS="sed s/\x1B\[[0-9;]\{1,\}[A-Za-z]//g"
 REMOVE_EXIT="grep -v exit$"
 
-files="tests/basic tests/builtins tests/pipes tests/redirections"
-for file in $files; do
-    echo "------------ $file"
-    while IFS= read -r line; do
-        ((tests++))
+execute_tests()
+{
+    rm -rf outfiles/*
+    rm -rf bash_outfiles/*
+    BASH_OUTPUT=$(echo -e "$line" | $REF 2>/dev/null)
+    BASH_OUTPUTERR=$(echo -e $line | $REF 2>&1 >/dev/null)
+    BASH_EXITCODE=$(echo $?)
+    BASH_OUTFILES=$(cp outfiles/* bash_outfiles &>/dev/null)
 
-        rm -rf outfiles/*
-        rm -rf bash_outfiles/*
-        BASH_OUTPUT=$(echo -e "$line" | $REF 2>/dev/null)
-        BASH_OUTPUTERR=$(echo -e $line | $REF 2>&1 >/dev/null)
-        BASH_EXITCODE=$(echo $?)
-        BASH_OUTFILES=$(cp outfiles/* bash_outfiles &>/dev/null)
+    rm -rf outfiles/*
+    rm -rf bin_outfiles/*
+    BIN_OUTPUT=$(echo -e "$line" | $BIN 2>/dev/null | $REMOVE_COLORS | grep -vF "$PRT" | $REMOVE_EXIT)
+    BIN_OUTPUTERR=$(echo -e $line | $BIN 2>&1 >/dev/null)
+    BIN_EXITCODE=$(echo -e "$BIN\n$line\necho \$?\nexit" | bash 2> /dev/null | $REMOVE_COLORS | grep -vF "$PRT" | $REMOVE_EXIT | tail -n 1)
+    BIN_OUTFILES=$(cp outfiles/* bin_outfiles &>/dev/null)
 
-        rm -rf outfiles/*
-        rm -rf bin_outfiles/*
-        BIN_OUTPUT=$(echo -e "$line" | $BIN 2>/dev/null | $REMOVE_COLORS | grep -vF "$PRT" | $REMOVE_EXIT)
-        BIN_OUTPUTERR=$(echo -e $line | $BIN 2>&1 >/dev/null)
-        BIN_EXITCODE=$(echo -e "$BIN\n$line\necho \$?\nexit" | bash 2> /dev/null | $REMOVE_COLORS | grep -vF "$PRT" | $REMOVE_EXIT | tail -n 1)
-        BIN_OUTFILES=$(cp outfiles/* bin_outfiles &>/dev/null)
+    OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
+}
 
-        OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
-        if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT" && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
-			echo -ne ✅
-            echo -e " $line"
-            ((passed++))
-        else
-            echo -ne ❌
-            echo -e " $line"
+print_test_result()
+{
+    if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT" && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
+		echo -ne ✅
+        echo -e $GREY " $line" $END
+        ((passed++))
+    else
+        echo -ne ❌
+        echo -e $GREY " $line" $END
             
-            if [[ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]]; then
-                echo bash output:
-                echo $BASH_OUTPUT
-                echo output:
-                echo $BIN_OUTPUT
-            fi
+        if [[ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]]; then
+            echo bash output:
+            echo $BASH_OUTPUT
+            echo output:
+            echo $BIN_OUTPUT
+        fi
             
-            if [[ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]]; then
-                echo bash exitcode: $BASH_EXITCODE 
-                echo exitcode: $BIN_EXITCODE
-            fi
+        if [[ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]]; then
+            echo bash exitcode: $BASH_EXITCODE 
+            echo exitcode: $BIN_EXITCODE
+        fi
             
-            if [[ $OUTFILES_DIFF ]]; then
-                echo $OUTFILES_DIFF
-            fi
+        if [[ $OUTFILES_DIFF ]]; then
+            echo $OUTFILES_DIFF
+        fi
 #            echo bash outputerr: $BASH_OUTPUTERR
 #            echo outputerr: $BIN_OUTPUTERR
+    fi
+}
+
+run_tests()
+{
+    mkdir outfiles
+    mkdir bash_outfiles
+    mkdir bin_outfiles
+
+    for file in $files; do
+        if [ -r "tests/$file" ] && [ -s "tests/$file" ]; then
+            echo -e $RED $BOLD " ------------ $file" $END
+            while IFS= read -r line; do
+                ((tests++))
+                execute_tests
+                print_test_result
+            done < "tests/$file"
+        else
+            if [ -r "tests/$file" ]; then
+                echo "$file test unkown"
+            fi
         fi
-    done < "$file"
-done
+    done
 
-rm -rf outfiles
-rm -rf bash_outfiles
-rm -rf bin_outfiles
+    rm -rf outfiles
+    rm -rf bash_outfiles
+    rm -rf bin_outfiles
+}
 
-echo "tests $passed / $tests passed"
+# PROGRAM
+
+if [ $# -eq 0 ]; then
+    files="basic builtins pipes redirections syntax"
+elif [ $# -eq 1 ] && [ "$1" == "help" ]; then
+    echo "run all tests: ./checker"
+    echo "run some particular tests: ./checker [testfile1] [testfile2] ..."
+    exit 0
+else
+    files="$@"
+fi
+
+run_tests
+
+
+if [ $tests -eq 0 ]; then
+    exit 0
+fi
+
+percentage=$(echo "scale=2; $passed / $tests * 100" | bc)
+echo -e $BOLD "$percentage% tests passed ($passed / $tests)." $END

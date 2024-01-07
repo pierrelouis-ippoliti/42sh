@@ -1,0 +1,3 @@
+cat checker | grep a
+cat checker | grep a | grep b
+echo coucou | wc -l
