@@ -1,6 +1,8 @@
 salut
 echo salut
 echo bonjour les amis
+cat checker
+ls -la
 |
 >>>
 >>|||
