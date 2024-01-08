@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # PARAMS
-BIN="./tests/42shdumb"
+BIN="./binaries/42shdumb"
 REF="bash --posix"
 
 # variables
