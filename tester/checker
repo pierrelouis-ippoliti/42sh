@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # PARAMS
-BIN="./minishell"
+BIN="./binaries/42shdumb"
 REF="bash --posix"
 
 # variables
@@ -21,7 +21,7 @@ PRT=$(echo -e "\nexit\n" | $BIN | tail -n 2| head -n 1 | sed "s/\x1B\[[0-9;]\{1,
 REMOVE_COLORS="sed s/\x1B\[[0-9;]\{1,\}[A-Za-z]//g"
 REMOVE_EXIT="grep -v exit$"
 
-execute_tests()
+execute_tests_prompt()
 {
     rm -rf outfiles/*
     rm -rf bash_outfiles/*
@@ -35,6 +35,27 @@ execute_tests()
     BIN_OUTPUT=$(echo -e "$line" | $BIN 2>/dev/null | $REMOVE_COLORS | grep -vF "$PRT" | $REMOVE_EXIT)
     BIN_OUTPUTERR=$(echo -e $line | $BIN 2>&1 >/dev/null)
     BIN_EXITCODE=$(echo -e "$BIN\n$line\necho \$?\nexit" | bash 2> /dev/null | $REMOVE_COLORS | grep -vF "$PRT" | $REMOVE_EXIT | tail -n 1)
+    BIN_OUTFILES=$(cp outfiles/* bin_outfiles &>/dev/null)
+
+    OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
+}
+
+execute_tests_string()
+{
+    rm -rf outfiles/*
+    rm -rf bash_outfiles/*
+    BASH_OUTPUT=$(echo -e "$line" | $REF 2>/dev/null)
+    BASH_OUTPUTERR=$(echo -e $line | $REF 2>&1 >/dev/null)
+    BASH_EXITCODE=$(echo $?)
+    BASH_OUTFILES=$(cp outfiles/* bash_outfiles &>/dev/null)
+
+    rm -rf outfiles/*
+    rm -rf bin_outfiles/*
+    BIN_OUTPUT=$($BIN -c "$line" 2>/dev/null)
+    BIN_OUTPUTERR=$($BIN -c "$line" 2>&1 >/dev/null)
+    $BIN -c "$line" 2>/dev/null
+    BIN_EXITCODE=$?
+
     BIN_OUTFILES=$(cp outfiles/* bin_outfiles &>/dev/null)
 
     OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
@@ -58,8 +79,8 @@ print_test_result()
         fi
             
         if [[ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]]; then
-            echo bash exitcode: $BASH_EXITCODE 
-            echo exitcode: $BIN_EXITCODE
+            echo bash exitcode: '"'$BASH_EXITCODE'"' 
+            echo exitcode: '"'$BIN_EXITCODE'"'
         fi
             
         if [[ $OUTFILES_DIFF ]]; then
@@ -81,7 +102,7 @@ run_tests()
             echo -e $RED $BOLD " ------------ $file" $END
             while IFS= read -r line; do
                 ((tests++))
-                execute_tests
+                execute_tests_string
                 print_test_result
             done < "tests/$file"
         else
