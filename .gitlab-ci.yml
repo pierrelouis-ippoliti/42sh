@@ -38,10 +38,7 @@ unit-test-job:   # This job runs in the test stage.
   script:
     apk add --no-cache --upgrade bash coreutils;
     apk info -L coreutils;
-    date +%s%N;
-    alias date='gdate';
-    gdate --version;
-    gdate +"%Y-%m-%d %H:%M:%S.%N";
+    date +%s.%N;
     bash tests/checker.sh
   artifacts:
     when: always
