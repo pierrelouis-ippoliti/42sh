@@ -1,6 +1,9 @@
 # define the sub directories
 SUBDIRS = ast \
-      parser
+      parser \
+      lexer \
+      io_backend \
+      err
 
 bin_PROGRAMS = 42sh
 
@@ -12,4 +15,7 @@ bin_PROGRAMS = 42sh
 
 42sh_LDADD =  \
        ast/libast.a \
-       parser/libparser.a
+       parser/libparser.a \
+       lexer/liblexer.a \
+       io_backend/libiobackend.a \
+       err/liberr.a
