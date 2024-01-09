@@ -2,13 +2,13 @@
 #!/bin/bash
 
 # PARAMS
-BIN="../src/42sh"
+BIN="src/42sh"
 REF="bash --posix"
 REPORT="report.xml"
 
 if [ ! -f $BIN ]; then
     echo "Binary not found"
-    ls ../src
+    ls src
     exit 1
 fi
 
