@@ -1,3 +1,8 @@
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
 #include "lexer.h"
 #include "../io_backend/io_backend.h"
 
