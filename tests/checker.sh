@@ -92,7 +92,7 @@ print_test_result()
             echo exitcode: '"'$BIN_EXITCODE'"'
         fi
             
-        if [ -s $OUTFILES_DIFF ]; then
+        if [ "$OUTFILES_DIFF" ]; then
             echo $OUTFILES_DIFF
         fi
 #            echo bash outputerr: $BASH_OUTPUTERR
@@ -120,7 +120,7 @@ log_test_result()
 			echo '    ' bash exitcode: '"'$BASH_EXITCODE'"'· >>$REPORT
 			echo '    ' exitcode: '"'$BIN_EXITCODE'"'        >>$REPORT
 		fi
- 		if [ -s $OUTFILES_DIFF ]; then
+ 		if [ "$OUTFILES_DIFF" ]; then
 			echo '    ' $OUTFILES_DIFF     >>$REPORT
 		fi
 		echo '  </failure>'           >>$REPORT
