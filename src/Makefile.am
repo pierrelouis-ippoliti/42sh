@@ -12,4 +12,5 @@ bin_PROGRAMS = 42sh
 
 42sh_LDADD =  \
        ast/libast.a \
-       parser/libparser.a
+       parser/libparser.a \
+	   lexer/liblexer.a
