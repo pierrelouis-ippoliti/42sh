@@ -1,31 +1,35 @@
 #ifndef IO_BACKEND_H
 #define IO_BACKEND_H
 
-struct io_backend *create_io(void);
+#include <stdio.h>
+
+struct io_backend *io_create(enum input_source input_source, const char *data);
 
 void free_io(struct io_backend *io);
 
 /*
  * Returns current character from io
  */
-char io_peek(struct io_backend *io);
+int io_peek(struct io_backend *io);
 
 /*
  * Returns next character from io
+    Returns -1 (EOF) if end of file
+    Returns 0 if error
  */
-char io_pop(struct io_backend *io);
+int io_pop(struct io_backend *io);
 
 enum input_source
 {
-    STDIN,
-    STRING,
-    FILE_INPUT
+    INPUT_STDIN,
+    INPUT_STRING,
+    INPUT_FILE
 };
 
 struct io_backend
 {
     FILE *file;
-    char curr_char; // do not use this variable, use io_peek
+    int curr_char; // do not use this variable, use io_peek
     enum input_source source;
 };
 
