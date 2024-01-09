@@ -2,7 +2,7 @@
 #!/bin/bash
 
 # PARAMS
-BIN="./binaries/42shdumb"
+BIN="../src/42sh"
 REF="bash --posix"
 
 # variables
