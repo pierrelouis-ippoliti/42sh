@@ -4,6 +4,12 @@
 # PARAMS
 BIN="../src/42sh"
 REF="bash --posix"
+REPORT="report.xml"
+
+if [ ! -f $BIN ]; then
+    echo "Binary not found"
+    exit 1
+fi
 
 # variables
 BOLD="\e[1m"
@@ -98,25 +104,25 @@ log_test_result()
 	nline=$(echo $nline | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g')
 	nline=$(echo $nline | sed 's/\\/\&#92;/g')
     if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT" && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
-		echo '<'testcase id\=\"$tests\" name\=\"$nline\" time=\"0.01\"'/>' >>test.xml
+		echo '<'testcase id\=\"$tests\" name\=\"$nline\" time=\"0.01\"'/>' >>$REPORT
 	else
-		echo '<'testcase id\=\"$tests\" name\=\"$nline\" time=\"0.01\"'>' >>test.xml
-		echo '  ' '<failure message="test failed" type="ERROR">' >>test.xml
+		echo '<'testcase id\=\"$tests\" name\=\"$nline\" time=\"0.01\"'>' >>$REPORT
+		echo '  ' '<failure message="test failed" type="ERROR">' >>$REPORT
 		if [[ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]]; then
-			echo '    ' bash output: >>test.xml
-			echo '    ' $BASH_OUTPUT >>test.xml
-			echo '    ' output:      >>test.xml
-			echo '    ' $BIN_OUTPUT  >>test.xml
+			echo '    ' bash output: >>$REPORT
+			echo '    ' $BASH_OUTPUT >>$REPORT
+			echo '    ' output:      >>$REPORT
+			echo '    ' $BIN_OUTPUT  >>$REPORT
 		fi 
  		if [[ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]]; then
-			echo '    ' bash exitcode: '"'$BASH_EXITCODE'"'· >>test.xml
-			echo '    ' exitcode: '"'$BIN_EXITCODE'"'        >>test.xml
+			echo '    ' bash exitcode: '"'$BASH_EXITCODE'"'· >>$REPORT
+			echo '    ' exitcode: '"'$BIN_EXITCODE'"'        >>$REPORT
 		fi
  		if [[ $OUTFILES_DIFF ]]; then
-			echo '    ' $OUTFILES_DIFF     >>test.xml
+			echo '    ' $OUTFILES_DIFF     >>$REPORT
 		fi
-		echo '  </failure>'           >>test.xml
-		echo '</testcase>'          >>test.xml
+		echo '  </failure>'           >>$REPORT
+		echo '</testcase>'          >>$REPORT
 	fi
 }
 
