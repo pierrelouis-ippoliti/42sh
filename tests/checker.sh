@@ -63,7 +63,7 @@ execute_tests_string()
     $BIN -c "$line" 2>/dev/null
     BIN_EXITCODE=$?
     
-    BIN_TIME=`date +"%s.%N - ${start}" | bc`
+    BIN_TIME=0`date +"%s.%N - ${start}" | bc`
 
     BIN_OUTFILES=$(cp outfiles/* bin_outfiles &>/dev/null)
 
