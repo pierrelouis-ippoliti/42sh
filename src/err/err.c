@@ -1,6 +1,5 @@
 #include "err.h"
 
-#include <execinfo.h>
 #include <stdio.h>
 
 void hlog(const char *msg, enum err_degree degree)
