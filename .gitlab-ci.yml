@@ -26,7 +26,7 @@ build-job:       # This job runs in the build stage, which runs first.
   script:
     apk --update upgrade && apk add autoconf automake make gcc g++; 
     autoreconf --install;
-    ./configure
+    ./configure;
     make -C src
   artifacts:
     when: always
