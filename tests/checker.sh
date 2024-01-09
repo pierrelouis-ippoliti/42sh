@@ -65,8 +65,6 @@ execute_tests_string()
     
     end=$(date +'%s.%N')
     BIN_TIME=$(echo "$end - $start" | bc -l | awk '{printf "%.6f", $1}')
-    echo $BIN_TIME
-
     BIN_OUTFILES=$(cp outfiles/* bin_outfiles &>/dev/null)
 
     OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
