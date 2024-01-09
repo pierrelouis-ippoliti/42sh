@@ -4,6 +4,6 @@
 #include "../ast/ast.h"
 #include "../lexer/lexer.h"
 
-struct ast *parse(struct lexer *lexer);
+// struct ast *parse(struct lexer *lexer);
 
 #endif

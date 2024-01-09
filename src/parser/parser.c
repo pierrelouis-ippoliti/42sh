@@ -76,11 +76,11 @@
  *    case_item = ['('] WORD { '|' WORD } ')' {'\n'} [compound_list] ;
 */
 
-struct ast *parse(struct lexer *lexer)
+/*struct ast *parse(struct lexer *lexer)
 {
     if (!lexer)
         return NULL;
-}
+}*/
 
 int tester(void)
 {
