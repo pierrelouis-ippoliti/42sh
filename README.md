@@ -1,4 +1,12 @@
 # 42sh
+## Autotools
+
+To build 42sh please do
+```bash
+autoreconf --install
+./configure
+```
+
 ## Tester
 To launch the tester, type : ./checker
 

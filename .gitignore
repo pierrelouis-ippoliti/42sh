@@ -2,7 +2,8 @@
 compile
 configure
 configure.status
-./Makefile
+Makefile
+config.status
 depcomp
 configure~
 install-sh
@@ -12,7 +13,6 @@ aclocal.m4
 autom4te.cache
 config.log
 depcomp
-install-sh
 missing
 Makefile.in
 *.o
