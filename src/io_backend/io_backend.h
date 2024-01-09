@@ -3,6 +3,20 @@
 
 #include <stdio.h>
 
+enum input_source
+{
+    INPUT_STDIN,
+    INPUT_STRING,
+    INPUT_FILE
+};
+
+struct io_backend
+{
+    FILE *file;
+    int curr_char; // do not use this variable, use io_peek
+    enum input_source source;
+};
+
 struct io_backend *io_create(enum input_source input_source, const char *data);
 
 void free_io(struct io_backend *io);
@@ -18,19 +32,5 @@ int io_peek(struct io_backend *io);
     Returns 0 if error
  */
 int io_pop(struct io_backend *io);
-
-enum input_source
-{
-    INPUT_STDIN,
-    INPUT_STRING,
-    INPUT_FILE
-};
-
-struct io_backend
-{
-    FILE *file;
-    int curr_char; // do not use this variable, use io_peek
-    enum input_source source;
-};
 
 #endif

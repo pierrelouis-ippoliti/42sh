@@ -2,17 +2,23 @@
 #include "io_backend.h"
 
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-char io_pop(struct io_backend *io)
+#include "../err/err.h"
+
+int io_pop(struct io_backend *io)
 {
     if (!io)
+        return 0;
+    if (!io->file)
         return 0;
     int c = fgetc(io->file);
     io->curr_char = c;
     return c;
 }
 
-char io_peek(struct io_backend *io)
+int io_peek(struct io_backend *io)
 {
     if (!io)
         return 0;
@@ -29,14 +35,18 @@ struct io_backend *io_create(enum input_source input_source, const char *data)
         io->file = stdin;
         break;
     case INPUT_STRING:
-        io->file = fmemopen(data, strlen(data), "r");
+        io->file = fmemopen((char *)data, strlen(data), "r");
         if (!io->file)
-            herror("TODO"); // TODO CREATE ERR HANDLER
+            hlog("Cannot fmemopen", ERROR);
         break;
     case INPUT_FILE:
         io->file = fopen(data, "r");
         if (!io->file)
-            herror("TODO"); // TODO CREATE ERR HANDLER
+            hlog("Cannot fopen", ERROR);
+        break;
+    default:
+        io->file = NULL;
+        hlog("No input :(", ERROR);
         break;
     }
     io_pop(io);
