@@ -72,7 +72,7 @@ execute_tests_string()
 
 print_test_result()
 {
-    if [ "$BIN_OUTPUT" == "$BASH_OUTPUT" ] && [ "$BIN_EXITCODE" == "$BASH_EXITCODE" ] && [ -z $OUTFILES_DIFF ]; then
+    if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT"  && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
 		echo -ne ✅
         echo -e $GREY " $line" $END
         ((passed++))
@@ -105,7 +105,7 @@ log_test_result()
 	nline=$(echo $line | sed 's/\&/\&#38;/g')
 	nline=$(echo $nline | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g')
 	nline=$(echo $nline | sed 's/\\/\&#92;/g')
-    if [ "$BIN_OUTPUT" == "$BASH_OUTPUT" ] && [ "$BIN_EXITCODE" == "$BASH_EXITCODE" ] && [ -z $OUTFILES_DIFF ]; then
+    if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT"  && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
 		echo '<'testcase id\=\"$tests\" name\=\"$nline\" time=\"$BIN_TIME\"'/>' >>$REPORT
 	else
 		echo '<'testcase id\=\"$tests\" name\=\"$nline\" time=\"$BIN_TIME\"'>' >>$REPORT
