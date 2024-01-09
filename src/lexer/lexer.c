@@ -65,6 +65,20 @@ static int evaluate_token_type(char *token_content, size_t token_size)
         return ERROR;
 }
 
+static struct lexer *clear_spaces(struct lexer *lexer)
+{
+    if (!lexer)
+        return NULL;
+
+    char c = io_peek(lexer->input);
+    while (c != 0 && c != EOF && c != ' ')
+    {
+        c = io_pop(lexer->input);
+        c = io_peek(lexer->input);
+    }
+    return lexer;
+}
+
 static struct lexer *update_current_token(struct lexer *lexer)
 {
     if (!lexer)
@@ -80,6 +94,8 @@ static struct lexer *update_current_token(struct lexer *lexer)
     int c = io_peek(lexer->input);
     size_t incr = 0;
     char buffer[4096] = { 0 };
+
+    lexer = clear_spaces(lexer);
 
     while (c != 0 && c != EOF && c != ' ')
     {
