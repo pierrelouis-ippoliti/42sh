@@ -6,6 +6,8 @@ BIN="src/42sh"
 REF="bash --posix"
 REPORT="report.xml"
 
+echo a
+
 if [ ! -f $BIN ]; then
     echo "Binary not found"
     ls src
@@ -129,38 +131,42 @@ log_test_result()
 
 run_tests()
 {
+    echo ?
     mkdir outfiles
     mkdir bash_outfiles
     mkdir bin_outfiles
 	rm -f test.xml
-	echo '<?xml version="1.0" encoding="UTF-8"?>' >>test.xml
-	echo '<testsuites time="15.682687">' >>test.xml
+	echo '<?xml version="1.0" encoding="UTF-8"?>' >>$REPORT
+	echo '<testsuites time="15.682687">' >>$REPORT
 
     for file in $files; do
-        if [ -r "tests/$file" ] && [ -s "tests/$file" ]; then
-			echo \<testsuite name\=\"$file\" time=\"1\"\> >>test.xml
+        if [ -r "tests/tests/$file" ] && [ -s "tests/tests/$file" ]; then
+			echo \<testsuite name\=\"$file\" time=\"1\"\> >>$REPORT
             echo -e $RED $BOLD " ------------ $file" $END
             while IFS= read -r line; do
                 ((tests++))
                 execute_tests_string
                 print_test_result
 				log_test_result
-            done < "tests/$file"
-			echo \<\/testsuite\> >>test.xml
+            done < "tests/tests/$file"
+			echo \<\/testsuite\> >>$REPORT
         else
-            if [ -r "tests/$file" ]; then
+            if [ -r "tests/tests/$file" ]; then
                 echo "$file test unkown"
             fi
         fi
     done
 
-	echo '</testsuites>' >>test.xml
+	echo '</testsuites>' >>$REPORT
     rm -rf outfiles
     rm -rf bash_outfiles
     rm -rf bin_outfiles
 }
 
 # PROGRAM
+
+echo a
+echo $#
 
 if [ $# -eq 0 ]; then
     files="basic builtins pipes redirections syntax"
@@ -171,6 +177,8 @@ elif [ $# -eq 1 ] && [ "$1" == "help" ]; then
 else
     files="$@"
 fi
+
+echo cc
 
 run_tests
 
