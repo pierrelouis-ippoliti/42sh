@@ -6,7 +6,7 @@ install-sh
 missing
 ar-lib
 aclocl.m4
-autom4.cache
+autom4te.cache
 config.log
 depcomp
 install-sh
