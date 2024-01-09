@@ -104,9 +104,7 @@ print_test_result()
 
 log_test_result()
 {
-	nline=$(echo $line | sed 's/\&/\&#38;/g')
-	nline=$(echo $nline | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g')
-	nline=$(echo $nline | sed 's/\\/\&#92;/g')
+	nline=$(echo $line | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g')
     if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT"  && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
 		echo '<'testcase id\=\"$tests\" name\=\"$nline\" time=\"$BIN_TIME\"'/>' >>$REPORT
 	else
@@ -114,16 +112,16 @@ log_test_result()
 		echo '  ' '<failure message="test failed" type="ERROR">' >>$REPORT
 		if [ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]; then
 			echo '    ' bash output: >>$REPORT
-			echo '    ' $BASH_OUTPUT >>$REPORT
+			echo '    ' $BASH_OUTPUT | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g' >>$REPORT
 			echo '    ' output:      >>$REPORT
-			echo '    ' $BIN_OUTPUT  >>$REPORT
+			echo '    ' $BIN_OUTPUT  | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g' >>$REPORT
 		fi 
  		if [ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]; then
 			echo '    ' bash exitcode: '"'$BASH_EXITCODE'"'· >>$REPORT
 			echo '    ' exitcode: '"'$BIN_EXITCODE'"'        >>$REPORT
 		fi
  		if [ "$OUTFILES_DIFF" ]; then
-			echo '    ' $OUTFILES_DIFF     >>$REPORT
+			echo '    ' $OUTFILES_DIFF  | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g'   >>$REPORT
 		fi
 		echo '  </failure>'           >>$REPORT
 		echo '</testcase>'          >>$REPORT
