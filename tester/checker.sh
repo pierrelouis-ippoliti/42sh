@@ -1,3 +1,4 @@
+#!/bin/sh
 #!/bin/bash
 
 # PARAMS
@@ -91,20 +92,54 @@ print_test_result()
     fi
 }
 
+log_test_result()
+{
+	nline=$(echo $line | sed 's/\&/\&#38;/g')
+	nline=$(echo $nline | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g')
+	nline=$(echo $nline | sed 's/\\/\&#92;/g')
+    if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT" && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
+		echo '<'testcase id\=\"$tests\" name\=\"$nline\" time=\"0.01\"'/>' >>test.xml
+	else
+		echo '<'testcase id\=\"$tests\" name\=\"$nline\" time=\"0.01\"'>' >>test.xml
+		echo '  ' '<failure message="test failed" type="ERROR">' >>test.xml
+		if [[ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]]; then
+			echo '    ' bash output: >>test.xml
+			echo '    ' $BASH_OUTPUT >>test.xml
+			echo '    ' output:      >>test.xml
+			echo '    ' $BIN_OUTPUT  >>test.xml
+		fi 
+ 		if [[ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]]; then
+			echo '    ' bash exitcode: '"'$BASH_EXITCODE'"'· >>test.xml
+			echo '    ' exitcode: '"'$BIN_EXITCODE'"'        >>test.xml
+		fi
+ 		if [[ $OUTFILES_DIFF ]]; then
+			echo '    ' $OUTFILES_DIFF     >>test.xml
+		fi
+		echo '  </failure>'           >>test.xml
+		echo '</testcase>'          >>test.xml
+	fi
+}
+
 run_tests()
 {
     mkdir outfiles
     mkdir bash_outfiles
     mkdir bin_outfiles
+	rm -f test.xml
+	echo '<?xml version="1.0" encoding="UTF-8"?>' >>test.xml
+	echo '<testsuites time="15.682687">' >>test.xml
 
     for file in $files; do
         if [ -r "tests/$file" ] && [ -s "tests/$file" ]; then
+			echo \<testsuite name\=\"$file\" time=\"1\"\> >>test.xml
             echo -e $RED $BOLD " ------------ $file" $END
             while IFS= read -r line; do
                 ((tests++))
                 execute_tests_string
                 print_test_result
+				log_test_result
             done < "tests/$file"
+			echo \<\/testsuite\> >>test.xml
         else
             if [ -r "tests/$file" ]; then
                 echo "$file test unkown"
@@ -112,6 +147,7 @@ run_tests()
         fi
     done
 
+	echo '</testsuites>' >>test.xml
     rm -rf outfiles
     rm -rf bash_outfiles
     rm -rf bin_outfiles

@@ -1,0 +1,1838 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites time="15.682687">
+<testsuite name="basic" time="1">
+<testcase id="1" name="salut" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="2" name="" time="0.01"/>
+<testcase id="3" name="cat checker" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "1"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="4" name="ls -la" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     total 36 drwxr-xr-x 7 guillaume.rodriguez students 220 Jan 9 11:49 . drwxr-xr-x 5 guillaume.rodriguez students 200 Jan 9 09:36 .. drwxr-xr-x 2 guillaume.rodriguez students 40 Jan 9 11:49 bash_outfiles drwxr-xr-x 2 guillaume.rodriguez students 80 Jan 9 10:35 binaries drwxr-xr-x 2 guillaume.rodriguez students 40 Jan 9 11:49 bin_outfiles -rwxr-xr-x 1 guillaume.rodriguez students 5144 Jan 9 11:49 checker.sh -rw-r--r-- 1 guillaume.rodriguez students 20480 Jan 9 11:49 .checker.sh.swp -rw-r--r-- 1 guillaume.rodriguez students 24 Jan 9 09:36 Makefile.am drwxr-xr-x 2 guillaume.rodriguez students 40 Jan 9 11:49 outfiles drwxr-xr-x 2 guillaume.rodriguez students 180 Jan 9 11:44 tests -rw-r--r-- 1 guillaume.rodriguez students 472 Jan 9 11:49 test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="5" name="echo a" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     a
+     output:
+    
+  </failure>
+</testcase>
+</testsuite>
+<testsuite name="builtins" time="1">
+<testcase id="6" name="echo salut" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     salut
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="7" name="echo ab cd ef" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     ab cd ef
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="8" name="echo" time="0.01"/>
+<testcase id="9" name="echo -nnnk lourd" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     -nnnk lourd
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="10" name="echoSalut" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="11" name="echo-nSalut" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="12" name="echo ca va" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     ca va
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="13" name="echo ca va k" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     ca va k
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="14" name="echo &#34; &#34; | cat -e" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     $
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="15" name="&#34;&#34;&#39;&#39;echo hola&#34;&#34;&#39;&#39;&#39;&#39; que&#34;&#34;&#39;&#39; tal&#34;&#34;&#39;&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola que tal
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="16" name="echo -p" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     -p
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="17" name="echo --------n" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     --------n
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="18" name="echo $? | echo $? | echo $?" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     0
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="19" name="echo $?$" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     0$
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="20" name="echo $?" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     0
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="21" name="echo $UID" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     29503
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="22" name="echo $HOME9" time="0.01"/>
+<testcase id="23" name="echo $9HOME" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     HOME
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="24" name="echo $HOME%" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     /home/guillaume.rodriguez%
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="25" name="echo $PWD$HOME" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     /home/guillaume.rodriguez/42sh/tester/home/guillaume.rodriguez
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="26" name="echo Le path de mon HOME est $HOME" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     Le path de mon HOME est /home/guillaume.rodriguez
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="27" name="echo $USER$var&#92;$USER$USER&#92;$USERtest$USER" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     guillaume.rodriguez$USERguillaume.rodriguez$USERtestguillaume.rodriguez
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="28" name="echo $hola*" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="29" name="echo -nnnn $hola" time="0.01"/>
+<testcase id="30" name="echo &#62; &#60;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="31" name="echo | |" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="32" name="EechoE" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="33" name=".echo." time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="34" name="&#62;echo&#62;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="35" name="&#60;echo&#60;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="36" name="&#62;&#62;echo&#62;&#62;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="37" name="|echo|" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="38" name="|echo -n hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="39" name="echo bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="40" name="echo &#39;*&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="41" name="echo D*" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     D*
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="42" name="echo *Z" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     *Z
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="43" name="echo *t hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     *t hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="44" name="echo S*" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     S*
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="45" name="echo hola*hola bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola*hola bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="46" name="echo $hola*" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="47" name="echo $HOME*" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     /home/guillaume.rodriguez
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="48" name="echo $&#34;&#34;" time="0.01"/>
+<testcase id="49" name="echo &#34;$&#34;&#34;&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     $
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="50" name="echo &#39;$&#39;&#39;&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     $
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="51" name="echo $&#34;HOME&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     HOME
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="52" name="echo $&#39;&#39;HOME&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="53" name="echo $&#39;&#39;HHOME" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     HHOME
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="54" name="echo $&#34;&#34;HOME" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     HOME
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="55" name="echo $&#34;$HO&#34;ME" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     ME
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="56" name="echo &#39;$HO&#39;ME" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     $HOME
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="57" name="echo &#34;$HO&#34;&#34;ME&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     ME
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="58" name="echo &#39;$HO&#39;&#39;ME&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     $HOME
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="59" name="echo &#34;&#39;$HO&#39;&#39;ME&#39;&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     '''ME'
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="60" name="echo &#34;&#34;$HOME" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     /home/guillaume.rodriguez
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="61" name="echo &#34;&#34; $HOME" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     /home/guillaume.rodriguez
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="62" name="echo &#39;&#39;$HOME" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     /home/guillaume.rodriguez
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="63" name="echo &#39;&#39; $HOME" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     /home/guillaume.rodriguez
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="64" name="echo $&#34;HO&#34;&#34;ME&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     HOME
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="65" name="echo $&#39;HO&#39;&#39;ME&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     HOME
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="66" name="echo $&#39;HOME&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     HOME
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="67" name="echo &#34;$&#34;HOME" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     $HOME
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="68" name="echo $=HOME" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     $=HOME
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="69" name="echo $&#34;HOLA&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     HOLA
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="70" name="echo $&#39;HOLA&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     HOLA
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="71" name="echo $DONTEXIST Hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     Hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="72" name="echo &#34;hola&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="73" name="echo &#39;hola&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="74" name="echo &#39;&#39;hola&#39;&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="75" name="echo &#39;&#39;h&#39;o&#39;la&#39;&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="76" name="echo &#34;&#39;&#39;h&#39;o&#39;la&#39;&#39;&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     ''h'o'la''
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="77" name="echo &#34;&#39;&#34;h&#39;o&#39;la&#34;&#39;&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     'hola'
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="78" name="echo&#34;&#39;hola&#39;&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="79" name="echo &#34;&#39;hola&#39;&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     'hola'
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="80" name="echo &#39;&#34;hola&#34;&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     "hola"
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="81" name="echo &#39;&#39;&#39;ho&#34;&#39;&#39;&#39;&#39;l&#34;a&#39;&#39;&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     ho"l"a
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="82" name="echo hola&#34;&#34;&#34;&#34;&#34;&#34;&#34;&#34;&#34;&#34;&#34;&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="83" name="echo hola&#34;&#39;&#39;&#39;&#39;&#39;&#39;&#39;&#39;&#39;&#39;&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola''''''''''
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="84" name="echo hola&#39;&#39;&#39;&#39;&#39;&#39;&#39;&#39;&#39;&#39;&#39;&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="85" name="echo hola&#39;&#34;&#34;&#34;&#34;&#34;&#34;&#34;&#34;&#34;&#34;&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola""""""""""
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="86" name="e&#34;cho hola&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="87" name="e&#39;cho hola&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="88" name="echo &#34;hola &#34; | cat -e" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola $
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="89" name="echo &#34;&#34;hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="90" name="echo &#34;&#34; hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="91" name="echo &#34;&#34; hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="92" name="echo &#34;&#34;hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="93" name="echo &#34;&#34; hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="94" name="echo hola&#34;&#34;bonjour" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     holabonjour
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="95" name="&#34;e&#34;&#39;c&#39;ho &#39;b&#39;&#34;o&#34;nj&#34;o&#34;&#39;u&#39;r" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bonjour
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="96" name="&#34;&#34;e&#34;&#39;c&#39;ho &#39;b&#39;&#34;o&#34;nj&#34;o&#34;&#39;u&#39;r&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="97" name="echo &#34;$DONTEXIST&#34;Makefile" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     Makefile
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="98" name="echo &#34;$DONTEXIST&#34;&#34;Makefile&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     Makefile
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="99" name="echo &#34;$DONTEXIST&#34; &#34;Makefile&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     Makefile
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="100" name="$?" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="101" name="$?$?" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="102" name="?$HOME" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="103" name="$" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="104" name="$HOME" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "126"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="105" name="$HOMEdskjhfkdshfsd" time="0.01"/>
+<testcase id="106" name="&#34;$HOMEdskjhfkdshfsd&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="107" name="&#39;$HOMEdskjhfkdshfsd&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="108" name="$DONTEXIST" time="0.01"/>
+<testcase id="109" name="$LESS$VAR" time="0.01"/>
+<testcase id="110" name="exit" time="0.01"/>
+<testcase id="111" name="exit exit" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="112" name="exit hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="113" name="exit hola que tal" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="114" name="exit 42" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "42"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="115" name="exit 000042" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "42"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="116" name="exit 666" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "154"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="117" name="exit 666 666" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "1"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="118" name="exit -666 666" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "1"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="119" name="exit hola 666" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="120" name="exit 666 666 666 666" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "1"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="121" name="exit 666 hola 666" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "1"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="122" name="exit hola 666 666" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="123" name="exit 259" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "3"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="124" name="exit -4" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "252"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="125" name="exit -42" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "214"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="126" name="exit -0000042" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "214"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="127" name="exit -259" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "253"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="128" name="exit -666" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "102"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="129" name="exit +666" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "154"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="130" name="exit 0" time="0.01"/>
+<testcase id="131" name="exit +0" time="0.01"/>
+<testcase id="132" name="exit -0" time="0.01"/>
+<testcase id="133" name="exit +42" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "42"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="134" name="exit -69 -96" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "1"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="135" name="exit --666" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="136" name="exit ++++666" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="137" name="exit ++++++0" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="138" name="exit ------0" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="139" name="exit &#34;666&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "154"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="140" name="exit &#39;666&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "154"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="141" name="exit &#39;-666&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "102"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="142" name="exit &#39;+666&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "154"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="143" name="exit &#39;----666&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="144" name="exit &#39;++++666&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="145" name="exit &#39;6&#39;66" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "154"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="146" name="exit &#39;2&#39;66&#39;32&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "8"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="147" name="exit &#34;&#39;666&#39;&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="148" name="exit &#39;&#34;666&#34;&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="149" name="exit &#39;666&#39;&#34;666&#34;666" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "170"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="150" name="exit +&#39;666&#39;&#34;666&#34;666" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "170"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="151" name="exit -&#39;666&#39;&#34;666&#34;666" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "86"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="152" name="exit 9223372036854775807" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "255"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="153" name="exit 9223372036854775808" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="154" name="exit -9223372036854775808" time="0.01"/>
+<testcase id="155" name="exit -9223372036854775809" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+</testsuite>
+<testsuite name="pipes" time="1">
+<testcase id="156" name="cat checker | grep a" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "1"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="157" name="cat checker | grep a | grep b" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "1"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="158" name="echo coucou | wc -l" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     1
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="159" name="cat | cat | cat | ls" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="160" name="ls | exit" time="0.01"/>
+<testcase id="161" name="ls | exit 42" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "42"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="162" name="exit | ls" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="163" name="echo | echo" time="0.01"/>
+<testcase id="164" name="echo hola | echo que tal" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     que tal
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="165" name="pwd | echo hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="166" name="env | echo hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="167" name="echo oui | cat -e" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     oui$
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="168" name="echo oui | echo non | echo hola | grep oui" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "1"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="169" name="echo oui | echo non | echo hola | grep non" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "1"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="170" name="echo oui | echo non | echo hola | grep hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="171" name="echo hola | cat -e | cat -e | cat -e" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola$$$
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="172" name="cd .. | echo &#34;hola&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="173" name="cd / | echo &#34;hola&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="174" name="cd .. | pwd" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     /home/guillaume.rodriguez/42sh/tester
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="175" name="ifconfig | grep &#34;:&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     eth0 Link encap:Ethernet HWaddr F4:4D:30:6F:9F:C0 inet addr:10.202.21.104 Bcast:10.202.21.255 Mask:255.255.255.0 UP BROADCAST RUNNING MULTICAST MTU:1500 Metric:1 RX packets:675012 errors:0 dropped:0 overruns:0 frame:0 TX packets:651645 errors:0 dropped:0 overruns:0 carrier:0 collisions:0 txqueuelen:1000 RX bytes:531762342 TX bytes:620828958 Interrupt:16 Memory:dc200000-dc220000 lo Link encap:Local Loopback inet addr:127.0.0.1 Mask:255.0.0.0 UP LOOPBACK RUNNING MTU:65536 Metric:1 RX packets:605 errors:0 dropped:0 overruns:0 frame:0 TX packets:605 errors:0 dropped:0 overruns:0 carrier:0 collisions:0 txqueuelen:1000 RX bytes:81837 TX bytes:81837 wlan0 Link encap:Ethernet HWaddr F8:63:3F:42:12:F6 UP BROADCAST MULTICAST MTU:1500 Metric:1 RX packets:0 errors:0 dropped:0 overruns:0 frame:0 TX packets:0 errors:0 dropped:0 overruns:0 carrier:0 collisions:0 txqueuelen:1000 RX bytes:0 TX bytes:0
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="176" name="ifconfig | grep hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "1"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="177" name="whoami | grep $USER" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     guillaume.rodriguez
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="178" name="ls | hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="179" name="ls | ls hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="180" name="ls | ls | hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="181" name="ls | hola | ls" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="182" name="ls | ls | hola | rev" time="0.01"/>
+<testcase id="183" name="ls | ls | echo hola | rev" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     aloh
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="184" name="ls -la | grep &#34;.&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     total 68 drwxr-xr-x 7 guillaume.rodriguez students 220 Jan 9 11:49 . drwxr-xr-x 5 guillaume.rodriguez students 200 Jan 9 09:36 .. drwxr-xr-x 2 guillaume.rodriguez students 40 Jan 9 11:49 bash_outfiles drwxr-xr-x 2 guillaume.rodriguez students 80 Jan 9 10:35 binaries drwxr-xr-x 2 guillaume.rodriguez students 40 Jan 9 11:49 bin_outfiles -rwxr-xr-x 1 guillaume.rodriguez students 5144 Jan 9 11:49 checker.sh -rw-r--r-- 1 guillaume.rodriguez students 20480 Jan 9 11:49 .checker.sh.swp -rw-r--r-- 1 guillaume.rodriguez students 24 Jan 9 09:36 Makefile.am drwxr-xr-x 2 guillaume.rodriguez students 40 Jan 9 11:49 outfiles drwxr-xr-x 2 guillaume.rodriguez students 180 Jan 9 11:44 tests -rw-r--r-- 1 guillaume.rodriguez students 33894 Jan 9 11:49 test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="185" name="ls -la | grep &#34;&#39;.&#39;&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "1"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="186" name="echo test.c | cat -e| cat -e| cat -e| cat -e| cat -e| cat -e| cat -e| cat -e|cat -e|cat -e|cat -e" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     test.c$$$$$$$$$$$
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="187" name="ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="188" name="echo hola | cat | cat | cat | cat | cat | grep hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="189" name="echo hola | cat" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="190" name="echo hola| cat" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="191" name="echo hola |cat" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="192" name="echo hola|cat" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="193" name="echo hola || cat" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="194" name="echo hola ||| cat" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="195" name="ech|o hola | cat" time="0.01"/>
+<testcase id="196" name="cat Makefile | cat -e | cat -e" time="0.01"/>
+<testcase id="197" name="cat Makefile | grep srcs | cat -e" time="0.01"/>
+<testcase id="198" name="cat Makefile | grep srcs | grep srcs | cat -e" time="0.01"/>
+<testcase id="199" name="cat Makefile | grep pr | head -n 5 | cd file_not_exist" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "1"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="200" name="cat Makefile | grep pr | head -n 5 | hello" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="201" name="export HOLA=bonjour | cat -e | cat -e" time="0.01"/>
+<testcase id="202" name="unset HOLA | cat -e" time="0.01"/>
+<testcase id="203" name="export | echo hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="204" name="pwd &#38;&#38; ls" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     /home/guillaume.rodriguez/42sh/tester bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="205" name="pwd || ls" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     /home/guillaume.rodriguez/42sh/tester
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="206" name="echo hola || echo bonjour" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="207" name="echo hola &#38;&#38; echo bonjour" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     hola bonjour
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="208" name="echo bonjour || echo hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bonjour
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="209" name="echo bonjour &#38;&#38; echo hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bonjour hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="210" name="echo -n bonjour &#38;&#38; echo -n hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bonjourhola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="211" name="pwd &#38;&#38; ls &#38;&#38; echo hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     /home/guillaume.rodriguez/42sh/tester bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="212" name="pwd || ls &#38;&#38; echo hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     /home/guillaume.rodriguez/42sh/tester hola
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="213" name="pwd &#38;&#38; ls || echo hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     /home/guillaume.rodriguez/42sh/tester bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="214" name="pwd || ls || echo hola" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     /home/guillaume.rodriguez/42sh/tester
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="215" name="ls || export &#34;&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="216" name="export &#34;&#34; || ls" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="217" name="ls &#38;&#38; export &#34;&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+     bash exitcode: "1"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="218" name="export &#34;&#34; &#38;&#38; ls" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "1"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="219" name="ls || ;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="220" name="; || ls" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="221" name="ls &#38;&#38; ;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="222" name="; &#38;&#38; ls" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="223" name="ls || &#60;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="224" name="ls &#38;&#38; &#60;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="225" name="cat | echo || ls" time="0.01"/>
+<testcase id="226" name="cat | echo &#38;&#38; ls" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="227" name="ls || cat | echo" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+  </failure>
+</testcase>
+<testcase id="228" name="ls &#38;&#38; cat | echo" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash output:
+     bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml
+     output:
+    
+  </failure>
+</testcase>
+</testsuite>
+<testsuite name="redirections" time="1">
+<testcase id="229" name="echo test &#62;outfiles/a" time="0.01">
+   <failure message="test failed" type="ERROR">
+     Only in bash_outfiles: a
+  </failure>
+</testcase>
+<testcase id="230" name="echo $IDONTEXISTS &#62;outfiles/b" time="0.01">
+   <failure message="test failed" type="ERROR">
+     Only in bash_outfiles: b
+  </failure>
+</testcase>
+<testcase id="231" name="echo test &#62;outfiles/a &#62;outfiles/b" time="0.01">
+   <failure message="test failed" type="ERROR">
+     Only in bash_outfiles: a Only in bash_outfiles: b
+  </failure>
+</testcase>
+</testsuite>
+<testsuite name="syntax" time="1">
+<testcase id="232" name="|" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="233" name="&#62;&#62;&#62;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="234" name="&#62;&#62;|||" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="235" name=":" time="0.01"/>
+<testcase id="236" name="!" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "1"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="237" name="&#60;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="238" name="&#62;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="239" name="&#62;&#62;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="240" name="&#60;&#60;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="241" name="&#62;&#62;&#62;&#62;&#62;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="242" name="&#62;&#62;&#62;&#62;&#62;&#62;&#62;&#62;&#62;&#62;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="243" name="&#60;&#60;&#60;&#60;&#60;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="244" name="&#60;&#60;&#60;&#60;&#60;&#60;&#60;&#60;&#60;&#60;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="245" name="&#62; &#62; &#62; &#62;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="246" name="&#60; &#60; &#60; &#60;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="247" name="&#62;&#62; &#62;&#62; &#62;&#62; &#62;&#62;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="248" name="&#62;&#62;&#62;&#62; &#62;&#62; &#62;&#62; &#62;&#62;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="249" name="/" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "126"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="250" name="/ /" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "126"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="251" name="/ ." time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "126"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="252" name="/./../../../../.." time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "126"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="253" name="////////" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "126"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="254" name="&#92;&#92;" time="0.01"/>
+<testcase id="255" name="&#92;&#92;&#92;&#92;&#92;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="256" name="&#92;&#92;&#92;&#92;&#92;&#92;&#92;&#92;&#92;&#92;&#92;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="257" name="-" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="258" name="|" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="259" name="| hello" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="260" name="| | |" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="261" name="||" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="262" name="||||||" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="263" name="|||||||||||||" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="264" name="&#62;&#62;|&#62;&#60;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="265" name="&#38;&#38;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="266" name="&#38;&#38;&#38;&#38;&#38;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="267" name="&#38;&#38;&#38;&#38;&#38;&#38;&#38;&#38;&#38;&#38;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="268" name=";;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="269" name=";;;;;;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="270" name=";;;;;;;;;;;;;;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="271" name="()" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="272" name="( ( ) )" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="273" name="( ( ( ) ) )" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "2"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="274" name="&#34;&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="275" name="&#34;hello&#34;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="276" name="&#39;hello&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="277" name="&#39;&#39;" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="278" name="bash_outfiles binaries bin_outfiles checker.sh Makefile.am outfiles tests test.xml" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="279" name="binaries/42shdumb binaries/minishell tests/basic tests/builtins tests/pipes tests/redirections tests/syntax tests/tester" time="0.01"/>
+<testcase id="280" name="binaries/42shdumb binaries/minishell tests/basic tests/builtins tests/pipes tests/redirections tests/syntax tests/tester" time="0.01"/>
+<testcase id="281" name="-" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="282" name="--" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="283" name="~" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "126"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="284" name="ABC=hello" time="0.01"/>
+<testcase id="285" name="4ABC=hello" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="286" name="hello" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="287" name="hello are you" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+<testcase id="288" name="Makefile" time="0.01">
+   <failure message="test failed" type="ERROR">
+     bash exitcode: "127"·
+     exitcode: "0"
+  </failure>
+</testcase>
+</testsuite>
+</testsuites>
