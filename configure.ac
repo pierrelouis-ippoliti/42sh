@@ -28,6 +28,6 @@ AC_CONFIG_FILES([
                     src/parser/Makefile
                     src/io_backend/Makefile
                     src/lexer/Makefile
-                    tester/Makefile
+                    tests/Makefile
                 ])
 AC_OUTPUT
