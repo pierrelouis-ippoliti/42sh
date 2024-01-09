@@ -1,0 +1,2 @@
+check:
+    ./checker.sh
