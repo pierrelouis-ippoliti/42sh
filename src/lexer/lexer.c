@@ -6,13 +6,13 @@
 #include "lexer.h"
 #include "../io_backend/io_backend.h"
 
-struct lexer *lexer_init(void)
+struct lexer *lexer_init(enum input_source input_source, const char *data)
 {
     struct lexer *lexer = malloc(sizeof(struct lexer));
     if (!lexer)
         return NULL;
 
-    lexer->input = create_io();
+    lexer->input = io_create(input_source, data);
     lexer->curr_token.type = UNDEFINED;
     return lexer;
 }
@@ -22,7 +22,7 @@ void lexer_free(struct lexer *lexer)
     if (!lexer)
         return;
 
-    destroy_io(lexer->input);
+    free_io(lexer->input);
     free(lexer);
 }
 
@@ -70,13 +70,16 @@ static struct lexer *update_current_token(struct lexer *lexer)
     if (!lexer)
         return NULL;
 
-    if (lexer->curr_token)
-        free(lexer->curr_token);
+    if (lexer->curr_token.type != UNDEFINED && lexer->curr_token.type != ERROR)
+    {
+        free(lexer->curr_token.value);
+        lexer->curr_token.type = UNDEFINED;
+    }
 
     struct token token = { .type = ERROR, .value = 0 };
     int c = io_peek(lexer->input);
     size_t incr = 0;
-    int buffer[4096] = { 0 };
+    char buffer[4096] = { 0 };
 
     while (c != 0 && c != EOF && c != ' ')
     {
@@ -96,7 +99,7 @@ static struct lexer *update_current_token(struct lexer *lexer)
 
 struct token lexer_pop(struct lexer *lexer)
 {
-    struct token = { .type = ERROR, .value = NULL };
+    struct token token = { .type = ERROR, .value = NULL };
     if (!lexer)
         return token;
 
