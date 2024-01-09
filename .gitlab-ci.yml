@@ -24,8 +24,8 @@ stages:          # List of stages for jobs, and their order of execution
 build-job:       # This job runs in the build stage, which runs first.
   stage: build
   script:
-    apk --update upgrade && apk add autoconf automake make 
-    autoreconf --install
+    apk --update upgrade && apk add autoconf automake make; 
+    autoreconf --install;
     ./configure
 
 
