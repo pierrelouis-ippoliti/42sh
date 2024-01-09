@@ -19,8 +19,6 @@ PURPLE="\033[0;35m"
 BLUE="\033[0;36m"
 RED="\e[0;31m"
 END="\033[0m"
-passed=0
-tests=0
 
 # FUNCTIONS
 
@@ -49,6 +47,8 @@ execute_tests_prompt()
 
 execute_tests_string()
 {
+    start="$(date +'%s.%N')"
+    
     rm -rf outfiles/*
     rm -rf bash_outfiles/*
     BASH_OUTPUT=$(echo -e "$line" | $REF 2>/dev/null)
@@ -62,6 +62,8 @@ execute_tests_string()
     BIN_OUTPUTERR=$($BIN -c "$line" 2>&1 >/dev/null)
     $BIN -c "$line" 2>/dev/null
     BIN_EXITCODE=$?
+    
+    BIN_TIME=`date +"%s.%N - ${start}" | bc`
 
     BIN_OUTFILES=$(cp outfiles/* bin_outfiles &>/dev/null)
 
@@ -104,9 +106,9 @@ log_test_result()
 	nline=$(echo $nline | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g')
 	nline=$(echo $nline | sed 's/\\/\&#92;/g')
     if [ "$BIN_OUTPUT" == "$BASH_OUTPUT" ] && [ "$BIN_EXITCODE" == "$BASH_EXITCODE" ] && [ -z $OUTFILES_DIFF ]; then
-		echo '<'testcase id\=\"$tests\" name\=\"$nline\" time=\"0.01\"'/>' >>$REPORT
+		echo '<'testcase id\=\"$tests\" name\=\"$nline\" time=\"$BIN_TIME\"'/>' >>$REPORT
 	else
-		echo '<'testcase id\=\"$tests\" name\=\"$nline\" time=\"0.01\"'>' >>$REPORT
+		echo '<'testcase id\=\"$tests\" name\=\"$nline\" time=\"$BIN_TIME\"'>' >>$REPORT
 		echo '  ' '<failure message="test failed" type="ERROR">' >>$REPORT
 		if [ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]; then
 			echo '    ' bash output: >>$REPORT
@@ -132,21 +134,33 @@ run_tests()
     mkdir outfiles
     mkdir bash_outfiles
     mkdir bin_outfiles
-	rm -f test.xml
+	rm -f $REPORT
+    total_passed=0
+    total_tests=0
+    total_time=0
+    file_id=0
+
 	echo '<?xml version="1.0" encoding="UTF-8"?>' >>$REPORT
 	echo '<testsuites time="15.682687">' >>$REPORT
 
     for file in $files; do
         if [ -r "tests/tests/$file" ] && [ -s "tests/tests/$file" ]; then
-			echo \<testsuite name\=\"$file\" time=\"1\"\> >>$REPORT
+            tests=0
+            passed=0
+            file_time=0
+            ((file_id++))
+			echo \<testsuite id \=\"$file_id\" name\=\"$file\" time=\"2\"\> >>$REPORT
             echo -e $RED $BOLD " ------------ $file" $END
             while IFS= read -r line; do
-                tests=$((tests + 1))
+                ((tests++))
                 execute_tests_string
                 print_test_result
 				log_test_result
             done < "tests/tests/$file"
 			echo \<\/testsuite\> >>$REPORT
+            ((total_tests += tests))
+            ((total_passed += passed))
+            ((total_time += file_time))
         else
             if [ -r "tests/tests/$file" ]; then
                 echo "$file test unkown"
@@ -180,10 +194,10 @@ echo cc
 run_tests
 
 
-if [ $tests -eq 0 ]; then
+if [ $total_tests -eq 0 ]; then
     exit 0
 fi
 
-percentage=$(echo "scale=4; $passed / $tests * 100" | bc)
+percentage=$(echo "scale=4; $total_passed / $total_tests * 100" | bc)
 formatted_percentage=$(printf "%.2f" $percentage)
-echo -e $BOLD "$formatted_percentage% tests passed ($passed / $tests)." $END
+echo -e $BOLD "$formatted_percentage% tests passed ($total_passed / $total_tests)." $END
