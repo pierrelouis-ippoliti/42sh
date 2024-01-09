@@ -1,11 +1,13 @@
 compile
 configure
+configure.status
+./Makefile
 depcomp
 configure~
 install-sh
 missing
 ar-lib
-aclocl.m4
+aclocal.m4
 autom4te.cache
 config.log
 depcomp
