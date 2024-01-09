@@ -12,7 +12,7 @@ struct lexer *lexer_init(void)
     if (!lexer)
         return NULL;
 
-    lexer->io_backend = create_io();
+    lexer->input = create_io();
     lexer->curr_token.type = UNDEFINED;
     return lexer;
 }
@@ -22,7 +22,7 @@ void lexer_free(struct lexer *lexer)
     if (!lexer)
         return;
 
-    destroy_io(lexer->io_backend);
+    destroy_io(lexer->input);
     free(lexer);
 }
 
@@ -74,15 +74,15 @@ static struct lexer *update_current_token(struct lexer *lexer)
         free(lexer->curr_token);
 
     struct token token = { .type = ERROR, .value = 0 };
-    int c = io_peek(lexer->io_backend);
+    int c = io_peek(lexer->input);
     size_t incr = 0;
     int buffer[4096] = { 0 };
 
     while (c != 0 && c != EOF && c != ' ')
     {
-        c = io_pop(lexer->io_backend);
+        c = io_pop(lexer->input);
         buffer[incr++] = c;
-        c = io_peek(lexer->io_backend);
+        c = io_peek(lexer->input);
     }
 
     size_t token_size = strlen(buffer);
