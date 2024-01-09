@@ -19,3 +19,4 @@ Makefile.in
 *.a
 42sh
 .*
+*.xml
