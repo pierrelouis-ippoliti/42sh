@@ -4,7 +4,7 @@
 # PARAMS
 BIN="src/42sh"
 REF="bash --posix"
-REPORT="report.xml"
+REPORT="tests/report.xml"
 
 echo a
 
