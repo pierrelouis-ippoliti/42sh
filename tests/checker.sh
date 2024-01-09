@@ -1,5 +1,3 @@
-#!/bin/bash
-
 # PARAMS
 BIN="src/42sh"
 REF="bash --posix"
@@ -72,7 +70,7 @@ execute_tests_string()
 
 print_test_result()
 {
-    if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT" && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
+    if [ "$BIN_OUTPUT" == "$BASH_OUTPUT" ] && [ "$BIN_EXITCODE" == "$BASH_EXITCODE" ] && [ -z $OUTFILES_DIFF ]; then
 		echo -ne ✅
         echo -e $GREY " $line" $END
         ((passed++))
@@ -80,19 +78,19 @@ print_test_result()
         echo -ne ❌
         echo -e $GREY " $line" $END
             
-        if [[ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]]; then
+        if [ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]; then
             echo bash output:
             echo $BASH_OUTPUT
             echo output:
             echo $BIN_OUTPUT
         fi
             
-        if [[ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]]; then
+        if [ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]; then
             echo bash exitcode: '"'$BASH_EXITCODE'"' 
             echo exitcode: '"'$BIN_EXITCODE'"'
         fi
             
-        if [[ $OUTFILES_DIFF ]]; then
+        if [ $OUTFILES_DIFF ]; then
             echo $OUTFILES_DIFF
         fi
 #            echo bash outputerr: $BASH_OUTPUTERR
@@ -105,22 +103,22 @@ log_test_result()
 	nline=$(echo $line | sed 's/\&/\&#38;/g')
 	nline=$(echo $nline | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g')
 	nline=$(echo $nline | sed 's/\\/\&#92;/g')
-    if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT" && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
+    if [ "$BIN_OUTPUT" == "$BASH_OUTPUT" ] && [ "$BIN_EXITCODE" == "$BASH_EXITCODE" ] && [ -z $OUTFILES_DIFF ]; then
 		echo '<'testcase id\=\"$tests\" name\=\"$nline\" time=\"0.01\"'/>' >>$REPORT
 	else
 		echo '<'testcase id\=\"$tests\" name\=\"$nline\" time=\"0.01\"'>' >>$REPORT
 		echo '  ' '<failure message="test failed" type="ERROR">' >>$REPORT
-		if [[ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]]; then
+		if [ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]; then
 			echo '    ' bash output: >>$REPORT
 			echo '    ' $BASH_OUTPUT >>$REPORT
 			echo '    ' output:      >>$REPORT
 			echo '    ' $BIN_OUTPUT  >>$REPORT
 		fi 
- 		if [[ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]]; then
+ 		if [ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]; then
 			echo '    ' bash exitcode: '"'$BASH_EXITCODE'"'· >>$REPORT
 			echo '    ' exitcode: '"'$BIN_EXITCODE'"'        >>$REPORT
 		fi
- 		if [[ $OUTFILES_DIFF ]]; then
+ 		if [ $OUTFILES_DIFF ]; then
 			echo '    ' $OUTFILES_DIFF     >>$REPORT
 		fi
 		echo '  </failure>'           >>$REPORT
@@ -143,7 +141,7 @@ run_tests()
 			echo \<testsuite name\=\"$file\" time=\"1\"\> >>$REPORT
             echo -e $RED $BOLD " ------------ $file" $END
             while IFS= read -r line; do
-                ((tests++))
+                tests=$((tests + 1))
                 execute_tests_string
                 print_test_result
 				log_test_result
