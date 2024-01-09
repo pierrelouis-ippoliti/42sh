@@ -8,6 +8,7 @@ REPORT="report.xml"
 
 if [ ! -f $BIN ]; then
     echo "Binary not found"
+    ls ../src
     exit 1
 fi
 
