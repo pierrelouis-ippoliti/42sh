@@ -24,7 +24,8 @@ stages:          # List of stages for jobs, and their order of execution
 build-job:       # This job runs in the build stage, which runs first.
   stage: build
   script:
-    apk --update upgrade && apk add bash autoconf automake make gcc g++; 
+    apk --update upgrade && apk add autoconf automake make gcc g++;
+    apk add --no-cache --upgrade bash; 
     autoreconf --install;
     ./configure;
     make -C src
