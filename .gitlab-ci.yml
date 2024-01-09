@@ -37,8 +37,6 @@ unit-test-job:   # This job runs in the test stage.
   stage: test    # It only starts when the job in the build stage completes successfully.
   script:
     apk add --no-cache --upgrade bash coreutils;
-    apk info -L coreutils;
-    date +%s.%N;
     bash tests/checker.sh
   artifacts:
     when: always
