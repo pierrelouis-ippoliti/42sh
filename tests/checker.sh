@@ -47,8 +47,8 @@ execute_tests_prompt()
 
 execute_tests_string()
 {
-    start="$(date +'%s.%N')"
-    
+    start=$(date +'%s.%N')
+
     rm -rf outfiles/*
     rm -rf bash_outfiles/*
     BASH_OUTPUT=$(echo -e "$line" | $REF 2>/dev/null)
@@ -63,7 +63,10 @@ execute_tests_string()
     $BIN -c "$line" 2>/dev/null
     BIN_EXITCODE=$?
     
-    BIN_TIME=0`date +"%s.%N - ${start}" | bc`
+    end=$(date +'%s.%N')
+    echo "$end - $start"
+    BIN_TIME=$(echo "$end - $start" | bc -l | awk '{printf "%.4f", $1}')
+    echo $BIN_TIME
 
     BIN_OUTFILES=$(cp outfiles/* bin_outfiles &>/dev/null)
 
