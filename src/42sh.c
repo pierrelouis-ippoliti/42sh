@@ -1,0 +1,10 @@
+#include "ast/ast.h"
+#include <stdio.h>
+
+int main(int argc, char **argv)
+{
+	(void) argc;
+	(void) argv;
+	printf("\n");
+	return (0);
+}

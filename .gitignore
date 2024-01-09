@@ -1,0 +1,17 @@
+compile
+configure
+depcomp
+configure~
+install-sh
+missing
+ar-lib
+aclocl.m4
+autom4.cache
+config.log
+depcomp
+install-sh
+missing
+Makefile.in
+*.o
+*.a
+42sh

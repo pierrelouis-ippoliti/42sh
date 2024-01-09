@@ -1,0 +1,9 @@
+libparser_a-parser.o: parser.c \
+ /run/current-system/sw/include/stdc-predef.h parser.h ../ast/ast.h \
+ /nix/store/b7hvml0m3qmqraz1022fwvyyg6fc1vdy-gcc-12.2.0/lib/gcc/x86_64-unknown-linux-gnu/12.2.0/include/stddef.h \
+ ../lexer/lexer.h
+/run/current-system/sw/include/stdc-predef.h:
+parser.h:
+../ast/ast.h:
+/nix/store/b7hvml0m3qmqraz1022fwvyyg6fc1vdy-gcc-12.2.0/lib/gcc/x86_64-unknown-linux-gnu/12.2.0/include/stddef.h:
+../lexer/lexer.h:
