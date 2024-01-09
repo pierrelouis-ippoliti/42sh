@@ -76,7 +76,6 @@ static struct lexer *update_current_token(struct lexer *lexer)
         lexer->curr_token.type = UNDEFINED;
     }
 
-    struct token token = { .type = ERROR, .value = 0 };
     int c = io_peek(lexer->input);
     size_t incr = 0;
     char buffer[4096] = { 0 };
