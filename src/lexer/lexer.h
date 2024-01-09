@@ -1,7 +1,7 @@
 #ifndef LEXER_H
 # define LEXER_H
 
-#include <stddef.h>
+#include "../io_backend/io_backend.h"
 
 enum token_type
 {
@@ -11,9 +11,10 @@ enum token_type
     ELSE,
     FI,
     SEMICOLON,
-    BACKSLAHSN,
-    SIMPLEQUOTE,
-    WORD
+    BACKSLASHN,
+    WORD,
+    ERROR,
+    UNDEFINED
 };
 
 struct token
@@ -24,8 +25,31 @@ struct token
 
 struct lexer
 {
-    struct token *tokens;
-    size_t len; 
+    struct token curr_token;
+    struct io_backend *input;
 };
+
+/*
+ * Initiate struct lexer
+ * Set:
+ *      - curr_token.type = UNDEFINED
+ *      - input
+ */
+struct lexer *lexer_init(enum input_source input_source, const char *data);
+
+/*
+ * Destroy struct lexer
+ */
+void lexer_free(struct lexer *lexer);
+
+/*
+ * Returns the very next token to arrive from input stream (without increment)
+ */
+struct token lexer_peek(struct lexer *lexer);
+
+/*
+ * Returns the very next token to arrive from input stream (whith increment)
+ */
+struct token lexer_pop(struct lexer *lexer);
 
 #endif
