@@ -64,8 +64,7 @@ execute_tests_string()
     BIN_EXITCODE=$?
     
     end=$(date +'%s.%N')
-    echo "$end - $start"
-    BIN_TIME=$(echo "$end - $start" | bc -l | awk '{printf "%.4f", $1}')
+    BIN_TIME=$(echo "$end - $start" | bc -l | awk '{printf "%.6f", $1}')
     echo $BIN_TIME
 
     BIN_OUTFILES=$(cp outfiles/* bin_outfiles &>/dev/null)
@@ -140,7 +139,6 @@ run_tests()
 	rm -f $REPORT
     total_passed=0
     total_tests=0
-    total_time=0
     file_id=0
 
 	echo '<?xml version="1.0" encoding="UTF-8"?>' >>$REPORT
@@ -150,9 +148,8 @@ run_tests()
         if [ -r "tests/tests/$file" ] && [ -s "tests/tests/$file" ]; then
             tests=0
             passed=0
-            file_time=0
             ((file_id++))
-			echo \<testsuite id \=\"$file_id\" name\=\"$file\" time=\"2\"\> >>$REPORT
+			echo \<testsuite id \=\"$file_id\" name\=\"$file\"\> >>$REPORT
             echo -e $RED $BOLD " ------------ $file" $END
             while IFS= read -r line; do
                 ((tests++))
