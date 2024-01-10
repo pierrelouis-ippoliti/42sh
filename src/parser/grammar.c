@@ -77,43 +77,66 @@
  *    case_item = ['('] WORD { '|' WORD } ')' {'\n'} [compound_list] ;
 */
 
-void element(struct lexer *lexer)
+void element(struct lexer *lexer, struct ast *ast)
 {
     if (!lexer)
         return;
+
+    struct token token = lexer_peek(lexer);
+    if (token.type == WORD)
+        token = lexer_pop(lexer);
+    else
+        wrong_look_ahead(lexer, "element");
 }
 
-void simple_command(struct lexer *lexer)
+void simple_command(struct lexer *lexer, struct ast *ast)
 {
     if (!lexer)
         return;
+
+    struct token token = lexer_peek(lexer);
+    if (token.type == WORD)
+    {
+        token = lexer_pop(lexer);
+        element(lexer, ast);
+    }
+    else
+        wrong_look_ahead(lexer, "simple_command");
 }
 
-void command(struct lexer *lexer)
+void command(struct lexer *lexer, struct ast *ast)
 {
     if (!lexer)
         return;
+
+    simple_command(lexer, ast);
 }
 
-void pipeline(struct lexer *lexer)
+void pipeline(struct lexer *lexer, struct ast *ast)
 {
     if (!lexer)
         return;
+
+    command(lexer, ast);
 }
 
-void and_or(struct lexer *lexer)
+void and_or(struct lexer *lexer, struct ast *ast)
 {
     if (!lexer)
         return;
+
+    pipeline(lexer, ast);
 }
 
-void list(struct lexer *lexer)
+void list(struct lexer *lexer, struct ast *ast)
 {
     if (!lexer)
         return;
+
+    and_or(lexer, ast);
 }
 
-void input(struct lexer *lexer)
+void input(struct lexer *lexer, struct ast *ast)
 {
     if (!lexer)
         return;
@@ -137,7 +160,7 @@ void input(struct lexer *lexer)
         if (token.type == TOKEN_WORD || token.type == TOKEN_IF || token.type == TOKEN_THEN
                     || token.type == TOKEN_THEN || token.type == TOKEN_ELIF || token.type == TOKEN_ELSE
                     || token.type == TOKEN_FI || token.type == TOKEN_SEMICOLON)
-            list(lexer);
+            list(lexer, ast);
         else
             wrong_look_ahead(lexer, "input");
         break;
