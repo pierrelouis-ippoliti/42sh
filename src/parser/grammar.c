@@ -77,6 +77,24 @@
  *    case_item = ['('] WORD { '|' WORD } ')' {'\n'} [compound_list] ;
 */
 
+static struct simple_command *simple_command_init(void)
+{
+    struct simple_command *simple_command = malloc(sizeof(struct simple_command));
+    if (!simple_command)
+        return NULL;
+
+    return simple_command;
+}
+
+static struct element *element_init(void)
+{
+    struct element *element = malloc(sizeof(struct element));
+    if (!element)
+        return NULL;
+
+    return element;
+}
+
 void element(struct lexer *lexer, struct ast *ast)
 {
     if (!lexer)
@@ -84,7 +102,12 @@ void element(struct lexer *lexer, struct ast *ast)
 
     struct token token = lexer_peek(lexer);
     if (token.type == WORD)
+    {
         token = lexer_pop(lexer);
+        struct element *element = element_init();
+        // Add element node to AST
+        // Bisous fais de beaux reves XOXO
+    }
     else
         wrong_look_ahead(lexer, "element");
 }
@@ -98,6 +121,8 @@ void simple_command(struct lexer *lexer, struct ast *ast)
     if (token.type == WORD)
     {
         token = lexer_pop(lexer);
+        struct simple_command *simple_command = simple_command_init();
+        // Add simple_command node to AST
         element(lexer, ast);
     }
     else
