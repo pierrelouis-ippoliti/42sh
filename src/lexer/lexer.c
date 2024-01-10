@@ -6,13 +6,13 @@
 #include "lexer.h"
 #include "../io_backend/io_backend.h"
 
-struct lexer *lexer_init(enum input_source input_source, const char *data)
+struct lexer *lexer_init(struct io_backend *input)
 {
     struct lexer *lexer = malloc(sizeof(struct lexer));
     if (!lexer)
         return NULL;
 
-    lexer->input = io_create(input_source, data);
+    lexer->input = input;
     lexer->curr_token.type = UNDEFINED;
     return lexer;
 }
