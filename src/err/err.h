@@ -8,6 +8,8 @@ enum err_degree
     ERROR
 };
 
+const char *degrees[] = { "LOG", "WARN", "ERROR" };
+
 /*
     Works like printf but with a special syntax and onto stderr
 */
