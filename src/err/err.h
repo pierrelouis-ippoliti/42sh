@@ -8,6 +8,8 @@ enum err_degree
     ERROR
 };
 
+#define DEGREES ((char const *[]){ "LOG", "WARN", "ERROR" })
+
 /*
     Works like printf but with a special syntax and onto stderr
 */
