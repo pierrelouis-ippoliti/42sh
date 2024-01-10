@@ -122,21 +122,21 @@ void input(struct lexer *lexer)
 
     switch(token.type)
     {
-    case END_OF_INPUT:
+    case TOKEN_END_OF_INPUT:
     {
         token = lexer_pop(lexer);
         break;
     }
-    case BACKSLASHN:
+    case TOKEN_BACKSLASHN:
     {
         token = lexer_pop(lexer);
         break;
     }
     default:
     {
-        if (token.type == WORD || token.type == IF || token.type == THEN 
-                    || token.type == THEN || token.type == ELIF || token.type == ELSE 
-                    || token.type == FI || token.type == SEMICOLON)
+        if (token.type == TOKEN_WORD || token.type == TOKEN_IF || token.type == TOKEN_THEN
+                    || token.type == TOKEN_THEN || token.type == TOKEN_ELIF || token.type == TOKEN_ELSE
+                    || token.type == TOKEN_FI || token.type == TOKEN_SEMICOLON)
             list(lexer);
         else
             wrong_look_ahead(lexer, "input");
