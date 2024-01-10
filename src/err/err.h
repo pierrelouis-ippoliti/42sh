@@ -3,9 +3,9 @@
 
 enum err_degree
 {
-    LOG,
-    WARN,
-    ERROR
+    ERR_LOG,
+    ERR_WARN,
+    ERR_ERROR
 };
 
 #define DEGREES ((char const *[]){ "LOG", "WARN", "ERROR" })
