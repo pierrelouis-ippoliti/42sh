@@ -1,9 +1,10 @@
+#include "lexer.h"
+
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#include "lexer.h"
 #include "../io_backend/io_backend.h"
 
 struct lexer *lexer_init(enum input_source input_source, const char *data)
@@ -21,8 +22,6 @@ void lexer_free(struct lexer *lexer)
 {
     if (!lexer)
         return;
-
-    free_io(lexer->input);
     free(lexer);
 }
 
