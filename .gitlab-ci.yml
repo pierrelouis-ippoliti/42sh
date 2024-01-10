@@ -33,7 +33,7 @@ build-job:       # This job runs in the build stage, which runs first.
     paths:
       - src/42sh
 
-unit-test-job:   # This job runs in the test stage.
+moulinette:   # This job runs in the test stage.
   stage: test    # It only starts when the job in the build stage completes successfully.
   script:
     apk add --no-cache --upgrade bash coreutils;
@@ -46,12 +46,11 @@ unit-test-job:   # This job runs in the test stage.
       junit: tests/report.xml
 
 
-#lint-test-job:   # This job also runs in the test stage.
-#  stage: test    # It can run at the same time as unit-test-job (in parallel).
-#  script:
-#    - echo "Linting code... This will take about 10 seconds."
-#    - sleep 10
-#    - echo "No lint issues found."
+clang-format:   # This job also runs in the test stage.
+  stage: test    # It can run at the same time as unit-test-job (in parallel).
+  script:
+    - apk add --no-cache clang clang-extra-tools
+    - find . \( \( -name \*.cpp -o -name \*.h \) -a ! -iname \*soap\* \) -print0 | xargs -0 -n 1 clang-format --style=file --Werror -n --verbose
 
 #deploy-job:      # This job runs in the deploy stage.
 #  stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.

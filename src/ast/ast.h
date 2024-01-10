@@ -1,5 +1,5 @@
 #ifndef AST_H
-# define AST_H
+#define AST_H
 
 #include <stddef.h>
 
@@ -12,7 +12,7 @@ struct word
 struct pipeline
 {
     struct word *words;
-    size_t len;    
+    size_t len;
 };
 
 struct list
