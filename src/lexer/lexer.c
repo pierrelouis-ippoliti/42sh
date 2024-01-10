@@ -59,6 +59,8 @@ static int evaluate_token_type(char *token_content, size_t token_size)
         return SEMICOLON;
     else if (!strcmp(token_content, "\n"))
         return BACKSLASHN;
+    else if (!strcmp(token_content, "END_OF_INPUT"))
+        return END_OF_INPUT;
     else if (check_if_word(token_content, token_size))
         return WORD;
     else
@@ -102,6 +104,9 @@ static struct lexer *update_current_token(struct lexer *lexer)
         buffer[incr++] = c;
         c = io_peek(lexer->input);
     }
+
+    if (c == EOF)
+        strcpy(buffer, "END_OF_INPUT");
 
     size_t token_size = strlen(buffer);
     char *token_content = malloc(sizeof(char) * (token_size + 1));

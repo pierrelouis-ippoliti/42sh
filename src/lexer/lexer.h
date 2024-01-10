@@ -13,6 +13,7 @@ enum token_type
     SEMICOLON,
     BACKSLASHN,
     WORD,
+    END_OF_INPUT,
     ERROR,
     UNDEFINED
 };
