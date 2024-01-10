@@ -19,4 +19,4 @@ void hlog_func(const char *format, char const *func_name, int line_num,
 #define hlog(format, degree, ...)                                              \
     hlog_func(format, __func__, __LINE__, degree, __VA_ARGS__)
 
-#endif
+#endif /* ! HERR_H */

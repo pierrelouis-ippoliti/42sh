@@ -8,4 +8,4 @@
 
 void wrong_look_ahead(struct lexer *lexer, char *symbol);
 
-#endif
+#endif /* ! PARSER_H */

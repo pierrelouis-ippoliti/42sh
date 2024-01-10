@@ -1,5 +1,5 @@
-#include "parser.h"
 #include "../lexer/lexer.h"
+#include "parser.h"
 
 /*
  * Complete grammar:
@@ -55,9 +55,11 @@
  *       ;
  *
  *    compound_list =
- *        {'\n'} and_or { ( ';' | '&' | '\n' ) {'\n'} and_or } [ ';' | '&' ] {'\n'} ;
+ *        {'\n'} and_or { ( ';' | '&' | '\n' ) {'\n'} and_or } [ ';' | '&' ]
+ * {'\n'} ;
  *
- *    rule_for = 'for' WORD ( [';'] | [ {'\n'} 'in' { WORD } ( ';' | '\n' ) ] ) {'\n'} 'do' compound_list 'done' ;
+ *    rule_for = 'for' WORD ( [';'] | [ {'\n'} 'in' { WORD } ( ';' | '\n' ) ] )
+ * {'\n'} 'do' compound_list 'done' ;
  *
  *    rule_while = 'while' compound_list 'do' compound_list 'done' ;
  *
@@ -75,7 +77,7 @@
  *    case_clause = case_item { ';;' {'\n'} case_item } [';;'] {'\n'} ;
  *
  *    case_item = ['('] WORD { '|' WORD } ')' {'\n'} [compound_list] ;
-*/
+ */
 
 void element(struct lexer *lexer)
 {
@@ -120,23 +122,21 @@ void input(struct lexer *lexer)
 
     struct token token = lexer_peek(lexer);
 
-    switch(token.type)
+    switch (token.type)
     {
-    case TOKEN_END_OF_INPUT:
-    {
+    case TOKEN_END_OF_INPUT: {
         token = lexer_pop(lexer);
         break;
     }
-    case TOKEN_BACKSLASHN:
-    {
+    case TOKEN_BACKSLASHN: {
         token = lexer_pop(lexer);
         break;
     }
-    default:
-    {
-        if (token.type == TOKEN_WORD || token.type == TOKEN_IF || token.type == TOKEN_THEN
-                    || token.type == TOKEN_THEN || token.type == TOKEN_ELIF || token.type == TOKEN_ELSE
-                    || token.type == TOKEN_FI || token.type == TOKEN_SEMICOLON)
+    default: {
+        if (token.type == TOKEN_WORD || token.type == TOKEN_IF
+            || token.type == TOKEN_THEN || token.type == TOKEN_THEN
+            || token.type == TOKEN_ELIF || token.type == TOKEN_ELSE
+            || token.type == TOKEN_FI || token.type == TOKEN_SEMICOLON)
             list(lexer);
         else
             wrong_look_ahead(lexer, "input");

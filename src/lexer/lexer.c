@@ -85,7 +85,8 @@ static struct lexer *update_current_token(struct lexer *lexer)
     if (!lexer)
         return NULL;
 
-    if (lexer->curr_token.type != TOKEN_UNDEFINED && lexer->curr_token.type != TOKEN_ERROR)
+    if (lexer->curr_token.type != TOKEN_UNDEFINED
+        && lexer->curr_token.type != TOKEN_ERROR)
     {
         free(lexer->curr_token.value);
         lexer->curr_token.type = TOKEN_UNDEFINED;

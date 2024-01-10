@@ -25,4 +25,4 @@ struct ast
     struct list my_list;
 };
 
-#endif
+#endif /* ! AST_H */
