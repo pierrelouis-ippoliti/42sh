@@ -17,13 +17,13 @@ void hlog_func(const char *format, char const *func_name, int line_num,
 {
     switch (degree)
     {
-    case LOG:
+    case ERR_LOG:
         fprintf(stderr, "\033[1;96m[LOG] ");
         break;
-    case WARN:
+    case ERR_WARN:
         fprintf(stderr, "\033[1;33m[WARN] ");
         break;
-    case ERROR:
+    case ERR_ERROR:
         fprintf(stderr, "\033[1;31m[ERROR] ");
         break;
     }
