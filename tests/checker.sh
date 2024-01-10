@@ -145,12 +145,19 @@ run_tests()
             tests=0
             passed=0
             ((file_id++))
-			echo \<testsuite id\=\"testsuite$file_id\" name\=\"$file\" \> >>$REPORT
-            echo -e $RED $BOLD " ------------ $file" $END
             while IFS= read -r line; do
                 ((tests++))
                 execute_tests_string
                 print_test_result
+            done < "tests/tests/$file"
+            failures="$((tests-passed))"
+			echo \<testsuite id\=\"testsuite$file_id\" name\=\"$file\" tests\=\"$tests\" failures\=\"$failures\"\> >>$REPORT
+            tests=0
+            passed=0
+            echo -e $RED $BOLD " ------------ $file" $END
+            while IFS= read -r line; do
+                ((tests++))
+                execute_tests_string
 				log_test_result
             done < "tests/tests/$file"
 			echo \<\/testsuite\> >>$REPORT
