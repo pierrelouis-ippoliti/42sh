@@ -1,5 +1,5 @@
 #ifndef PARSER_H
-# define PARSER_H
+#define PARSER_H
 
 #include "../ast/ast.h"
 #include "../lexer/lexer.h"
@@ -8,4 +8,4 @@
 
 void wrong_look_ahead(struct lexer *lexer, char *symbol);
 
-#endif
+#endif /* ! PARSER_H */

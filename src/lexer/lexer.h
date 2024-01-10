@@ -1,5 +1,5 @@
 #ifndef LEXER_H
-# define LEXER_H
+#define LEXER_H
 
 #include "../io_backend/io_backend.h"
 
@@ -53,4 +53,4 @@ struct token lexer_peek(struct lexer *lexer);
  */
 struct token lexer_pop(struct lexer *lexer);
 
-#endif
+#endif /* ! LEXER_H */

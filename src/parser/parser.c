@@ -1,4 +1,5 @@
 #include "parser.h"
+
 #include "../err/err.h"
 
 void wrong_look_ahead(struct lexer *lexer, char *symbol)
@@ -21,5 +22,5 @@ void wrong_look_ahead(struct lexer *lexer, char *symbol)
 
 int tester(void)
 {
-	return (0);
+    return (0);
 }
