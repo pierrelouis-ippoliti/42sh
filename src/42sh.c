@@ -16,7 +16,7 @@ int main(int argc, char **argv)
     else
         io = io_create(INPUT_STDIN, NULL);
 
-    hlog("Reading input from %s", LOG, sources[io->source]);
+    hlog("Reading input from %s", LOG, INPUT_SOURCES[io->source]);
 
     io_free(io);
     return (0);

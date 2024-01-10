@@ -10,7 +10,7 @@ enum input_source
     INPUT_FILE
 };
 
-const char *sources[] = { "STDIN", "STRING", "FILE" };
+#define INPUT_SOURCES ((char const *[]){ "STDIN", "STRING", "FILE" })
 
 struct io_backend
 {
