@@ -55,6 +55,8 @@ struct io_backend *io_create(enum input_source input_source, const char *data)
 
 void io_free(struct io_backend *io)
 {
+    if (!io)
+        return;
     if (io->source != INPUT_STDIN)
         fclose(io->file);
     free(io);
