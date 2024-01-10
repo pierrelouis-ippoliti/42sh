@@ -37,16 +37,19 @@ struct io_backend *io_create(enum input_source input_source, const char *data)
     case INPUT_STRING:
         io->file = fmemopen((char *)data, strlen(data), "r");
         if (!io->file)
-            hlog("Cannot fmemopen", ERROR);
+            hlog("Cannot fmemopen", ERROR, NULL);
         break;
     case INPUT_FILE:
         io->file = fopen(data, "r");
         if (!io->file)
-            hlog("Cannot fopen", ERROR);
+        {
+            hlog("Cannot fopen, changing to STDIN input", WARN, NULL);
+            io->source = INPUT_STDIN;
+        }
         break;
     default:
         io->file = NULL;
-        hlog("No input :(", ERROR);
+        hlog("default switch no input :(", LOG, NULL);
         break;
     }
     io_pop(io);
@@ -57,7 +60,7 @@ void io_free(struct io_backend *io)
 {
     if (!io)
         return;
-    if (io->source != INPUT_STDIN)
+    if (io->source != INPUT_STDIN && io->file)
         fclose(io->file);
     free(io);
 }
