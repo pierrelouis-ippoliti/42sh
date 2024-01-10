@@ -145,7 +145,7 @@ run_tests()
             tests=0
             passed=0
             ((file_id++))
-			echo \<testsuite id \=\"$file_id\" name\=\"$file\"\> >>$REPORT
+			echo \<testsuite id\=\"testsuite$file_id\" name\=\"$file\" \> >>$REPORT
             echo -e $RED $BOLD " ------------ $file" $END
             while IFS= read -r line; do
                 ((tests++))
