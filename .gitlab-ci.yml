@@ -45,11 +45,25 @@ moulinette:   # This job runs in the test stage.
     reports:
       junit: tests/report.xml
 
+check_formatting:
+    image: ubuntu:bionic
+    stage: build
+    before_script:
+        - apt-get update && apt-get install -y clang-format-6.0 git-core
+    script:
+        - echo `which clang-format-6.0`
+        - ln -s `which clang-format-6.0` /usr/bin/clang-format
+        # The directories to check
+        - export CLANG_FORMAT_DIRS="src/ tests/"
+        # No quotes around CLANG_FORMAT DIRS to explicitly split
+        - linter_errors=$(git-clang-format-6.0 -q --diff --style file --extensions c,cc,cpp,cxx,h  $CLANG_FORMAT_DIRS| grep -v --color=never "no modified files to format" || true)
+        - echo "$linter_errors"
+        - if [[ ! -z "$linter_errors" ]]; then echo "Detected formatting issues; please fix"; exit 1; else echo "Formatting is correct"; exit 0; fi
 
 clang-format:   # This job also runs in the test stage.
   stage: test    # It can run at the same time as unit-test-job (in parallel).
   script:
-    - apk add --no-cache clang clang-extra-tools
+    - apk --update upgrade && apk add --no-cache clang clang-extra-tools
     - find . \( \( -name \*.c -o -name \*.h \) -a ! -iname \*soap\* \) -print0 | xargs -0 -n 1 clang-format --style=file --Werror -n --verbose
 
 #deploy-job:      # This job runs in the deploy stage.
