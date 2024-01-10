@@ -102,8 +102,10 @@ void ppeline(struct lexer *lexer)
     if (!lexer)
         return;
 }
+
 void and_or(struct lexer *lexer)
-{if (!lexer)
+{
+    if (!lexer)
         return;
 }
 
