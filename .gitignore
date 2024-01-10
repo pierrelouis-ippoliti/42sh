@@ -18,5 +18,4 @@ Makefile.in
 *.o
 *.a
 42sh
-.*
 *.xml
