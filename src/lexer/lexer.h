@@ -36,7 +36,7 @@ struct lexer
  *      - curr_token.type = UNDEFINED
  *      - input
  */
-struct lexer *lexer_init(enum input_source input_source, const char *data);
+struct lexer *lexer_init(struct io_backend *input);
 
 /*
  * Destroy struct lexer

@@ -7,13 +7,13 @@
 
 #include "../io_backend/io_backend.h"
 
-struct lexer *lexer_init(enum input_source input_source, const char *data)
+struct lexer *lexer_init(struct io_backend *input)
 {
     struct lexer *lexer = malloc(sizeof(struct lexer));
     if (!lexer)
         return NULL;
 
-    lexer->input = io_create(input_source, data);
+    lexer->input = input;
     lexer->curr_token.type = TOKEN_UNDEFINED;
     return lexer;
 }
@@ -58,6 +58,8 @@ static int evaluate_token_type(char *token_content, size_t token_size)
         return TOKEN_SEMICOLON;
     else if (!strcmp(token_content, "\n"))
         return TOKEN_BACKSLASHN;
+    else if (!strcmp(token_content, "END_OF_INPUT"))
+        return TOKEN_END_OF_INPUT;
     else if (check_if_word(token_content, token_size))
         return TOKEN_WORD;
     else
@@ -101,6 +103,9 @@ static struct lexer *update_current_token(struct lexer *lexer)
         buffer[incr++] = c;
         c = io_peek(lexer->input);
     }
+
+    if (c == EOF)
+        strcpy(buffer, "END_OF_INPUT");
 
     size_t token_size = strlen(buffer);
     char *token_content = malloc(sizeof(char) * (token_size + 1));
