@@ -139,7 +139,7 @@ void input(struct lexer *lexer)
                     || token.type == FI || token.type == SEMICOLON)
             list(lexer);
         else
-            wrong_look_ahead(lexer, 'input');
+            wrong_look_ahead(lexer, "input");
         break;
     }
     }

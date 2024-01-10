@@ -6,4 +6,6 @@
 
 // struct ast *parse(struct lexer *lexer);
 
+void wrong_look_ahead(struct lexer *lexer, char *symbol);
+
 #endif

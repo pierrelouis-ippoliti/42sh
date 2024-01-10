@@ -1,11 +1,11 @@
 #include "parser.h"
 #include "../lexer/lexer.h"
 
-void wrong_look_ahead(struct lexer *lexer, struct token token)
+void wrong_look_ahead(struct lexer *lexer, char *symbol)
 {
     if (!lexer)
         return;
-    if (token.type == ERROR)
+    if (!symbol)
         return;
     // Use hlog from Louis to print error
 }
