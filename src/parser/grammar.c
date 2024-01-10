@@ -157,10 +157,18 @@ void input(struct lexer *lexer, struct ast *ast)
     }
     default:
     {
-        if (token.type == TOKEN_WORD || token.type == TOKEN_IF || token.type == TOKEN_THEN
+        /*if (token.type == TOKEN_WORD || token.type == TOKEN_IF || token.type == TOKEN_THEN
                     || token.type == TOKEN_THEN || token.type == TOKEN_ELIF || token.type == TOKEN_ELSE
                     || token.type == TOKEN_FI || token.type == TOKEN_SEMICOLON)
+            list(lexer, ast);*/
+        if (token.type == TOKEN_WORD)
+        {
             list(lexer, ast);
+            token = lexer_peek(lexer);
+            if (token.type != TOKEN_BACKSLASHN || token.type != TOKEN_END_OF_INPUT)
+                wrong_look_ahead(lexer, "input");
+            token = lexer_pop(lexer);
+        }
         else
             wrong_look_ahead(lexer, "input");
         break;
