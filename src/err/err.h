@@ -3,11 +3,20 @@
 
 enum err_degree
 {
-    LOG,
-    WARN,
-    ERROR
+    ERR_LOG,
+    ERR_WARN,
+    ERR_ERROR
 };
 
-void hlog(const char *msg, enum err_degree degree);
+#define DEGREES ((char const *[]){ "LOG", "WARN", "ERROR" })
+
+/*
+    Works like printf but with a special syntax and onto stderr
+*/
+void hlog_func(const char *format, char const *func_name, int line_num,
+               enum err_degree degree, ...);
+
+#define hlog(format, degree, ...)                                              \
+    hlog_func(format, __func__, __LINE__, degree, __VA_ARGS__)
 
 #endif

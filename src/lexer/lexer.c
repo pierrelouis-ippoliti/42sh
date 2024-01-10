@@ -1,9 +1,10 @@
+#include "lexer.h"
+
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#include "lexer.h"
 #include "../io_backend/io_backend.h"
 
 struct lexer *lexer_init(struct io_backend *input)
@@ -13,7 +14,7 @@ struct lexer *lexer_init(struct io_backend *input)
         return NULL;
 
     lexer->input = input;
-    lexer->curr_token.type = UNDEFINED;
+    lexer->curr_token.type = TOKEN_UNDEFINED;
     return lexer;
 }
 
@@ -21,8 +22,6 @@ void lexer_free(struct lexer *lexer)
 {
     if (!lexer)
         return;
-
-    free_io(lexer->input);
     free(lexer);
 }
 
@@ -43,28 +42,28 @@ static int check_if_word(char *token_content, size_t token_size)
 static int evaluate_token_type(char *token_content, size_t token_size)
 {
     if (!token_content)
-        return ERROR;
+        return TOKEN_ERROR;
 
     if (!strcmp(token_content, "if"))
-        return IF;
+        return TOKEN_IF;
     else if (!strcmp(token_content, "then"))
-        return THEN;
+        return TOKEN_THEN;
     else if (!strcmp(token_content, "elif"))
-        return ELIF;
+        return TOKEN_ELIF;
     else if (!strcmp(token_content, "else"))
-        return ELSE;
+        return TOKEN_ELSE;
     else if (!strcmp(token_content, "fi"))
-        return FI;
+        return TOKEN_FI;
     else if (!strcmp(token_content, ";"))
-        return SEMICOLON;
+        return TOKEN_SEMICOLON;
     else if (!strcmp(token_content, "\n"))
-        return BACKSLASHN;
+        return TOKEN_BACKSLASHN;
     else if (!strcmp(token_content, "END_OF_INPUT"))
-        return END_OF_INPUT;
+        return TOKEN_END_OF_INPUT;
     else if (check_if_word(token_content, token_size))
-        return WORD;
+        return TOKEN_WORD;
     else
-        return ERROR;
+        return TOKEN_ERROR;
 }
 
 static struct lexer *clear_spaces(struct lexer *lexer)
@@ -86,10 +85,10 @@ static struct lexer *update_current_token(struct lexer *lexer)
     if (!lexer)
         return NULL;
 
-    if (lexer->curr_token.type != UNDEFINED && lexer->curr_token.type != ERROR)
+    if (lexer->curr_token.type != TOKEN_UNDEFINED && lexer->curr_token.type != TOKEN_ERROR)
     {
         free(lexer->curr_token.value);
-        lexer->curr_token.type = UNDEFINED;
+        lexer->curr_token.type = TOKEN_UNDEFINED;
     }
 
     int c = io_peek(lexer->input);
@@ -119,7 +118,7 @@ static struct lexer *update_current_token(struct lexer *lexer)
 
 struct token lexer_pop(struct lexer *lexer)
 {
-    struct token token = { .type = ERROR, .value = NULL };
+    struct token token = { .type = TOKEN_ERROR, .value = NULL };
     if (!lexer)
         return token;
 
@@ -136,11 +135,11 @@ struct token lexer_pop(struct lexer *lexer)
 
 struct token lexer_peek(struct lexer *lexer)
 {
-    struct token token = { .type = ERROR, .value = NULL };
+    struct token token = { .type = TOKEN_ERROR, .value = NULL };
     if (!lexer)
         return token;
 
-    if (lexer->curr_token.type == UNDEFINED)
+    if (lexer->curr_token.type == TOKEN_UNDEFINED)
         return lexer_pop(lexer);
     return lexer->curr_token;
 }

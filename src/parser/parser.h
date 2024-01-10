@@ -4,6 +4,8 @@
 #include "../ast/ast.h"
 #include "../lexer/lexer.h"
 
-struct ast *parse(struct lexer *lex);
+// struct ast *parse(struct lexer *lexer);
+
+void wrong_look_ahead(struct lexer *lexer, char *symbol);
 
 #endif

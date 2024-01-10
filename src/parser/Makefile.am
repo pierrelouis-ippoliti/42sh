@@ -2,6 +2,7 @@ lib_LIBRARIES = libparser.a
 
 libparser_a_SOURCES =  \
   parser.c \
+  grammar.c \
   parser.h
 
 libparser_a_CPPFLAGS = -I$(top_srcdir)/src
