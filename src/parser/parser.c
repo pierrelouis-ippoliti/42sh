@@ -1,4 +1,5 @@
 #include "parser.h"
+#include "../lexer/lexer.h"
 
 /*
  * Complete grammar:
@@ -75,6 +76,74 @@
  *
  *    case_item = ['('] WORD { '|' WORD } ')' {'\n'} [compound_list] ;
 */
+
+void element(struct lexer *lexer)
+{
+    if (!lexer)
+        return;
+}
+
+void simple_command(struct lexer *lexer)
+{
+    if (!lexer)
+        return;
+}
+
+void command(struct lexer *lexer)
+{
+    if (!lexer)
+        return;
+}
+
+void pipeline(struct lexer *lexer)
+{
+    if (!lexer)
+        return;
+}
+
+void and_or(struct lexer *lexer)
+{
+    if (!lexer)
+        return;
+}
+
+void list(struct lexer *lexer)
+{
+    if (!lexer)
+        return;
+}
+
+void input(struct lexer *lexer)
+{
+    if (!lexer)
+        return;
+
+    struct token token = lexer_peek(lexer);
+
+    switch(token.type)
+    {
+    case END_OF_INPUT:
+    {
+        token = lexer_pop(lexer);
+        break;
+    }
+    case BACKSLASHN:
+    {
+        token = lexer_pop(lexer);
+        break;
+    }
+    default:
+    {
+        if (token.type == WORD || token.type == IF || token.type == THEN 
+                    || token.type == THEN || token.type == ELIF || token.type == ELSE 
+                    || token.type == FI || token.type == SEMICOLON)
+            list(lexer);
+        else
+            wrong_look_ahead(lexer, 'input');
+        break;
+    }
+    }
+}
 
 /*struct ast *parse(struct lexer *lexer)
 {
