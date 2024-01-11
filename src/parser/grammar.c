@@ -111,7 +111,11 @@ enum parser_status element(struct lexer **lexer, struct ast **ast)
 
     token = lexer_pop(*lexer);
     hlog("Token popped by lexer in element", ERR_LOG, NULL);
+
     // ADD TOKEN TO AST
+    struct ast *ast_new = ast_create(token);
+    ast_add_word(ast, ast_new);
+
     return PARSER_OK;
 }
 
