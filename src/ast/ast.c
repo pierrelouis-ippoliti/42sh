@@ -4,11 +4,11 @@
 
 #include "../lexer/lexer.h"
 
-struct ast_node *ast_create(struct token token)
+struct ast_node *ast_create(enum node_type type, void *value)
 {
     struct ast_node *node = malloc(sizeof(struct ast_node));
-    node->type = (int)token.type;
-    node->value = token.value;
+    node->type = type;
+    node->value = value;
     node->children = NULL;
     node->children_count = 0;
     return node;
