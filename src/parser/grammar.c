@@ -77,7 +77,7 @@
  *    case_item = ['('] WORD { '|' WORD } ')' {'\n'} [compound_list] ;
 */
 
-static struct simple_command *simple_command_init(void)
+static struct simple_command *simple_command_init(struct token token)
 {
     struct simple_command *simple_command = malloc(sizeof(struct simple_command));
     if (!simple_command)
@@ -86,7 +86,7 @@ static struct simple_command *simple_command_init(void)
     return simple_command;
 }
 
-static struct element *element_init(void)
+static struct element *element_init(struct token token)
 {
     struct element *element = malloc(sizeof(struct element));
     if (!element)
@@ -104,9 +104,11 @@ void element(struct lexer *lexer, struct ast *ast)
     if (token.type == WORD)
     {
         token = lexer_pop(lexer);
-        struct element *element = element_init();
-        // Add element node to AST
-        // Bisous fais de beaux reves XOXO
+        struct element *element = element_init(token);
+        struct ast *ast_new = ast_create();
+        ast_new->type = NODE_WORD;
+        ast_new->value = element;
+        ast = ast_add(ast, ast_new);
     }
     else
         wrong_look_ahead(lexer, "element");
@@ -122,7 +124,12 @@ void simple_command(struct lexer *lexer, struct ast *ast)
     {
         token = lexer_pop(lexer);
         struct simple_command *simple_command = simple_command_init();
-        // Add simple_command node to AST
+
+        struct ast *ast_new = ast_create();
+        ast_new->type = NODE_WORD;
+        ast_new->type = simple_command;
+        ast = ast_add(ast, ast_new);
+
         element(lexer, ast);
     }
     else
@@ -182,10 +189,6 @@ void input(struct lexer *lexer, struct ast *ast)
     }
     default:
     {
-        /*if (token.type == TOKEN_WORD || token.type == TOKEN_IF || token.type == TOKEN_THEN
-                    || token.type == TOKEN_THEN || token.type == TOKEN_ELIF || token.type == TOKEN_ELSE
-                    || token.type == TOKEN_FI || token.type == TOKEN_SEMICOLON)
-            list(lexer, ast);*/
         if (token.type == TOKEN_WORD)
         {
             list(lexer, ast);
