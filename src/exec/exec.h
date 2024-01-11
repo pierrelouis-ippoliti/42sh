@@ -1,9 +1,9 @@
 #ifndef EXEC_H
 # define EXEC_H
 
-#include "../ast.h"
-#include "../parser.h"
-#include "../err.h"
+#include "../ast/ast.h"
+#include "../parser/parser.h"
+#include "../err/err.h"
 
 #include <unistd.h>
 
