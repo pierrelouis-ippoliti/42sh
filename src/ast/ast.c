@@ -1,8 +1,44 @@
 #include "ast.h"
-#include <stdio.h>
 
-struct ast *create_ast(void)
+#include <stdlib.h>
+
+#include "lexer.h"
+
+struct ast_node *ast_create(struct token token)
 {
-	printf("creating ast");
-	return (NULL);
+    struct ast_node *node = malloc(sizeof(struct ast_node));
+    node->type = token.type;
+    node->value = token.value;
+    node->children = NULL;
+    node->children_count = 0;
+    return node;
+}
+
+void ast_add_word(struct ast_node *parent, struct ast_node *child)
+{
+    parent->children_count++;
+    parent->children = realloc(
+        parent->children, parent->children_count * sizeof(struct ast_node *));
+    parent->children[parent->children_count - 1] = child;
+}
+
+void ast_free(struct ast_node *node)
+{
+    if (node == NULL)
+        return;
+
+    for (size_t i = 0; i < node->children_count; i++)
+        ast_free(node->children[i]);
+
+    free(node->children);
+    free(node->value);
+    free(node);
+}
+
+void ast_destroy(struct ast_node **node)
+{
+    if (*node == NULL)
+        return;
+    ast_free(*node);
+    *node = NULL;
 }
