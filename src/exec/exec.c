@@ -1,9 +1,9 @@
 #include "exec.h"
 
-#include <unistd.h>
 #include <stdlib.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <unistd.h>
 
 int exec_simple_command(struct ast_node *ast)
 {
