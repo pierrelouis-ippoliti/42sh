@@ -7,10 +7,9 @@
 
 int exec_simple_command(struct ast_node *ast)
 {
-    struct simple_command cmd = ast.value;
-    char **command = malloc(sizeof(char *) * ast.children_count);
-    for (int i = 0; i < ast.children_count; i++)
-        command[i] = ast.children[i];
+    char **command = malloc(sizeof(char *) * ast->children_count);
+    for (int i = 0; i < ast->children_count; i++)
+        command[i] = ast->children[i];
     int pid = fork();
     if (pid == 0)
     {
