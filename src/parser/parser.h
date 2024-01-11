@@ -4,6 +4,14 @@
 #include "../ast/ast.h"
 #include "../lexer/lexer.h"
 
+enum parser_status
+{
+    PARSER_OK,
+    PARSER_UNEXPECTED_TOKEN,
+    PARSER_LEXER_NULL,
+    PARSER_AST_NULL
+};
+
 struct simple_command
 {
     struct word word;
@@ -15,8 +23,6 @@ struct element
     struct word word;
 };
 
-// struct ast *parse(struct lexer *lexer);
-
-void wrong_look_ahead(struct lexer *lexer, char *symbol);
+struct ast *parser_exit(enum parser_status parser_status, struct lexer **lexer, struct ast **ast);
 
 #endif
