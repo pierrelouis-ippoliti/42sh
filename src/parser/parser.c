@@ -1,7 +1,7 @@
 #include "parser.h"
 #include "../err/err.h"
 
-struct ast *parser_exit(enum parser_status parser_status, struct lexer **lexer, struct ast **ast)
+struct ast_node *parser_exit(enum parser_status parser_status, struct lexer **lexer, struct ast_node **ast)
 {
     if (parser_status == PARSER_OK)
     {
@@ -18,28 +18,14 @@ struct ast *parser_exit(enum parser_status parser_status, struct lexer **lexer, 
     }
 }
 
-/*int wrong_look_ahead(struct lexer *lexer, char *symbol)
+struct ast_node *parse(struct lexer *lexer)
 {
     if (!lexer)
     {
-        hlog("lexer null", ERR_ERROR, NULL);
-        return 1;
-    }
-    if (!symbol)
-        return 1;
-
-    hlog("No rule matched to non-terminal '%s' can generate look-ahead '%s'.", ERROR, symbol, lexer->curr_token->value);
-    return 2;
-    // Use hlog from Louis to print error
-}*/
-
-/*struct ast *parse(struct lexer *lexer)
-{
-    if (!lexer)
+        hlog("lexer null in parse() in parser.c", ERR_LOG, NULL);
         return NULL;
-}*/
-
-int tester(void)
-{
-	return (0);
+    }
+    struct token token = { .type = TOKEN_UNDEFINED, .value = NULL };
+    struct ast_node *root = ast_create(token);
+    return input(&lexer, &root);
 }

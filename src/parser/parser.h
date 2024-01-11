@@ -12,7 +12,7 @@ enum parser_status
     PARSER_AST_NULL
 };
 
-struct simple_command
+/*struct simple_command
 {
     struct word word;
     struct element *elements;
@@ -21,8 +21,10 @@ struct simple_command
 struct element
 {
     struct word word;
-};
+};*/
 
-struct ast *parser_exit(enum parser_status parser_status, struct lexer **lexer, struct ast **ast);
+struct ast_node *parser_exit(enum parser_status parser_status, struct lexer **lexer, struct ast_node **ast);
+struct ast_node *parse(struct lexer *lexer);
+struct ast_node* input(struct lexer **lexer, struct ast_node **ast);
 
 #endif

@@ -3,6 +3,8 @@
 
 #include <stddef.h>
 
+#include "../lexer/lexer.h"
+
 enum node_type
 {
     NODE_PIPELINE,
@@ -24,5 +26,11 @@ struct ast_node
     struct ast_node **children;
     size_t children_count;
 };
+
+struct ast_node *ast_create(struct token token);
+void ast_add_node(struct ast_node **parent, struct ast_node *child);
+void ast_add(struct ast_node *parent, void *child);
+void ast_free(struct ast_node *node);
+void ast_destroy(struct ast_node **node);
 
 #endif
