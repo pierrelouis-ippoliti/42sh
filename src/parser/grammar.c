@@ -77,23 +77,24 @@
  *    case_item = ['('] WORD { '|' WORD } ')' {'\n'} [compound_list] ;
 */
 
-static struct simple_command *simple_command_init(struct token token)
-{
-    struct simple_command *simple_command = malloc(sizeof(struct simple_command));
-    if (!simple_command)
-        return NULL;
+/* static struct simple_command *simple_command_init(struct token token)
+ * {
+ *      struct simple_command *simple_command = malloc(sizeof(struct simple_command));
+ *      if (!simple_command)
+ *          return NULL;
 
-    return simple_command;
-}
+ *      return simple_command;
+ * }
+ */
 
-static struct element *element_init(struct token token)
+/*static struct element *element_init(struct token token)
 {
     struct element *element = malloc(sizeof(struct element));
     if (!element)
         return NULL;
 
     return element;
-}
+}*/
 
 void element(struct lexer *lexer, struct ast *ast)
 {
@@ -101,17 +102,11 @@ void element(struct lexer *lexer, struct ast *ast)
         return;
 
     struct token token = lexer_peek(lexer);
-    if (token.type == WORD)
-    {
-        token = lexer_pop(lexer);
-        struct element *element = element_init(token);
-        struct ast *ast_new = ast_create();
-        ast_new->type = NODE_WORD;
-        ast_new->value = element;
-        ast = ast_add(ast, ast_new);
-    }
-    else
+    if (token.type != TOKEN_WORD)
         wrong_look_ahead(lexer, "element");
+
+    token = lexer_pop(lexer);
+    // ADD TOKEN TO AST
 }
 
 void simple_command(struct lexer *lexer, struct ast *ast)
@@ -120,19 +115,18 @@ void simple_command(struct lexer *lexer, struct ast *ast)
         return;
 
     struct token token = lexer_peek(lexer);
-    if (token.type == WORD)
+    if (token.type != TOKEN_WORD)
+        wrong_look_ahead(lexer, "simple_command");
+    token = lexer_pop(lexer);
+    // ADD TOKEN TO AST
+
+    token = lexer_peek(lexer);
+    while (token.type == TOKEN_WORD)
     {
-        token = lexer_pop(lexer);
-        struct simple_command *simple_command = simple_command_init();
-
-        struct ast *ast_new = ast_create();
-        ast_new->type = NODE_WORD;
-        ast_new->type = simple_command;
-        ast = ast_add(ast, ast_new);
-
         element(lexer, ast);
+        token = lexer_peek(lexer);
     }
-    else
+    if (token.type == TOKEN_ERROR)
         wrong_look_ahead(lexer, "simple_command");
 }
 
@@ -141,20 +135,29 @@ void simple_command(struct lexer *lexer, struct ast *ast)
  *      if (!lexer || !ast)
  *          return;
  *
- *      and_or(lexer, ast);
  *      struct token token = lexer_peek(lexer);
+ *      while (token.type == TOKEN_BACKSLASHN)
+ *      {
+ *          token = lexer_pop(lexer);
+ *          token = lexer_peek(lexer);
+ *      }
+ *
+ *      and_or(lexer, ast);
+ *
+ *      token = lexer_peek(lexer);
  *      if (token.type == TOKEN_SEMICOLON)
  *          token = lexer_pop(lexer);
  *
  *      token = lexer_peek(lexer);
- *      if (token.type == TOKEN_BACKSLASHN)
+ *      while (token.type == TOKEN_BACKSLASHN)
  *      {
- *          while (token.type == TOKEN_BACKSLASHN)
- *          {
- *              token = lexer_pop(lexer);
- *              token = lexer_peek(lexer);
- *          }
+ *          token = lexer_pop(lexer);
+ *          token = lexer_peek(lexer);
  *      }
+ *
+ *      token = lexer_peek(lexer);
+ *      if (token.type == TOKEN_WORD)
+ *          and_or(lexer, ast);
  * }
  */
 
