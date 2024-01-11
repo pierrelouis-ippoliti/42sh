@@ -3,26 +3,26 @@
 
 #include <stddef.h>
 
-struct word
+enum node_type
 {
-    char *value;
-    size_t len;
+    NODE_PIPELINE,
+    NODE_IF,
+    NODE_ELIF,
+    NODE_ELSE,
+    NODE_FI,
+    NODE_SEMICOLON,
+    NODE_BACKSLASHN,
+    NODE_WORD,
+    NODE_ERROR,
+    NODE_UNDEFINED
 };
 
-struct pipeline
+struct ast_node
 {
-    struct word *words;
-    size_t len;
-};
-
-struct list
-{
-    struct pipeline my_pipeline;
-};
-
-struct ast
-{
-    struct list my_list;
+    enum node_type type;
+    void *value;
+    struct ast_node **children;
+    size_t children_count;
 };
 
 #endif
