@@ -97,7 +97,7 @@ void command(struct lexer *lexer)
         return;
 }
 
-void pipeline(struct lexer *lexer)
+void ppeline(struct lexer *lexer)
 {
     if (!lexer)
         return;
