@@ -22,6 +22,12 @@ int io_peek(struct io_backend *io)
 {
     if (!io)
         return 0;
+    if (!io->curr_char)
+    {
+        int c = fgetc(io->file);
+        io->curr_char = c;
+        fseek(io->file, 0, SEEK_SET);
+    }
     return io->curr_char;
 }
 
@@ -52,7 +58,6 @@ struct io_backend *io_create(enum input_source input_source, const char *data)
         hlog("default switch no input :(", ERR_LOG, NULL);
         break;
     }
-    io_pop(io);
     return io;
 }
 
