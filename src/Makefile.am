@@ -3,6 +3,8 @@ SUBDIRS = ast \
       parser \
       lexer \
       io_backend \
+      pretty_printer \
+      exec \
       err
 
 bin_PROGRAMS = 42sh
@@ -18,4 +20,6 @@ bin_PROGRAMS = 42sh
        parser/libparser.a \
        lexer/liblexer.a \
        io_backend/libiobackend.a \
+       pretty_printer/libprettyprinter.a \
+       exec/libexec.a \
        err/liberr.a

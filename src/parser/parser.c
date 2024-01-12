@@ -1,8 +1,8 @@
 #include "parser.h"
 
+#include "../ast/ast.h"
 #include "../err/err.h"
 #include "../lexer/lexer.h"
-#include "../ast/ast.h"
 
 enum node_type convert_node_type(enum token_type token_type)
 {
@@ -32,19 +32,17 @@ enum node_type convert_node_type(enum token_type token_type)
         return NODE_PIPELINE;
 }
 
-struct ast_node *parser_exit(enum parser_status parser_status, struct lexer **lexer, struct ast_node **ast)
+struct ast_node *parser_exit(enum parser_status parser_status,
+                             struct ast_node **ast)
 {
     if (parser_status == PARSER_OK)
     {
-        lexer_free(*lexer);
         return *ast;
     }
     else
     {
-        if (*lexer)
-            lexer_free(*lexer);
-        /*if (*ast)
-            ast_free(*ast);*/
+        /*if (*lexer)
+            lexer_free(*lexer);*/
         return NULL;
     }
 }
