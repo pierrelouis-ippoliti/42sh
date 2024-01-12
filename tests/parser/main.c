@@ -8,7 +8,7 @@
 // PARSER MAIN
 int main(void)
 {
-    struct io_backend *input = io_create(INPUT_STRING, "echo foo; echo bar");
+    struct io_backend *input = io_create(INPUT_STRING, "echo 'salut'");
     struct lexer *lexer = lexer_init(input);
     struct ast_node *ast = parse(lexer);
     if (!ast)
@@ -24,7 +24,7 @@ int main(void)
 // LEXER MAIN
 /*int main(void)
 {
-    struct io_backend *input = io_create(INPUT_STRING, "cat -e Makefile");
+    struct io_backend *input = io_create(INPUT_STRING, "echo 'salut'");
     struct lexer *lexer = lexer_init(input);
     if (lexer)
     {
@@ -34,6 +34,7 @@ int main(void)
         while (token.type != TOKEN_END_OF_INPUT && incr != 5)
         {
             token = lexer_pop(lexer);
+            hlog("Token: %s", ERR_LOG, token.value);
             token = lexer_peek(lexer);
             incr++;
         }
