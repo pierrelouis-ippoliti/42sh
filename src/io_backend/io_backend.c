@@ -24,7 +24,8 @@ int io_peek(struct io_backend *io)
         return 0;
     int c = fgetc(io->file);
     io->curr_char = c;
-    fseek(io->file, -1, SEEK_CUR);
+    if (c != EOF)
+        fseek(io->file, -1, SEEK_CUR);
     return io->curr_char;
 }
 
