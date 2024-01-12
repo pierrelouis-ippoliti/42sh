@@ -113,13 +113,10 @@ enum parser_status element(struct lexer **lexer, struct ast_node **ast)
         return PARSER_UNEXPECTED_TOKEN;
 
     token = lexer_pop(*lexer);
-    hlog("klexer_pop(): %s", ERR_LOG, token.value);
     struct ast_node *ast_word =
         ast_create(convert_node_type(token.type), token.value);
     ast_add_node(ast, ast_word);
 
-    hlog("ast first child: %s", ERR_LOG, (*ast)->children[0]->value);
-    hlog("ast second child: %s", ERR_LOG, (*ast)->children[1]->value);
 
     return PARSER_OK;
 }
@@ -167,19 +164,16 @@ enum parser_status simple_command_list(struct lexer **lexer, struct ast_node **a
     ast_add_node(&ast_simple_command, ast_word);
 
     token = lexer_peek(*lexer);
-    hlog("lexer_peek(): %s", ERR_LOG, token.value);
     while (token.type == TOKEN_WORD)
     {
-        parser_status = element(lexer, &ast_word);
+        parser_status = element(lexer, &ast_simple_command);
         if (parser_status != PARSER_OK)
             return parser_status;
         token = lexer_peek(*lexer);
     }
 
-    hlog("ast_simple_command first child: %s", ERR_LOG, ast_simple_command->children[0]->value);
-    hlog("ast_simple_command second child: %s", ERR_LOG, ast_simple_command->children[1]->value);
-
     ast_add_node(ast, ast_simple_command);
+
     if (token.type == TOKEN_ERROR)
         return PARSER_UNEXPECTED_TOKEN;
     return PARSER_OK;
@@ -405,11 +399,10 @@ enum parser_status list(struct lexer **lexer, struct ast_node **ast)
         {
             struct ast_node *ast_list = ast_create(NODE_LIST, NULL);
             ast_add_node(&ast_list, *ast);
-            ast = &ast_list;
+            *ast = ast_list;
             parser_status = and_or(lexer, ast);
             if (parser_status != PARSER_OK)
                 return parser_status;
-            hlog("RETURN AFTER", ERR_LOG, NULL);
         }
         token = lexer_peek(*lexer);
     }
@@ -468,6 +461,10 @@ struct ast_node *input(struct lexer **lexer, struct ast_node **ast)
             if (token.type != TOKEN_BACKSLASHN
                 && token.type != TOKEN_END_OF_INPUT)
                 return parser_exit(PARSER_UNEXPECTED_TOKEN, ast);
+            // hlog("FIRST WORD OF LEFT: %s", ERR_LOG, (*ast)->children[0]->children[0]->value);
+            // hlog("SECOND WORD OF LEFT: %s", ERR_LOG, (*ast)->children[0]->children[1]->value);
+            // hlog("FIRST WORD OF RIGHT: %s", ERR_LOG, (*ast)->children[1]->children[0]->value);
+            // hlog("SECOND WORD OF RIGHT: %s", ERR_LOG, (*ast)->children[1]->children[1]->value);
             token = lexer_pop(*lexer);
         }
         else
