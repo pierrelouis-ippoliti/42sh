@@ -34,9 +34,12 @@ static int check_if_word(char *token_content, size_t token_size)
     if (!token_content)
         return 0;
 
+    // hlog("Check if word first character: %c", ERR_LOG, *(token_content));
+    // hlog("Check if word last character: %c", ERR_LOG, *(token_content + token_size - 1));
+
     if (*token_content == '\'')
     {
-        if (*(token_content + token_size) == '\'')
+        if (*(token_content + token_size - 1) == '\'')
             return 1;
         return 0;
     }
@@ -97,13 +100,11 @@ static struct lexer *update_current_token(struct lexer *lexer)
     }
 
     int c = io_peek(lexer->input);
-    hlog("First io_peek: %c", ERR_LOG, c);
     size_t incr = 0;
 
     lexer = clear_spaces(lexer);
 
     c = io_peek(lexer->input);
-    hlog("Second io_peek: %c", ERR_LOG, c);
     if (c == EOF || c == '\n')
     {
         strcpy(buffer, "END_OF_INPUT");
@@ -120,7 +121,6 @@ static struct lexer *update_current_token(struct lexer *lexer)
     while (c != 0 && c != EOF && c != ' ' && c != '\n')
     {
         c = io_pop(lexer->input);
-        hlog("First io_pop: %c", ERR_LOG, c);
         buffer[incr++] = c;
         c = io_peek(lexer->input);
     }
