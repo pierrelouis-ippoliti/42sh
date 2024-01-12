@@ -15,10 +15,6 @@ int main(void)
         hlog("AST NULL", ERR_ERROR, NULL);
     else
     {
-        hlog("FIRST WORD OF LEFT: %s", ERR_LOG, ast->children[0]->children[0]->value);
-        hlog("SECOND WORD OF LEFT: %s", ERR_LOG, ast->children[0]->children[1]->value);
-        hlog("FIRST WORD OF RIGHT: %s", ERR_LOG, ast->children[1]->children[0]->value);
-        hlog("SECOND WORD OF RIGHT: %s", ERR_LOG, ast->children[1]->children[1]->value);
         hlog("AST NOT NULL", ERR_LOG, NULL);
         pretty_print(ast);
     }
