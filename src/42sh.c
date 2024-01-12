@@ -2,7 +2,10 @@
 #include <string.h>
 
 #include "err/err.h"
+#include "exec/exec.h"
 #include "io_backend/io_backend.h"
+#include "parser/parser.h"
+#include "pretty_printer/pretty_printer.h"
 
 int main(int argc, char **argv)
 {
@@ -17,7 +20,12 @@ int main(int argc, char **argv)
         io = io_create(INPUT_STDIN, NULL);
 
     hlog("Reading input from %s", ERR_LOG, INPUT_SOURCES[io->source]);
-
+    struct lexer *lexer = lexer_init(io);
+    struct ast_node *ast = parse(lexer);
+    int status = exec(ast);
+    pretty_print(ast);
+    ast_free(ast);
+    lexer_free(lexer);
     io_free(io);
-    return (0);
+    return status;
 }

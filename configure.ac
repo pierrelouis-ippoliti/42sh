@@ -27,6 +27,8 @@ AC_CONFIG_FILES([
                     src/ast/Makefile
                     src/parser/Makefile
                     src/io_backend/Makefile
+                    src/pretty_printer/Makefile
+                    src/exec/Makefile
                     src/lexer/Makefile
                     src/err/Makefile
                     tests/Makefile
