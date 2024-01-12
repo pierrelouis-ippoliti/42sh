@@ -19,6 +19,7 @@ enum node_type
     NODE_BACKSLASHN,
     NODE_WORD,
     NODE_END_OF_INPUT,
+    NODE_LIST,
     NODE_ERROR,
     NODE_UNDEFINED
 };
