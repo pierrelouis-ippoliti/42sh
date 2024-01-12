@@ -123,7 +123,7 @@ enum parser_status element(struct lexer **lexer, struct ast_node **ast)
     return PARSER_OK;
 }
 
-static enum parser_status simple_command_root(struct lexer *lexer, struct ast_node **ast)
+static enum parser_status simple_command_root(struct lexer **lexer, struct ast_node **ast)
 {
     (*ast)->type = NODE_SIMPLE_COMMAND;
     enum parser_status parser_status = PARSER_OK;
@@ -163,7 +163,7 @@ enum parser_status simple_command_list(struct lexer **lexer, struct ast_node **a
 
     struct ast_node *ast_word =
         ast_create(convert_node_type(token.type), token.value);
-    ast_add_node(ast_simple_command, ast_word);
+    ast_add_node(&ast_simple_command, ast_word);
 
     token = lexer_peek(*lexer);
     while (token.type == TOKEN_WORD)
@@ -189,7 +189,7 @@ enum parser_status simple_command(struct lexer **lexer, struct ast_node **ast)
 
     if ((*ast)->type == NODE_ROOT)
         return simple_command_root(lexer, ast);
-    else if ((*ast->type == NODE_SIMPLE_COMMAND))
+    else if ((*ast)->type == NODE_SIMPLE_COMMAND)
         return simple_command_list(lexer, ast);
     else
         return PARSER_UNEXPECTED_TOKEN;

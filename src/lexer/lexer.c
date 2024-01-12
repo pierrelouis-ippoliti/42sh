@@ -36,7 +36,7 @@ static int check_if_word(char *token_content, size_t token_size)
 
     if (*token_content == '\'')
     {
-        if (*(token_content + token_size) == '\'')
+        if (*(token_content + token_size - 1) == '\'')
             return 1;
         return 0;
     }
@@ -84,37 +84,23 @@ static struct lexer *clear_spaces(struct lexer *lexer)
     return lexer;
 }
 
-static struct lexer *update_current_token(struct lexer *lexer)
+static struct lexer *apply_special_character(struct lexer *lexer, char *string)
 {
-    if (!lexer)
-        return NULL;
+    io_pop(lexer->input);
+    strcpy(buffer, string);
+    buffer_length = strlen(buffer);
+    char *token_content = malloc(sizeof(char) * (buffer_length + 1));
+    strcpy(token_content, buffer);
+    *(token_content + buffer_length) = '\0';
+    lexer->curr_token.type = evaluate_token_type(token_content, buffer_length);
+    lexer->curr_token.value = token_content;
+    return lexer;
+}
 
-    if (lexer->curr_token.type != TOKEN_UNDEFINED
-        && lexer->curr_token.type != TOKEN_ERROR)
-    {
-        free(lexer->curr_token.value);
-        lexer->curr_token.type = TOKEN_UNDEFINED;
-    }
-
-    int c = io_peek(lexer->input);
-    size_t incr = 0;
-
-    lexer = clear_spaces(lexer);
-
-    c = io_peek(lexer->input);
-    if (c == EOF c == '\n')
-    {
-        strcpy(buffer, "END_OF_INPUT");
-        buffer_length = 12;
-        char *token_content = malloc(sizeof(char) * (buffer_length + 1));
-        strcpy(token_content, buffer);
-        *(token_content + buffer_length) = '\0';
-        lexer->curr_token.type = evaluate_token_type(token_content, buffer_length);
-        lexer->curr_token.value = token_content;
-        return lexer;
-    }
-
-    while (c != 0 && c != EOF && c != ' ' && c != '\n')
+static struct lexer *apply_word(struct lexer *lexer, int c)
+{
+    int incr = 0;
+    while (c != 0 && c != EOF && c != ' ' && c != '\n' && c != ';')
     {
         c = io_pop(lexer->input);
         buffer[incr++] = c;
@@ -129,6 +115,31 @@ static struct lexer *update_current_token(struct lexer *lexer)
     lexer->curr_token.value = token_content;
 
     return lexer;
+}
+
+static struct lexer *update_current_token(struct lexer *lexer)
+{
+    if (!lexer)
+        return NULL;
+
+    if (lexer->curr_token.type != TOKEN_UNDEFINED
+        && lexer->curr_token.type != TOKEN_ERROR)
+    {
+        free(lexer->curr_token.value);
+        lexer->curr_token.type = TOKEN_UNDEFINED;
+    }
+
+    lexer = clear_spaces(lexer);
+    int c = io_peek(lexer->input);
+
+    if (c == EOF)
+        return apply_special_character(lexer, "END_OF_INPUT");
+    else if (c == '\n')
+        return apply_special_character(lexer, "\n");
+    else if (c == ';')
+        return apply_special_character(lexer, ";");
+    else
+        return apply_word(lexer, c);
 }
 
 struct token lexer_pop(struct lexer *lexer)
