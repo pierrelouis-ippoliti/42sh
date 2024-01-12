@@ -1,12 +1,12 @@
-#include "err.h"
-#include "lexer.h"
-#include "parser.h"
-#include "ast.h"
-#include "io_backend.h"
-#include "pretty_printer.h"
+#include "../../src/err/err.h"
+#include "../../src/lexer/lexer.h"
+#include "../../src/parser/parser.h"
+#include "../../src/ast/ast.h"
+#include "../../src/io_backend/io_backend.h"
+#include "../../src/pretty_printer/pretty_printer.h"
 
 // PARSER MAIN
-/*int main(void)
+int main(void)
 {
     struct io_backend *input = io_create(INPUT_STRING, "cat -e Makefil");
     struct lexer *lexer = lexer_init(input);
@@ -19,17 +19,12 @@
         pretty_print(ast);
     }
     return 0;
-}*/
+}
 
 // LEXER MAIN
-int main(void)
+/*int main(void)
 {
     struct io_backend *input = io_create(INPUT_STRING, "cat -e Makefile");
-    /*int d = 0;
-    while ((d = io_peek(input)) != EOF)
-    {
-        hlog("%d %d", ERR_LOG, d, io_pop(input));
-    }*/
     struct lexer *lexer = lexer_init(input);
     if (lexer)
     {
@@ -46,4 +41,4 @@ int main(void)
     else
         hlog("LEXER NULL", ERR_WARN, NULL);
     return 0;
-}
+}*/
