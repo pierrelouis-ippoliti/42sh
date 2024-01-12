@@ -15,22 +15,34 @@
 void hlog_func(const char *format, char const *func_name, int line_num,
                enum err_degree degree, ...)
 {
-    switch (degree)
+    if (LOG_MODE != 0)
     {
-    case ERR_LOG:
-        fprintf(stderr, "\033[1;96m[LOG] ");
-        break;
-    case ERR_WARN:
-        fprintf(stderr, "\033[1;33m[WARN] ");
-        break;
-    case ERR_ERROR:
-        fprintf(stderr, "\033[1;31m[ERROR] ");
-        break;
+        switch (degree)
+        {
+        case ERR_LOG:
+            if (LOG_MODE == 3)
+                fprintf(stderr, "\033[1;96m[LOG] ");
+            else
+                return;
+            break;
+        case ERR_WARN:
+            if (LOG_MODE >= 2)
+                fprintf(stderr, "\033[1;33m[WARN] ");
+            else
+                return;
+            break;
+        case ERR_ERROR:
+            if (LOG_MODE >= 1)
+                fprintf(stderr, "\033[1;31m[ERROR] ");
+            else
+                return;
+            break;
+        }
+        fprintf(stderr, "%s():%d \033[0m", func_name, line_num);
+        va_list args;
+        va_start(args, degree);
+        vfprintf(stderr, format, args);
+        fprintf(stderr, "\n");
+        va_end(args);
     }
-    fprintf(stderr, "%s():%d \033[0m", func_name, line_num);
-    va_list args;
-    va_start(args, degree);
-    vfprintf(stderr, format, args);
-    fprintf(stderr, "\n");
-    va_end(args);
 }
