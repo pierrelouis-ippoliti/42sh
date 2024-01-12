@@ -3,8 +3,6 @@ BIN="src/42sh"
 REF="bash --posix"
 REPORT="tests/report.xml"
 
-echo a
-
 if [ ! -f $BIN ]; then
     echo "Binary not found"
     ls src
@@ -60,7 +58,7 @@ execute_tests_string()
     rm -rf bin_outfiles/*
     BIN_OUTPUT=$($BIN -c "$line" 2>/dev/null)
     BIN_OUTPUTERR=$($BIN -c "$line" 2>&1 >/dev/null)
-    $BIN -c "$line" 2>/dev/null
+    $BIN -c "$line" 2>/dev/null >/dev/null
     BIN_EXITCODE=$?
     
     end=$(date +'%s.%N')
@@ -80,23 +78,23 @@ print_test_result()
         echo -ne ❌
         echo -e $GREY " $line" $END
             
-        if [ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]; then
-            echo bash output:
-            echo $BASH_OUTPUT
-            echo output:
-            echo $BIN_OUTPUT
-        fi
+        #if [ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]; then
+        #    echo bash output:
+        #    echo $BASH_OUTPUT
+        #    echo output:
+        #    echo $BIN_OUTPUT
+        #fi
+        #    
+        #if [ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]; then
+        #    echo bash exitcode: '"'$BASH_EXITCODE'"' 
+        #    echo exitcode: '"'$BIN_EXITCODE'"'
+        #fi
             
-        if [ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]; then
-            echo bash exitcode: '"'$BASH_EXITCODE'"' 
-            echo exitcode: '"'$BIN_EXITCODE'"'
-        fi
-            
-        if [ "$OUTFILES_DIFF" ]; then
-            echo $OUTFILES_DIFF
-        fi
-#            echo bash outputerr: $BASH_OUTPUTERR
-#            echo outputerr: $BIN_OUTPUTERR
+        #if [ "$OUTFILES_DIFF" ]; then
+        #    echo $OUTFILES_DIFF
+        #fi
+        # echo bash outputerr: $BASH_OUTPUTERR
+        # echo outputerr: $BIN_OUTPUTERR
     fi
 }
 
@@ -128,7 +126,6 @@ log_test_result()
 
 run_tests()
 {
-    echo ?
     mkdir outfiles
     mkdir bash_outfiles
     mkdir bin_outfiles
@@ -145,20 +142,13 @@ run_tests()
             tests=0
             passed=0
             ((file_id++))
-            while IFS= read -r line; do
-                ((tests++))
-                execute_tests_string
-                print_test_result
-            done < "tests/tests/$file"
-            failures="$((tests-passed))"
-			echo \<testsuite id\=\"testsuite$file_id\" name\=\"$file\" tests\=\"$tests\" failures\=\"$failures\"\> >>$REPORT
-            tests=0
-            passed=0
+			echo \<testsuite id\=\"testsuite$file_id\" name\=\"$file\"\> >>$REPORT
             testsuitename=$file
             echo -e $RED $BOLD " ------------ $file" $END
             while IFS= read -r line; do
                 ((tests++))
                 execute_tests_string
+                print_test_result
 				log_test_result
             done < "tests/tests/$file"
 			echo \<\/testsuite\> >>$REPORT
@@ -180,9 +170,6 @@ run_tests()
 
 # PROGRAM
 
-echo a
-echo $#
-
 if [ $# -eq 0 ]; then
     files="basic builtins pipes redirections syntax"
 elif [ $# -eq 1 ] && [ "$1" == "help" ]; then
@@ -192,8 +179,6 @@ elif [ $# -eq 1 ] && [ "$1" == "help" ]; then
 else
     files="$@"
 fi
-
-echo cc
 
 run_tests
 
