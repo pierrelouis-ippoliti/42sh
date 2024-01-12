@@ -10,6 +10,7 @@ char *tab[] = { [NODE_PIPELINE] = "pipeline",
                 [NODE_ELIF] = "elif",
                 [NODE_ELSE] = "else",
                 [NODE_FI] = "fi",
+                [NODE_LIST] = "list",
                 [NODE_SEMICOLON] = ";",
                 [NODE_BACKSLASHN] = "\\n",
                 [NODE_SIMPLE_COMMAND] = "simple_command" };

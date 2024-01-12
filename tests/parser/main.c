@@ -16,6 +16,10 @@ int main(void)
     else
     {
         hlog("AST NOT NULL", ERR_LOG, NULL);
+        hlog("FIRST TOKEN LEFT: %s", ERR_LOG, ast->children[0]->children[0]->value);
+        hlog("SECOND TOKEN LEFT: %s", ERR_LOG, ast->children[0]->children[1]->value);
+        hlog("FIRST TOKEN RIGHT: %s", ERR_LOG, ast->children[1]->children[0]->value);
+        hlog("SECOND TOKEN LRIGHT: %s", ERR_LOG, ast->children[1]->children[1]->value);
         pretty_print(ast);
     }
     return 0;
