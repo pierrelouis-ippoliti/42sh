@@ -22,12 +22,9 @@ int io_peek(struct io_backend *io)
 {
     if (!io)
         return 0;
-    if (!io->curr_char)
-    {
-        int c = fgetc(io->file);
-        io->curr_char = c;
-        fseek(io->file, 0, SEEK_SET);
-    }
+    int c = fgetc(io->file);
+    io->curr_char = c;
+    fseek(io->file, -1, SEEK_CUR);
     return io->curr_char;
 }
 
