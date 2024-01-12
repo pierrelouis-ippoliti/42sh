@@ -31,6 +31,7 @@ AC_CONFIG_FILES([
                     src/exec/Makefile
                     src/lexer/Makefile
                     src/err/Makefile
+                    src/builtins/Makefile
                     tests/Makefile
                 ])
 AC_OUTPUT

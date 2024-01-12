@@ -22,4 +22,5 @@ bin_PROGRAMS = 42sh
        io_backend/libiobackend.a \
        pretty_printer/libprettyprinter.a \
        exec/libexec.a \
+       builtins/libbuiltins.a \
        err/liberr.a
