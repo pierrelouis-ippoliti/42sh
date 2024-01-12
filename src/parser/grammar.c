@@ -389,16 +389,13 @@ struct ast_node* input(struct lexer **lexer, struct ast_node **ast)
 
     switch (token.type)
     {
+    case TOKEN_END_OF_INPUT:
         token = lexer_pop(*lexer);
         break;
-    }
     case TOKEN_BACKSLASHN:
-    {
         token = lexer_pop(*lexer);
         break;
-    }
     default:
-    {
         if (token.type == TOKEN_WORD)
         {
             parser_status = list(lexer, ast);
@@ -412,7 +409,6 @@ struct ast_node* input(struct lexer **lexer, struct ast_node **ast)
         else
             return parser_exit(PARSER_UNEXPECTED_TOKEN, lexer, ast);
         break;
-    }
     }
     return parser_exit(PARSER_OK, lexer, ast);
 }
