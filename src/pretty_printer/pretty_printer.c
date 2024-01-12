@@ -27,7 +27,7 @@ static void _pretty_print(struct ast_node *ast, int level)
         printf("%s\n", tab[ast->type]);
         for (size_t i = 0; i < ast->children_count; i++)
         {
-            _pretty_print(ast->children[i], ++level);
+            _pretty_print(ast->children[i], level + 2);
         }
     }
 }
