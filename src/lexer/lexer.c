@@ -5,8 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../io_backend/io_backend.h"
 #include "../err/err.h"
+#include "../io_backend/io_backend.h"
 
 static char buffer[4096] = { 0 };
 static size_t buffer_length = 0;
@@ -104,14 +104,15 @@ static struct lexer *update_current_token(struct lexer *lexer)
 
     c = io_peek(lexer->input);
     hlog("Second io_peek: %c", ERR_LOG, c);
-    if (c == EOF)
+    if (c == EOF || c == '\n')
     {
         strcpy(buffer, "END_OF_INPUT");
         buffer_length = 12;
         char *token_content = malloc(sizeof(char) * (buffer_length + 1));
         strcpy(token_content, buffer);
         *(token_content + buffer_length) = '\0';
-        lexer->curr_token.type = evaluate_token_type(token_content, buffer_length);
+        lexer->curr_token.type =
+            evaluate_token_type(token_content, buffer_length);
         lexer->curr_token.value = token_content;
         return lexer;
     }
