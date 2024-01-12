@@ -28,4 +28,4 @@ struct ast_node *parse(struct lexer *lexer);
 struct ast_node* input(struct lexer **lexer, struct ast_node **ast);
 enum node_type convert_node_type(enum token_type token_type);
 
-#endif
+#endif /* ! PARSER_H */

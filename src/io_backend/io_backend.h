@@ -35,4 +35,4 @@ int io_peek(struct io_backend *io);
  */
 int io_pop(struct io_backend *io);
 
-#endif
+#endif /* ! IO_BACKEND_H */

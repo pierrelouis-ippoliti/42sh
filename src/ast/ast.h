@@ -37,4 +37,4 @@ void ast_add(struct ast_node *parent, void *child);
 void ast_free(struct ast_node *node);
 void ast_destroy(struct ast_node **node);
 
-#endif
+#endif /* ! AST_H */

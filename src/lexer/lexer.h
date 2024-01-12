@@ -53,4 +53,4 @@ struct token lexer_peek(struct lexer *lexer);
  */
 struct token lexer_pop(struct lexer *lexer);
 
-#endif
+#endif /* ! LEXER_H */

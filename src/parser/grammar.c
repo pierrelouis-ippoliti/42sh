@@ -57,9 +57,11 @@
  *       ;
  *
  *    compound_list =
- *        {'\n'} and_or { ( ';' | '&' | '\n' ) {'\n'} and_or } [ ';' | '&' ] {'\n'} ;
+ *        {'\n'} and_or { ( ';' | '&' | '\n' ) {'\n'} and_or } [ ';' | '&' ]
+ * {'\n'} ;
  *
- *    rule_for = 'for' WORD ( [';'] | [ {'\n'} 'in' { WORD } ( ';' | '\n' ) ] ) {'\n'} 'do' compound_list 'done' ;
+ *    rule_for = 'for' WORD ( [';'] | [ {'\n'} 'in' { WORD } ( ';' | '\n' ) ] )
+ * {'\n'} 'do' compound_list 'done' ;
  *
  *    rule_while = 'while' compound_list 'do' compound_list 'done' ;
  *
@@ -77,7 +79,7 @@
  *    case_clause = case_item { ';;' {'\n'} case_item } [';;'] {'\n'} ;
  *
  *    case_item = ['('] WORD { '|' WORD } ')' {'\n'} [compound_list] ;
-*/
+ */
 
 /* static struct simple_command *simple_command_init(struct token token)
  * {
@@ -385,9 +387,7 @@ struct ast_node* input(struct lexer **lexer, struct ast_node **ast)
     enum parser_status parser_status = PARSER_OK;
     struct token token = lexer_peek(*lexer);
 
-    switch(token.type)
-    {
-    case TOKEN_END_OF_INPUT:
+    switch (token.type)
     {
         token = lexer_pop(*lexer);
         break;
