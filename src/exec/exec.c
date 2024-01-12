@@ -4,6 +4,8 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include <string.h>
+#include "../builtins/builtins.h"
 
 int is_builtin(char *cmd)
 {
@@ -16,16 +18,37 @@ int is_builtin(char *cmd)
 	return (0);
 }
 
-int exec_simple_command(struct ast_node *ast)
+char **get_args(struct ast_node *ast)
+{
+    char **res = malloc(sizeof(char *) * (ast->children_count + 1));
+	for (size_t i = 0; i < ast->children_count; i++)
+	    res[i] = ast->children[i]->value;
+	res[ast->children_count] = NULL;
+    return (res);
+}
+
+int exec_builtin(struct ast_node *ast)
+{
+    char **args = get_args(ast);
+    int ret = 1;
+    if (strcmp(args[0], "echo") == 0)
+        ret = echo(args);
+    else if (strcmp(args[0], "true") == 0)
+        ret = 0;
+    else if (strcmp(args[0], "false") == 0)
+        ret = 1;
+    else
+        hlog("Unkown Builtin", 2, NULL);
+    return (free(args), ret);
+}
+
+int exec_extern_command(struct ast_node *ast)
 {
     int pid = fork();
     if (pid == 0)
     {
-    	char **command = malloc(sizeof(char *) * (ast->children_count + 1));
-	    for (size_t i = 0; i < ast->children_count; i++)
-	        command[i] = ast->children[i]->value;
-	    command[ast->children_count] = NULL;
-        if (execvp(command[0], command) == -1)
+        char **args = get_args(ast);
+        if (execvp(args[0], args) == -1)
             hlog("Execvp failed\n", 2, NULL);
         exit(1);
     }
@@ -38,6 +61,14 @@ int exec_simple_command(struct ast_node *ast)
         return (WEXITSTATUS(status));
     }
     return 2;
+}
+
+int exec_simple_command(struct ast_node *ast)
+{
+    if (is_builtin(ast->children[0]->value))
+        return (exec_builtin(ast));
+    else
+        return (exec_extern_command(ast));
 }
 
 int exec(struct ast_node *ast)
