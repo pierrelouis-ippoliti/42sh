@@ -5,17 +5,17 @@
 
 enum token_type
 {
-    TOKEN_IF,
-    TOKEN_THEN,
-    TOKEN_ELIF,
-    TOKEN_ELSE,
-    TOKEN_FI,
-    TOKEN_SEMICOLON,
-    TOKEN_BACKSLASHN,
-    TOKEN_WORD,
-    TOKEN_END_OF_INPUT,
-    TOKEN_ERROR,
-    TOKEN_UNDEFINED
+    TOKEN_IF = 0,
+    TOKEN_THEN = 1,
+    TOKEN_ELIF = 2,
+    TOKEN_ELSE = 3,
+    TOKEN_FI = 4,
+    TOKEN_SEMICOLON = 5,
+    TOKEN_BACKSLASHN = 6,
+    TOKEN_WORD = 7,
+    TOKEN_END_OF_INPUT = 8,
+    TOKEN_ERROR = 9,
+    TOKEN_UNDEFINED = 10
 };
 
 struct token

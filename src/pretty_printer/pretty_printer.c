@@ -1,6 +1,10 @@
-#include "pretty_printer.h"
+#include <stdio.h>
 
-char tab[] = 
+#include "pretty_printer.h"
+#include "../ast/ast.h"
+#include "../err/err.h"
+
+char *tab[] =
 {
     [NODE_PIPELINE] = "pipeline",
     [NODE_IF] = "if",
@@ -8,22 +12,22 @@ char tab[] =
     [NODE_ELSE] = "else",
     [NODE_FI] = "fi",
     [NODE_SEMICOLON] = ";",
-    [NODE_BACKSLASHN] = "backslashn"
-
+    [NODE_BACKSLASHN] = "backslashn",
+    [NODE_SIMPLE_COMMAND] = "simple_command"
 };
 
 static void _pretty_print(struct ast_node *ast, int level)
 {
     for (int i = 0; i < level; i++)
         printf(" ");
-    if (ast->type == NODE_WORD) 
-        printf("%s\n", ast->value);
+    if (ast->type == NODE_WORD)
+        printf("%s\n", (char *)ast->value);
     else
     {
         printf("%s\n", tab[ast->type]);
-        for (int i = 0; i < ast->children_count; i++)
+        for (size_t i = 0; i < ast->children_count; i++)
         {
-            _pretty_print(ast->children[i], 2);
+            _pretty_print(ast->children[i], ++level);
         }
     }
 }

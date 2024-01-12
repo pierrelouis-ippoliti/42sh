@@ -7,9 +7,20 @@
 
 enum node_type
 {
+    NODE_PIPELINE,
     NODE_SIMPLE_COMMAND,
+    NODE_IF,
+    NODE_THEN,
+    NODE_ELIF,
+    NODE_ELSE,
+    NODE_FI,
+    NODE_ROOT,
+    NODE_SEMICOLON,
+    NODE_BACKSLASHN,
     NODE_WORD,
-    NODE_ROOT
+    NODE_END_OF_INPUT,
+    NODE_ERROR,
+    NODE_UNDEFINED
 };
 
 struct ast_node
