@@ -51,7 +51,21 @@ int print_interpreted(const char *str)
             case 't':
                 dprintf(1, "\t");
                 break;
+
+            case '\\':
+                dprintf(1, "\\");
+                break;
+
+            case 'r':
+                dprintf(1, "\r");
+                break;
+
+            case 'v':
+                dprintf(1, "\v");
+                break;
+
             default:
+                dprintf(1, "\\%c", str[i]);
                 break;
             }
         }
@@ -89,9 +103,4 @@ int     echo(char **args)
         if (have_endline)
                 dprintf(1, "\n");
         return (0);
-}
-
-int main(int argc, char **argv)
-{
-    return (echo (argv + 1));
 }
