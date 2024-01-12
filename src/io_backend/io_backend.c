@@ -13,8 +13,10 @@ int io_pop(struct io_backend *io)
         return 0;
     if (!io->file)
         return 0;
-    int c = fgetc(io->file);
-    io->curr_char = c;
+    if (!io->curr_char)
+        io_peek(io);
+    int c = io->curr_char;
+    io->curr_char = 0;
     return c;
 }
 
@@ -22,10 +24,11 @@ int io_peek(struct io_backend *io)
 {
     if (!io)
         return 0;
-    int c = fgetc(io->file);
-    io->curr_char = c;
-    if (c != EOF)
-        fseek(io->file, -1, SEEK_CUR);
+    if (!io->curr_char)
+    {
+        int c = fgetc(io->file);
+        io->curr_char = c;
+    }
     return io->curr_char;
 }
 

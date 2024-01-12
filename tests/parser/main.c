@@ -25,6 +25,8 @@ int main(void)
 /*int main(void)
 {
     struct io_backend *input = io_create(INPUT_STRING, "echo 'salut'");
+    // struct io_backend *input = io_create(INPUT_STRING, "cat -e Makefile");
+    // struct io_backend *input = io_create(INPUT_STDIN, NULL);
     struct lexer *lexer = lexer_init(input);
     if (lexer)
     {
