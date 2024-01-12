@@ -6,7 +6,7 @@
 #include "../../src/pretty_printer/pretty_printer.h"
 
 // PARSER MAIN
-int main(void)
+/*int main(void)
 {
     struct io_backend *input = io_create(INPUT_STRING, "echo 'salut'");
     struct lexer *lexer = lexer_init(input);
@@ -19,10 +19,10 @@ int main(void)
         pretty_print(ast);
     }
     return 0;
-}
+}*/
 
 // LEXER MAIN
-/*int main(void)
+int main(void)
 {
     struct io_backend *input = io_create(INPUT_STRING, "echo 'salut'");
     // struct io_backend *input = io_create(INPUT_STRING, "cat -e Makefile");
@@ -44,4 +44,4 @@ int main(void)
     else
         hlog("LEXER NULL", ERR_WARN, NULL);
     return 0;
-}*/
+}
