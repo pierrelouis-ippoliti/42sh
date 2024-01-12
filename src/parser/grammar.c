@@ -108,17 +108,18 @@ enum parser_status element(struct lexer **lexer, struct ast_node **ast)
     if (!(*ast))
         return PARSER_AST_NULL;
 
-    if (!ast)
-        hlog("AST NULL IN ELEMENT SO NOT OK", ERR_ERROR, NULL);
-
     struct token token = lexer_peek(*lexer);
     if (token.type != TOKEN_WORD)
         return PARSER_UNEXPECTED_TOKEN;
 
     token = lexer_pop(*lexer);
+    hlog("klexer_pop(): %s", ERR_LOG, token.value);
     struct ast_node *ast_word =
         ast_create(convert_node_type(token.type), token.value);
     ast_add_node(ast, ast_word);
+
+    hlog("ast first child: %s", ERR_LOG, (*ast)->children[0]->value);
+    hlog("ast second child: %s", ERR_LOG, (*ast)->children[1]->value);
 
     return PARSER_OK;
 }
@@ -166,13 +167,17 @@ enum parser_status simple_command_list(struct lexer **lexer, struct ast_node **a
     ast_add_node(&ast_simple_command, ast_word);
 
     token = lexer_peek(*lexer);
+    hlog("lexer_peek(): %s", ERR_LOG, token.value);
     while (token.type == TOKEN_WORD)
     {
-        parser_status = element(lexer, ast);
+        parser_status = element(lexer, &ast_word);
         if (parser_status != PARSER_OK)
             return parser_status;
         token = lexer_peek(*lexer);
     }
+
+    hlog("ast_simple_command first child: %s", ERR_LOG, ast_simple_command->children[0]->value);
+    hlog("ast_simple_command second child: %s", ERR_LOG, ast_simple_command->children[1]->value);
 
     ast_add_node(ast, ast_simple_command);
     if (token.type == TOKEN_ERROR)
@@ -189,7 +194,7 @@ enum parser_status simple_command(struct lexer **lexer, struct ast_node **ast)
 
     if ((*ast)->type == NODE_ROOT)
         return simple_command_root(lexer, ast);
-    else if ((*ast)->type == NODE_SIMPLE_COMMAND)
+    else if ((*ast)->type == NODE_LIST)
         return simple_command_list(lexer, ast);
     else
         return PARSER_UNEXPECTED_TOKEN;
@@ -379,7 +384,6 @@ enum parser_status and_or(struct lexer **lexer, struct ast_node **ast)
 
 enum parser_status list(struct lexer **lexer, struct ast_node **ast)
 {
-    // hlog("Enter in list in parser", ERR_LOG, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))
@@ -405,6 +409,7 @@ enum parser_status list(struct lexer **lexer, struct ast_node **ast)
             parser_status = and_or(lexer, ast);
             if (parser_status != PARSER_OK)
                 return parser_status;
+            hlog("RETURN AFTER", ERR_LOG, NULL);
         }
         token = lexer_peek(*lexer);
     }

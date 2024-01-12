@@ -6,27 +6,26 @@
 #include "../../src/pretty_printer/pretty_printer.h"
 
 // PARSER MAIN
-/*int main(void)
+int main(void)
 {
-    struct io_backend *input = io_create(INPUT_STRING, "echo 'salut'");
+    struct io_backend *input = io_create(INPUT_STRING, "echo foo; echo bar");
     struct lexer *lexer = lexer_init(input);
     struct ast_node *ast = parse(lexer);
     if (!ast)
         hlog("AST NULL", ERR_ERROR, NULL);
     else
     {
+        hlog("TOTOTTOTO", ERR_WARN, NULL);
         hlog("AST NOT NULL", ERR_LOG, NULL);
         pretty_print(ast);
     }
     return 0;
-}*/
+}
 
 // LEXER MAIN
-int main(void)
+/*int main(void)
 {
-    struct io_backend *input = io_create(INPUT_STRING, "echo 'salut'");
-    // struct io_backend *input = io_create(INPUT_STRING, "cat -e Makefile");
-    // struct io_backend *input = io_create(INPUT_STDIN, NULL);
+    struct io_backend *input = io_create(INPUT_STRING, "cat -e Makefile");
     struct lexer *lexer = lexer_init(input);
     if (lexer)
     {
@@ -36,7 +35,6 @@ int main(void)
         while (token.type != TOKEN_END_OF_INPUT && incr != 5)
         {
             token = lexer_pop(lexer);
-            hlog("Token: %s", ERR_LOG, token.value);
             token = lexer_peek(lexer);
             incr++;
         }
@@ -44,4 +42,4 @@ int main(void)
     else
         hlog("LEXER NULL", ERR_WARN, NULL);
     return 0;
-}
+}*/
