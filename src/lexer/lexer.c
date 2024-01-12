@@ -97,14 +97,12 @@ static struct lexer *update_current_token(struct lexer *lexer)
     }
 
     int c = io_peek(lexer->input);
-    hlog("First io_peek: %c", ERR_LOG, c);
     size_t incr = 0;
 
     lexer = clear_spaces(lexer);
 
     c = io_peek(lexer->input);
-    hlog("Second io_peek: %c", ERR_LOG, c);
-    if (c == EOF)
+    if (c == EOF c == '\n')
     {
         strcpy(buffer, "END_OF_INPUT");
         buffer_length = 12;
@@ -119,7 +117,6 @@ static struct lexer *update_current_token(struct lexer *lexer)
     while (c != 0 && c != EOF && c != ' ' && c != '\n')
     {
         c = io_pop(lexer->input);
-        hlog("First io_pop: %c", ERR_LOG, c);
         buffer[incr++] = c;
         c = io_peek(lexer->input);
     }

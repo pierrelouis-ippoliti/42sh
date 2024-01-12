@@ -8,7 +8,7 @@
 // PARSER MAIN
 int main(void)
 {
-    struct io_backend *input = io_create(INPUT_STRING, "cat -e Makefil");
+    struct io_backend *input = io_create(INPUT_STRING, "echo foo; echo bar");
     struct lexer *lexer = lexer_init(input);
     struct ast_node *ast = parse(lexer);
     if (!ast)
