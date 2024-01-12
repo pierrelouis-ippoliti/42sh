@@ -6,7 +6,7 @@
 #include "../../src/pretty_printer/pretty_printer.h"
 
 // PARSER MAIN
-/*int main(void)
+int main(void)
 {
     struct io_backend *input = io_create(INPUT_STRING, "cat -e Makefil");
     struct lexer *lexer = lexer_init(input);
@@ -19,20 +19,15 @@
         pretty_print(ast);
     }
     return 0;
-}*/
+}
 
 // LEXER MAIN
-int main(void)
+/*int main(void)
 {
     // struct io_backend *input = io_create(INPUT_STRING, "cat -e Makefile");
     // struct io_backend *input = io_create(INPUT_STDIN, NULL);
     struct io_backend *input = io_create(INPUT_FILE, "test.sh");
-    char b = 0;
-    while ((b = io_peek(input)) != EOF)
-    {
-        hlog("b: %c", ERR_LOG, b);
-    }
-    /*struct lexer *lexer = lexer_init(input);
+    struct lexer *lexer = lexer_init(input);
     if (lexer)
     {
         struct token token = { .type = TOKEN_UNDEFINED, .value = NULL };
@@ -46,6 +41,6 @@ int main(void)
         }
     }
     else
-        hlog("LEXER NULL", ERR_WARN, NULL);*/
+        hlog("LEXER NULL", ERR_WARN, NULL);
     return 0;
-}
+}*/
