@@ -1,7 +1,7 @@
-#include <string.h>
+#include <errno.h>
 #include <stddef.h>
 #include <stdio.h>
-#include <errno.h>
+#include <string.h>
 #include <unistd.h>
 
 int valid_option(char c)
@@ -9,10 +9,10 @@ int valid_option(char c)
     return (c == 'n' || c == 'E' || c == 'e');
 }
 
-size_t     check_options(char **args, int *have_endline, int *interpretation)
+size_t check_options(char **args, int *have_endline, int *interpretation)
 {
-    size_t  i;
-    size_t  j;
+    size_t i;
+    size_t j;
 
     i = 1;
     *have_endline = 1;
@@ -30,14 +30,14 @@ size_t     check_options(char **args, int *have_endline, int *interpretation)
                 *interpretation = 1;
             j++;
         }
-            i++;
+        i++;
     }
     return (i);
 }
 
 int print_interpreted(const char *str)
 {
-    for (size_t i = 0; i < strlen(str);i++)
+    for (size_t i = 0; i < strlen(str); i++)
     {
         if (str[i] == '\\' && i + 1 < strlen(str))
         {
@@ -47,7 +47,7 @@ int print_interpreted(const char *str)
             case 'n':
                 dprintf(1, "\n");
                 break;
-            
+
             case 't':
                 dprintf(1, "\t");
                 break;
@@ -88,19 +88,19 @@ int _echo(char **args, int interpretation)
     }
 }
 
-int     echo(char **args)
+int echo(char **args)
 {
-        size_t  j;
-        int have_endline;
-        int interpretation;
+    size_t j;
+    int have_endline;
+    int interpretation;
 
-        if (!args || !args[0] || strcmp(args[0], "echo") != 0)
-                return (1);
-        if (write(1, "", 0) == -1)
-                return (perror("minishell: cd"), 1);
-        j = check_options(args, &have_endline, &interpretation);
-        _echo(args + j, interpretation);
-        if (have_endline)
-                dprintf(1, "\n");
-        return (0);
+    if (!args || !args[0] || strcmp(args[0], "echo") != 0)
+        return (1);
+    if (write(1, "", 0) == -1)
+        return (perror("minishell: cd"), 1);
+    j = check_options(args, &have_endline, &interpretation);
+    _echo(args + j, interpretation);
+    if (have_endline)
+        dprintf(1, "\n");
+    return (0);
 }
