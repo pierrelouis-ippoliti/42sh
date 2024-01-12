@@ -9,6 +9,7 @@ enum node_type
 {
     NODE_SIMPLE_COMMAND,
     NODE_WORD,
+    NODE_ROOT
 };
 
 struct ast_node
