@@ -1,7 +1,7 @@
 <br />
 <div align="center">
   <a href="https://github.com/github_username/repo_name">
-    <img src="https://fr.yohan.world/wp-content/uploads/sites/2/2019/05/42sh.jpg" alt="42sh" height="100">
+    <img src="https://fr.yohan.world/wp-content/uploads/sites/2/2019/05/42sh.jpg" alt="42sh" height="200">
   </a>
 
 <h3 align="center">42sh</h3>
@@ -89,17 +89,45 @@ _Pour plus d'informations, voir la [Documentation]()_
 ## Roadmap
 
 - [ ] STEP 1
-    - [x] Simple Lexer
-    - [x] Simple parser
-    - [x] Simple AST
-    - [x] IO Backend
+    - [x] [Simple Commands](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/1)
     - [x] Testsuite
     - [x] Gitlab CI
-    - [] If node
-    - [] Compound list
+    - [ ] [Single Quotes](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/4)
+    - [ ] [Commandes IF](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/2)
+    - [ ] [Compound Lists](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/3)
+    - [ ] Command Lists
+    - [ ] [Builtin true/false](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/5)
+    - [ ] [Builtin echo](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/6)
+    - [ ] [Commentaires](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/7)
 - [ ] STEP 2
+    - [ ] Redirections
+    - [ ] Pipelines
+    - [ ] Negation
+    - [ ] While/until
+    - [ ] Operators
+    - [ ] Double quotes
+    - [ ] Variables
+    - [ ] For
 - [ ] STEP 3
+    - [ ] Builtin exit
+    - [ ] Builtin cd
+    - [ ] Builtin export
+    - [ ] Builtin continue/break
+    - [ ] Builtin dot
+    - [ ] Builtin unset
+    - [ ] Command Blocks
+    - [ ] Functions
+    - [ ] Command substitution
+    - [ ] Subshells
 - [ ] STEP 4
+    - [ ] Case
+    - [ ] Aliases
+    - [ ] Field splitting
+- [ ] BONUS
+    - [ ] Tilde expansion
+    - [ ] Path expansion
+    - [ ] Arithmetic expansion
+    - [ ] Here-documents
 
 <!-- Auteurs -->
 ## Auteurs
