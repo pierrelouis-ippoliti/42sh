@@ -10,10 +10,10 @@ int exec_simple_command(struct ast_node *ast)
     int pid = fork();
     if (pid == 0)
     {
-    	char **command = malloc(sizeof(char *) * (ast->children_count + 1));
-	    for (size_t i = 0; i < ast->children_count; i++)
-	        command[i] = ast->children[i]->value;
-	    command[ast->children_count] = NULL;
+        char **command = malloc(sizeof(char *) * (ast->children_count + 1));
+        for (size_t i = 0; i < ast->children_count; i++)
+            command[i] = ast->children[i]->value;
+        command[ast->children_count] = NULL;
         if (execvp(command[0], command) == -1)
             hlog("Execvp failed\n", 2, NULL);
         exit(1);
@@ -31,7 +31,7 @@ int exec_simple_command(struct ast_node *ast)
 
 int exec(struct ast_node *ast)
 {
-	if (ast == NULL)
+    if (ast == NULL)
         return (hlog("AST is NULL\n", 2, NULL), 1);
     if (ast->type == NODE_SIMPLE_COMMAND)
         exec_simple_command(ast);

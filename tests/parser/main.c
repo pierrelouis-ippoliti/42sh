@@ -1,8 +1,8 @@
+#include "../../src/ast/ast.h"
 #include "../../src/err/err.h"
+#include "../../src/io_backend/io_backend.h"
 #include "../../src/lexer/lexer.h"
 #include "../../src/parser/parser.h"
-#include "../../src/ast/ast.h"
-#include "../../src/io_backend/io_backend.h"
 #include "../../src/pretty_printer/pretty_printer.h"
 
 // PARSER MAIN

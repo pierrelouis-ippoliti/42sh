@@ -117,11 +117,11 @@ enum parser_status element(struct lexer **lexer, struct ast_node **ast)
         ast_create(convert_node_type(token.type), token.value);
     ast_add_node(ast, ast_word);
 
-
     return PARSER_OK;
 }
 
-static enum parser_status simple_command_root(struct lexer **lexer, struct ast_node **ast)
+static enum parser_status simple_command_root(struct lexer **lexer,
+                                              struct ast_node **ast)
 {
     (*ast)->type = NODE_SIMPLE_COMMAND;
     enum parser_status parser_status = PARSER_OK;
@@ -149,7 +149,8 @@ static enum parser_status simple_command_root(struct lexer **lexer, struct ast_n
     return PARSER_OK;
 }
 
-enum parser_status simple_command_list(struct lexer **lexer, struct ast_node **ast)
+enum parser_status simple_command_list(struct lexer **lexer,
+                                       struct ast_node **ast)
 {
     struct ast_node *ast_simple_command = ast_create(NODE_SIMPLE_COMMAND, NULL);
     enum parser_status parser_status = PARSER_OK;
@@ -410,7 +411,6 @@ enum parser_status list(struct lexer **lexer, struct ast_node **ast)
         return PARSER_UNEXPECTED_TOKEN;
     return PARSER_OK;
 
-
     /*switch(token.type)
     {
     case TOKEN_SEMICOLON:
@@ -461,10 +461,12 @@ struct ast_node *input(struct lexer **lexer, struct ast_node **ast)
             if (token.type != TOKEN_BACKSLASHN
                 && token.type != TOKEN_END_OF_INPUT)
                 return parser_exit(PARSER_UNEXPECTED_TOKEN, ast);
-            // hlog("FIRST WORD OF LEFT: %s", ERR_LOG, (*ast)->children[0]->children[0]->value);
-            // hlog("SECOND WORD OF LEFT: %s", ERR_LOG, (*ast)->children[0]->children[1]->value);
-            // hlog("FIRST WORD OF RIGHT: %s", ERR_LOG, (*ast)->children[1]->children[0]->value);
-            // hlog("SECOND WORD OF RIGHT: %s", ERR_LOG, (*ast)->children[1]->children[1]->value);
+            // hlog("FIRST WORD OF LEFT: %s", ERR_LOG,
+            // (*ast)->children[0]->children[0]->value); hlog("SECOND WORD OF
+            // LEFT: %s", ERR_LOG, (*ast)->children[0]->children[1]->value);
+            // hlog("FIRST WORD OF RIGHT: %s", ERR_LOG,
+            // (*ast)->children[1]->children[0]->value); hlog("SECOND WORD OF
+            // RIGHT: %s", ERR_LOG, (*ast)->children[1]->children[1]->value);
             token = lexer_pop(*lexer);
         }
         else
