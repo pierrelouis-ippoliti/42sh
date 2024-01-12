@@ -23,7 +23,7 @@ int main(int argc, char **argv)
     struct lexer *lexer = lexer_init(io);
     struct ast_node *ast = parse(lexer);
     int status = exec(ast);
-    pretty_print(ast);
+    // pretty_print(ast);
     ast_free(ast);
     lexer_free(lexer);
     io_free(io);
