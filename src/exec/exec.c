@@ -5,6 +5,17 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+int is_builtin(char *cmd)
+{
+	if (strcmp(cmd, "echo") == 0)
+		return (1);
+	else if (strcmp(cmd, "true") == 0)
+		return (1);
+	else if (strcmp(cmd, "false") == 0)
+		return (1);
+	return (0);
+}
+
 int exec_simple_command(struct ast_node *ast)
 {
     int pid = fork();
