@@ -4,8 +4,28 @@
 #include "../ast/ast.h"
 #include "../lexer/lexer.h"
 
-// struct ast *parse(struct lexer *lexer);
+enum parser_status
+{
+    PARSER_OK,
+    PARSER_UNEXPECTED_TOKEN,
+    PARSER_LEXER_NULL,
+    PARSER_AST_NULL
+};
 
-void wrong_look_ahead(struct lexer *lexer, char *symbol);
+/*struct simple_command
+{
+    struct word word;
+    struct element *elements;
+};
+
+struct element
+{
+    struct word word;
+};*/
+
+struct ast_node *parser_exit(enum parser_status parser_status, struct lexer **lexer, struct ast_node **ast);
+struct ast_node *parse(struct lexer *lexer);
+struct ast_node* input(struct lexer **lexer, struct ast_node **ast);
+enum node_type convert_node_type(enum token_type token_type);
 
 #endif /* ! PARSER_H */

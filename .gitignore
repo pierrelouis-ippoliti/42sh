@@ -2,7 +2,10 @@
 compile
 configure
 configure.status
-Makefile
+/Makefile
+src/*/Makefile
+src/Makefile
+tests/Makefile
 config.status
 depcomp
 configure~
