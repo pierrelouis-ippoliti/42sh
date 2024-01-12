@@ -29,7 +29,7 @@ int exec_simple_command(struct ast_node *ast)
 
 int exec(struct ast_node *ast)
 {
-    if (ast.type == NODE_SIMPLE_COMMAND)
+    if (ast->type == NODE_SIMPLE_COMMAND)
         exec_simple_command(ast);
     else
         hlog("Cant handle other node type for the moment\n", 2, NULL);
