@@ -86,7 +86,7 @@ int exec_if(struct ast_node *ast)
     {
         return (exec_list(ast->children[3]));
     }
-    int i;
+    size_t i;
     for (i = 4; i < ast->children_count && ast->children[i]->type == NODE_ELIF; i+= 4)
     {
         if  (exec_list(ast->children[i + 1]) == 1)
