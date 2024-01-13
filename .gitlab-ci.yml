@@ -14,7 +14,7 @@ build-job:
   artifacts:
     when: always
     paths:
-      - 42sh
+      - src/42sh
 
 clang-format:
   image: ubuntu:bionic
