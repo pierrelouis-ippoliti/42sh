@@ -108,7 +108,7 @@ log_test_result()
 		echo '  ' '<failure message="test failed" type="ERROR">' >>$REPORT
 		if [ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]; then
 			echo '    ' bash output: >>$REPORT
-			echo '    ' $BASH_OUTPUT | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g' >>$REPORT
+			echo '    ' $BASH_OUTPUT \ >>$REPORT
 			echo '    ' output:      >>$REPORT
 			echo '    ' $BIN_OUTPUT  | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g' >>$REPORT
 		fi 
@@ -119,8 +119,8 @@ log_test_result()
  		if [ "$OUTFILES_DIFF" ]; then
 			echo '    ' $OUTFILES_DIFF  | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g'   >>$REPORT
 		fi
-        echo bash outputerr: $BASH_OUTPUTERR >>$REPORT
-        echo outputerr: $BIN_OUTPUTERR >>$REPORT
+        echo bash outputerr: $BASH_OUTPUTERR | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g' >>$REPORT
+        echo outputerr: $BIN_OUTPUTERR | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g' >>$REPORT
 		echo '  </failure>'           >>$REPORT
 		echo '</testcase>'          >>$REPORT
 	fi
