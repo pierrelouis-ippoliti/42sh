@@ -40,6 +40,14 @@ void hfree(void *adr);
 void free_hmap();
 
 /**
+** \brief POSIX realloc but also adds to linked-list
+** \param ptr ddress of the pointer to realloc
+** \param size allocates size bytes
+** \return a pointer to the reallocated memory
+*/
+void *hrealloc(void *ptr, size_t size);
+
+/**
 ** \brief Free everything allocated by hmap (even struct)
 */
 void hmap_destroy();

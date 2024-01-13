@@ -100,11 +100,12 @@ static struct lexer *apply_special_character(struct lexer *lexer, char *string)
     }
     strcpy(buffer, string);
     buffer_length = strlen(buffer);
-    char *token_content = malloc(sizeof(char) * (buffer_length + 1));
+    char *token_content = hmalloc(sizeof(char) * (buffer_length + 1));
     strcpy(token_content, buffer);
     *(token_content + buffer_length) = '\0';
     lexer->curr_token.type = evaluate_token_type(token_content, buffer_length);
     lexer->curr_token.value = token_content;
+    g_42sh->lexer = lexer;
     return lexer;
 }
 
@@ -119,12 +120,12 @@ static struct lexer *apply_word(struct lexer *lexer, int c)
     }
 
     buffer_length = strlen(buffer);
-    char *token_content = malloc(sizeof(char) * (buffer_length + 1));
+    char *token_content = hmalloc(sizeof(char) * (buffer_length + 1));
     strcpy(token_content, buffer);
     *(token_content + incr) = '\0';
     lexer->curr_token.type = evaluate_token_type(token_content, buffer_length);
     lexer->curr_token.value = token_content;
-
+    g_42sh->lexer = lexer;
     return lexer;
 }
 
@@ -136,13 +137,12 @@ static struct lexer *update_current_token(struct lexer *lexer)
     if (lexer->curr_token.type != TOKEN_UNDEFINED
         && lexer->curr_token.type != TOKEN_ERROR)
     {
-        free(lexer->curr_token.value);
+        hfree(lexer->curr_token.value);
         lexer->curr_token.type = TOKEN_UNDEFINED;
     }
 
     lexer = clear_spaces(lexer);
     int c = io_peek(lexer->input);
-
     if (c == EOF)
         return apply_special_character(lexer, "END_OF_INPUT");
     else if (c == '#')
@@ -161,7 +161,7 @@ struct token lexer_pop(struct lexer *lexer)
     if (!lexer)
         return token;
 
-    char *value = malloc(sizeof(char) * (buffer_length + 1));
+    char *value = hmalloc(sizeof(char) * (buffer_length + 1));
     strcpy(value, buffer);
     *(value + buffer_length) = '\0';
     token.value = value;
@@ -182,7 +182,7 @@ struct token lexer_peek(struct lexer *lexer)
     {
         if (buffer_length)
         {
-            char *value = malloc(sizeof(char) * (buffer_length + 1));
+            char *value = hmalloc(sizeof(char) * (buffer_length + 1));
             strcpy(value, buffer);
             *(value + buffer_length) = '\0';
             token.value = value;
