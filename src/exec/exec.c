@@ -102,11 +102,7 @@ int exec_if(struct ast_node *ast)
 
 int exec(struct ast_node *ast)
 {
-<<<<<<< HEAD
 	if (ast == NULL)
-=======
-    if (ast == NULL)
->>>>>>> 14a608dc0334d79fb570ebfa37c8b86d496b639b
         return (hlog("AST is NULL\n", 2, NULL), 2);
     if (ast->type == NODE_SIMPLE_COMMAND)
         return (exec_simple_command(ast));
