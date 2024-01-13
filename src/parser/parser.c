@@ -1,8 +1,6 @@
 #include "parser.h"
 
-#include "../ast/ast.h"
-#include "../err/err.h"
-#include "../lexer/lexer.h"
+#include "../main/42sh.h"
 
 enum node_type convert_node_type(enum token_type token_type)
 {
@@ -55,5 +53,6 @@ struct ast_node *parse(struct lexer *lexer)
         return NULL;
     }
     struct ast_node *ast_root = ast_create(NODE_ROOT, NULL);
+    g_42sh->ast = ast_root;
     return input(&lexer, &ast_root);
 }

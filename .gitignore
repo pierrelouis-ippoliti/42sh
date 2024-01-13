@@ -5,6 +5,7 @@ configure.status
 /Makefile
 src/*/Makefile
 src/Makefile
+tests/*/test
 tests/Makefile
 config.status
 depcomp

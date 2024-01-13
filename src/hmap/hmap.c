@@ -77,7 +77,9 @@ void hfree(void *ptr)
 void free_hmap()
 {
     struct hmap_link *node = g_42sh->hmap->root;
-    while (node->right)
+    if (!node)
+        return;
+    while (node)
     {
         free(node->ptr);
         struct hmap_link *del = node;

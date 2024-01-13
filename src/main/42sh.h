@@ -11,6 +11,9 @@
 typedef struct shell
 {
     struct hmap *hmap;
+    struct io_backend *io;
+    struct lexer *lexer;
+    struct ast_node *ast;
 } hshell;
 
 extern hshell *g_42sh;

@@ -5,8 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../err/err.h"
-#include "../io_backend/io_backend.h"
+#include "../main/42sh.h"
 
 static char buffer[4096] = { 0 };
 static size_t buffer_length = 0;
@@ -19,6 +18,7 @@ struct lexer *lexer_init(struct io_backend *input)
 
     lexer->input = input;
     lexer->curr_token.type = TOKEN_UNDEFINED;
+    g_42sh->lexer = lexer;
     return lexer;
 }
 
@@ -35,7 +35,8 @@ static int check_if_word(char *token_content, size_t token_size)
         return 0;
 
     // hlog("Check if word first character: %c", ERR_LOG, *(token_content));
-    // hlog("Check if word last character: %c", ERR_LOG, *(token_content + token_size - 1));
+    // hlog("Check if word last character: %c", ERR_LOG, *(token_content +
+    // token_size - 1));
 
     if (*token_content == '\'')
     {
