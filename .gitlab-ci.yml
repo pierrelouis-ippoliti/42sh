@@ -33,7 +33,7 @@ moulinette:
   image: ubuntu:bionic
   stage: test
   script: apt update && apt install -y bash coreutils bc;
-    bash tests/checker.sh
+    make check
   artifacts:
     when: always
     paths:
