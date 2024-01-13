@@ -1,3 +1,5 @@
+echo '          ' | cat -e
+echo | |
 cat checker | grep a
 cat checker | grep a | grep b
 echo coucou | wc -l

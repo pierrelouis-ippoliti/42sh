@@ -1,0 +1,6 @@
+ls
+ls;
+ls -la
+cat Makefile.am
+dontexists
+      

@@ -180,8 +180,7 @@ run_tests()
 # PROGRAM
 
 if [ $# -eq 0 ]; then
-    #files="basic if builtins pipes redirections syntax"
-    files="basic if echo"
+    files="1.4_simple_command  1.5_command_lists  1.6_if  1.8_single_quotes  1.9_true_false 1.10_echo  1.11_comments"
 elif [ $# -eq 1 ] && [ "$1" == "help" ]; then
     echo "run all tests: ./checker"
     echo "run some particular tests: ./checker [testfile1] [testfile2] ..."

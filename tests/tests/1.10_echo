@@ -1,0 +1,34 @@
+echo -E '\n'
+echo -E '\t'
+echo -E '\k'
+echo '\n'
+echo '\t'
+echo '\k'
+echo -ne '\n'
+echo -ne '\t'
+echo salut
+echo ab cd ef
+echo
+echo -nnnk lourd
+echoSalut
+echo -Ef -nk -e test
+echo-nSalut
+echo ca va
+echo        ca         va    k
+echo '          ' | cat -e
+echo -p
+echo --------n
+echo > <
+EechoE
+.echo.
+echo *
+echo '*'
+echo D*
+echo *Z
+echo *t hola
+echo S*
+echo hola*hola *
+echo 'hola'
+echo ''hola''
+echo ''h'o'la''
+e'cho hola'
