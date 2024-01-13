@@ -1,10 +1,10 @@
 #include "../../src/hmap/hmap.h"
 
-hshell *g_42sh = NULL;
+struct shell *g_42sh = NULL;
 
 int main(void)
 {
-    g_42sh = malloc(sizeof(hshell));
+    g_42sh = malloc(sizeof(struct shell));
     struct hmap *hmap = hmap_init();
     g_42sh->hmap = hmap;
     int *data = hmalloc(sizeof(int));

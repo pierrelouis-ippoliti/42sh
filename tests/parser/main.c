@@ -6,12 +6,12 @@
 #include "../../src/parser/parser.h"
 #include "../../src/pretty_printer/pretty_printer.h"
 
-hshell *g_42sh = NULL;
+struct shell *g_42sh = NULL;
 
 // PARSER MAIN
 int main(void)
 {
-    g_42sh = malloc(sizeof(hshell));
+    g_42sh = malloc(sizeof(struct shell));
     io_create(INPUT_STRING, "if true; then echo a else echo b");
     lexer_init(g_42sh->io);
     parse(g_42sh->lexer);
