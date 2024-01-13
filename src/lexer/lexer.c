@@ -88,21 +88,43 @@ static struct lexer *clear_spaces(struct lexer *lexer)
 // returns value
 static char *remove_singlequote(char *buffer, size_t buffer_length)
 {
-    char *value = buffer;
-    if (*buffer == '\'')
+    buffer_length = buffer_length + 1;
+    /*char *value = buffer;
+    size_t count = 0;
+    while (*value != 0)
     {
-        if (*(buffer + buffer_length - 1) == '\'')
+        if (*value == '\'')
         {
-            for (size_t i = 0; i < buffer_length - 1; i++)
+            hlog("first: %d", ERR_ERROR, count);
+            char *val = value + 1;
+            size_t co = count;
+            while (*val && *val != '\'')
             {
-                value[i] = value[i + 1];
+                val++;
+                co++;
             }
-            value[buffer_length - 2] = 0;
-            value = hrealloc(value, sizeof(char) * buffer_length - 1);
+            if (*val == '\'')
+            {
+                hlog("second: %d", ERR_ERROR, co);
+                for (size_t i = count; i < buffer_length - count; i++)
+                {
+                    buffer[i] = buffer[i + 1];
+                }
+                hlog("first after: %s", ERR_ERROR, buffer);
+                for (size_t i = co; i < buffer_length - co; i++)
+                {
+                    buffer[i] = buffer[i + 1];
+                }
+                hlog("second after: %s", ERR_ERROR, buffer);
+                buffer_length = buffer_length - 2;
+                buffer = hrealloc(buffer, sizeof(char) * buffer_length);
+            }
         }
-        return value;
+        value++;
+        count++;
     }
-    return value;
+    hlog("buffer: %s", ERR_ERROR, buffer);*/
+    return buffer;
 }
 
 static struct lexer *apply_special_character(struct lexer *lexer, char *string)
