@@ -2,3 +2,13 @@ ls '..'
 ls '.'
 ls ''..''
 ls '''''..'''''
+echo test ';'
+';' echo test
+if true; then echo bonjour; else echo bonsoir; 'fi'
+'if' true ; then echo bonjour; else echo bonsoir; fi
+if true ';' then echo bonjour; else echo bonsoir; fi
+'true'
+'false'
+'echo' salut
+'echo' 'salut' ';'
+''echo'' machin
