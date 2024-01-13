@@ -88,19 +88,19 @@ int exec_list(struct ast_node *ast)
 
 int exec_if(struct ast_node *ast)
 {
-    if (exec_list(ast->children[1]) == 1)
+    if (exec_simple_command(ast->children[1]) == 0)
     {
-        return (exec_list(ast->children[3]));
+        return (exec_simple_command(ast->children[3]));
     }
     size_t i;
     for (i = 4; i < ast->children_count && ast->children[i]->type == NODE_ELIF; i+= 4)
     {
-        if  (exec_list(ast->children[i + 1]) == 1)
-            return (exec_list(ast->children[i + 3]));
+        if  (exec_simple_command(ast->children[i + 1]) == 1)
+            return (exec_simple_command(ast->children[i + 3]));
     }
     if (i < ast->children_count && ast->children[i]->type == NODE_ELSE)
     {
-        return (exec_list(ast->children[i + 1]));
+        return (exec_simple_command(ast->children[i + 1]));
     }
     return (0);
 }
@@ -114,7 +114,7 @@ int exec(struct ast_node *ast)
     else if (ast->type == NODE_LIST)
         return (exec_list(ast));
     else if (ast->type == NODE_RULE_IF)
-        return (exec_list(ast));
+        return (exec_if(ast));
     else if (ast->type == NODE_ROOT)
         return (exec(ast->children[0]));
     else
