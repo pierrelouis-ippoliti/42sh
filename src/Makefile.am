@@ -6,4 +6,5 @@ SUBDIRS = ast \
       pretty_printer \
       hmap \
       exec \
+      builtins \
       err
