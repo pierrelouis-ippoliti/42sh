@@ -1,10 +1,10 @@
 #include "../../src/ast/ast.h"
 #include "../../src/err/err.h"
+#include "../../src/hmap/hmap.h"
 #include "../../src/io_backend/io_backend.h"
 #include "../../src/lexer/lexer.h"
 #include "../../src/parser/parser.h"
 #include "../../src/pretty_printer/pretty_printer.h"
-#include "../../src/hmap/hmap.h"
 
 hshell *g_42sh = NULL;
 

@@ -44,7 +44,6 @@ int main(int argc, char **argv)
     lexer_init(g_42sh->io);
     parse(g_42sh->lexer);
     int status = exec(g_42sh->ast);
-    pretty_print(g_42sh->ast);
     free_shell();
     return status;
 }
