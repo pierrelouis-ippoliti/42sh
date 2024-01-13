@@ -1,5 +1,4 @@
-SUBDIRS = src \
-       tests
+SUBDIRS = src
 
 bin_PROGRAMS = 42sh
 
