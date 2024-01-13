@@ -112,7 +112,7 @@ int exec(struct ast_node *ast)
         return (exec_simple_command(ast));
     else if (ast->type == NODE_LIST)
         return (exec_list(ast));
-    else if (ast->type == NODE_IF)
+    else if (ast->type == NODE_RULE_IF)
         return (exec_list(ast));
     else if (ast->type == NODE_ROOT)
         return (exec(ast->children[0]));
