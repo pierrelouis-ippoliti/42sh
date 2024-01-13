@@ -12,7 +12,7 @@ struct shell *g_42sh = NULL;
 int main(void)
 {
     g_42sh = malloc(sizeof(struct shell));
-    io_create(INPUT_STRING, "if true; then echo a else echo b");
+    io_create(INPUT_STRING, "if true; then echo a else echo b;");
     lexer_init(g_42sh->io);
     parse(g_42sh->lexer);
     if (!g_42sh->ast)
