@@ -21,7 +21,7 @@ void push_hmap(void *ptr)
         return;
     }
     struct hmap_link *bef = g_42sh->hmap->root;
-    while (bef->right != NULL)
+    while (bef->right)
     {
         bef = bef->right;
     }
@@ -43,6 +43,19 @@ void remove_hmap(void *ptr)
     }
     if (bef)
     {
+        if (bef->left)
+        {
+            bef->left->right = bef->right;
+        }
+        else
+        {
+            g_42sh->hmap->root = bef->right;
+        }
+        if (bef->right)
+        {
+            bef->right->left = bef->left;
+        }
+        free(bef);
     }
 }
 
@@ -55,7 +68,28 @@ void *hmalloc(size_t size)
     return adr;
 }
 
+void hfree(void *ptr)
+{
+    remove_hmap(ptr);
+    free(ptr);
+}
+
 void free_hmap()
 {
+    struct hmap_link *node = g_42sh->hmap->root;
+    while (node->right)
+    {
+        free(node->ptr);
+        struct hmap_link *del = node;
+        node = node->right;
+        g_42sh->hmap->root = node;
+        free(del);
+    }
     return;
+}
+
+void hmap_destroy()
+{
+    free_hmap();
+    free(g_42sh->hmap);
 }

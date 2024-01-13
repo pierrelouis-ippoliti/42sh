@@ -39,6 +39,11 @@ void hfree(void *adr);
 */
 void free_hmap();
 
+/**
+** \brief Free everything allocated by hmap (even struct)
+*/
+void hmap_destroy();
+
 #include "../main/42sh.h"
 
 #endif /* HMAP_H */
