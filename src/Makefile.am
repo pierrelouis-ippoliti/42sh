@@ -5,6 +5,7 @@ SUBDIRS = ast \
       io_backend \
       pretty_printer \
       exec \
+      builtins \
       err
 
 bin_PROGRAMS = 42sh

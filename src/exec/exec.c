@@ -76,7 +76,7 @@ int exec(struct ast_node *ast)
 	if (ast == NULL)
         return (hlog("AST is NULL\n", 2, NULL), 1);
     if (ast->type == NODE_SIMPLE_COMMAND)
-        exec_simple_command(ast);
+        return (exec_simple_command(ast));
     else
         hlog("Cant handle other node type for the moment\n", 2, NULL);
     return (1);
