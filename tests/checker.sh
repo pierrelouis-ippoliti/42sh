@@ -1,5 +1,5 @@
 # PARAMS
-BIN="42sh"
+BIN="./42sh"
 REF="bash --posix"
 REPORT="tests/report.xml"
 
@@ -57,7 +57,7 @@ execute_tests_string()
     rm -rf outfiles/*
     rm -rf bin_outfiles/*
     BIN_OUTPUT=$($BIN -c "$line" 2>/dev/null)
-    #BIN_OUTPUTERR=$($BIN -c "$line" 2>&1 >/dev/null)
+    BIN_OUTPUTERR=$($BIN -c "$line" 2>&1 >/dev/null)
     $BIN -c "$line" 2>/dev/null >/dev/null
     BIN_EXITCODE=$?
     
@@ -93,8 +93,10 @@ print_test_result()
         #if [ "$OUTFILES_DIFF" ]; then
         #    echo $OUTFILES_DIFF
         #fi
-        # echo bash outputerr: $BASH_OUTPUTERR
-        # echo outputerr: $BIN_OUTPUTERR
+        if [ "$BASH_OUTPUTERR" != "$BIN_OUTPUTERR" ]; then
+            echo -e '  ' $PURPLE bash outputerr: $BASH_OUTPUTERR $END
+            echo -e '  ' $BLUE '42sh' outputerr: $BIN_OUTPUTERR $END
+        fi
 
         echo -e ''
     fi
