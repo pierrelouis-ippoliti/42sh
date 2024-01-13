@@ -57,7 +57,7 @@ struct ast_node *parse(struct lexer *lexer)
     struct ast_node *ast_root = ast_create(NODE_ROOT, NULL);
     struct ast_node *ast_return = input(&lexer, &ast_root);
 
-    hlog("FIRST WORD OF LEFT: %s", ERR_LOG,
+    /*hlog("FIRST WORD OF LEFT: %s", ERR_LOG,
          ast_return->children[0]->children[0]->value);
     hlog("SECOND WORD OF LEFT: %s", ERR_LOG,
          ast_return->children[0]->children[1]->value);
@@ -65,6 +65,6 @@ struct ast_node *parse(struct lexer *lexer)
          ast_return->children[1]->children[0]->value);
     hlog("SECOND WORD OF RIGHT: %s", ERR_LOG,
          ast_return->children[1]->children[1]->value);
-    hlog("Addresse: %p", ERR_LOG, ast_return);
+    hlog("Addresse: %p", ERR_LOG, ast_return);*/
     return ast_return;
 }
