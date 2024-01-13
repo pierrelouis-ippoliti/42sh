@@ -6,8 +6,8 @@ stages:
 build-job:
   image: ubuntu:bionic
   stage: build
-  script: sudo apt update && sudo apt upgrade -y;
-    sudo apt install autoconf automake make gcc g++;
+  script: apt update && apt upgrade -y;
+    apt install autoconf automake make gcc g++;
     autoreconf --install;
     ./configure;
     make -C src
@@ -31,7 +31,7 @@ clang-format:
 
 moulinette:
   stage: test
-  script: sudo apt update && sudo apt install -y bash coreutils;
+  script: apt update && apt install -y bash coreutils;
     bash tests/checker.sh
   artifacts:
     when: always
