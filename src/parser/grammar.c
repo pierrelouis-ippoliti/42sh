@@ -1,8 +1,8 @@
 #include "../ast/ast.h"
 #include "../err/err.h"
 #include "../lexer/lexer.h"
-#include "parser.h"
 #include "../pretty_printer/pretty_printer.h"
+#include "parser.h"
 
 /*
  * Complete grammar:
@@ -118,7 +118,8 @@ static enum parser_status simple_command_root(struct lexer **lexer,
         ast_create(convert_node_type(token.type), token.value);
     ast_add_node(ast, ast_word);
 
-    // hlog("ADDED NODE_WORD in simple_command_root with value: %s", ERR_LOG, token.value);
+    // hlog("ADDED NODE_WORD in simple_command_root with value: %s", ERR_LOG,
+    // token.value);
 
     token = lexer_peek(*lexer);
     while (token.type == TOKEN_WORD)
@@ -149,7 +150,8 @@ enum parser_status simple_command_list(struct lexer **lexer,
         ast_create(convert_node_type(token.type), token.value);
     ast_add_node(&ast_simple_command, ast_word);
 
-    // hlog("ADDED NODE_WORD in simple_command_list with value: %s", ERR_LOG, token.value);
+    // hlog("ADDED NODE_WORD in simple_command_list with value: %s", ERR_LOG,
+    // token.value);
 
     token = lexer_peek(*lexer);
     while (token.type == TOKEN_WORD)
@@ -161,7 +163,8 @@ enum parser_status simple_command_list(struct lexer **lexer,
     }
 
     ast_add_node(ast, ast_simple_command);
-    // hlog("ADDED simple_command to parent in simple_command_list", ERR_LOG, NULL);
+    // hlog("ADDED simple_command to parent in simple_command_list", ERR_LOG,
+    // NULL);
 
     if (token.type == TOKEN_ERROR)
         return PARSER_UNEXPECTED_TOKEN;
@@ -183,50 +186,6 @@ enum parser_status simple_command(struct lexer **lexer, struct ast_node **ast)
         return PARSER_UNEXPECTED_TOKEN;
 }
 
-/* enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast)
- * {
- *      hlog("Enter in compound_list in parser", ERR_LOG, NULL);
- *      if (!(*lexer))
- *          return PARSER_LEXER_NULL;
- *      if (!(*ast))
- *          return PARSER_AST_NULL;
- *
- *      enum parser_status parser_status = PARSER_OK;
- *
- *      struct token token = lexer_peek(*lexer);
- *      while (token.type == TOKEN_BACKSLASHN)
- *      {
- *          token = lexer_pop(*lexer);
- *          hlog("Token popped by lexer in compound_list", ERR_LOG, NULL);
- *          token = lexer_peek(*lexer);
- *      }
- *
- *      parser_status = and_or(lexer, ast);
- *      if (parser_status != PARSER_OK)
- *          return parser_status
- *
- *      token = lexer_peek(*lexer);
- *      if (token.type == TOKEN_SEMICOLON)
- *      {
- *          token = lexer_pop(*lexer);
- *          hlog("Token popped by lexer in compound_list", ERR_LOG, NULL);
- *      }
- *
- *      token = lexer_peek(*lexer);
- *      while (token.type == TOKEN_BACKSLASHN)
- *      {
- *          token = lexer_pop(*lexer);
- *          hlog("Token popped by lexer in compound_list", ERR_LOG, NULL);
- *          token = lexer_peek(*lexer);
- *      }
- *
- *      token = lexer_peek(*lexer);
- *      if (token.type == TOKEN_WORD)
- *          return and_or(lexer, ast);
- *      return PARSER_OK;
- * }
- */
-
 enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast)
 {
     if (!(*lexer))
@@ -234,25 +193,48 @@ enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast)
     if (!(*ast))
         return PARSER_AST_NULL;
 
-    struct ast_node *ast_simple_command = ast_create(NODE_SIMPLE_COMMAND, NULL);
-
     enum parser_status parser_status = PARSER_OK;
 
-    parser_status = and_or(lexer, &ast_simple_command);
-    if (parser_status != PARSER_OK)
-        return parser_status;
-    ast_add_node(ast, ast_simple_command);
-
     struct token token = lexer_peek(*lexer);
-    if (token.type == TOKEN_SEMICOLON)
+    while (token.type == TOKEN_BACKSLASHN)
         token = lexer_pop(*lexer);
 
+    struct ast_node *ast_simple_command = ast_create(NODE_SIMPLE_COMMAND, NULL);
+    parser_status = and_or(lexer, &ast_simple_command);
+
+    if (parser_status != PARSER_OK)
+        return parser_status;
+
+    ast_add_node(ast, ast_simple_command);
     token = lexer_peek(*lexer);
-    while (token.type == TOKEN_BACKSLASHN)
+
+    while (token.type == TOKEN_SEMICOLON || token.type == TOKEN_BACKSLASHN)
     {
         token = lexer_pop(*lexer);
         token = lexer_peek(*lexer);
+
+        while (token.type == TOKEN_BACKSLASHN)
+            token = lexer_pop(*lexer);
+
+        token = lexer_peek(*lexer);
+        if (token.type == TOKEN_WORD)
+        {
+            struct ast_node *ast_simple_command2 =
+                ast_create(NODE_SIMPLE_COMMAND, NULL);
+            parser_status = and_or(lexer, &ast_simple_command2);
+            if (parser_status != PARSER_OK)
+                return parser_status;
+            ast_add_node(ast, ast_simple_command2);
+        }
+        token = lexer_peek(*lexer);
     }
+
+    if (token.type == TOKEN_SEMICOLON)
+        lexer_pop(*lexer);
+
+    while (token.type == TOKEN_BACKSLASHN)
+        lexer_pop(*lexer);
+
     return PARSER_OK;
 }
 
@@ -386,7 +368,6 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
     if (!(*ast))
         return PARSER_AST_NULL;
 
-
     struct token token = lexer_peek(*lexer);
     if (token.type == TOKEN_ERROR || token.type == TOKEN_END_OF_INPUT)
         return PARSER_UNEXPECTED_TOKEN;
@@ -494,7 +475,8 @@ struct ast_node *input(struct lexer **lexer, struct ast_node **ast)
         token = lexer_pop(*lexer);
         break;
     default:
-        if (token.type == TOKEN_WORD || token.type == TOKEN_IF || token.type == TOKEN_ELSE || token.type == TOKEN_ELIF)
+        if (token.type == TOKEN_WORD || token.type == TOKEN_IF
+            || token.type == TOKEN_ELSE || token.type == TOKEN_ELIF)
         {
             parser_status = list(lexer, ast);
             if (parser_status != PARSER_OK)
