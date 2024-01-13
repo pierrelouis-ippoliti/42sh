@@ -24,7 +24,7 @@ enum parser_status element(struct lexer **lexer, struct ast_node **ast)
 }
 
 static enum parser_status __simple_command(struct lexer **lexer,
-                                              struct ast_node **ast)
+                                           struct ast_node **ast)
 {
     (*ast)->type = NODE_SIMPLE_COMMAND;
     enum parser_status parser_status = PARSER_OK;
