@@ -8,11 +8,11 @@ build-job:
   script: apk --update upgrade && apk add autoconf automake make gcc g++;
     autoreconf --install;
     ./configure;
-    make -C src
+    make
   artifacts:
     when: always
     paths:
-      - src/42sh
+      - 42sh
 
 clang-format:
   image: ubuntu:bionic
