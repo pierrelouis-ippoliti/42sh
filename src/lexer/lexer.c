@@ -85,6 +85,48 @@ static struct lexer *clear_spaces(struct lexer *lexer)
     return lexer;
 }
 
+// returns value
+static char *remove_singlequote(char *buffer, size_t buffer_length)
+{
+    buffer_length = buffer_length + 1;
+    /*char *value = buffer;
+    size_t count = 0;
+    while (*value != 0)
+    {
+        if (*value == '\'')
+        {
+            hlog("first: %d", ERR_ERROR, count);
+            char *val = value + 1;
+            size_t co = count;
+            while (*val && *val != '\'')
+            {
+                val++;
+                co++;
+            }
+            if (*val == '\'')
+            {
+                hlog("second: %d", ERR_ERROR, co);
+                for (size_t i = count; i < buffer_length - count; i++)
+                {
+                    buffer[i] = buffer[i + 1];
+                }
+                hlog("first after: %s", ERR_ERROR, buffer);
+                for (size_t i = co; i < buffer_length - co; i++)
+                {
+                    buffer[i] = buffer[i + 1];
+                }
+                hlog("second after: %s", ERR_ERROR, buffer);
+                buffer_length = buffer_length - 2;
+                buffer = hrealloc(buffer, sizeof(char) * buffer_length);
+            }
+        }
+        value++;
+        count++;
+    }
+    hlog("buffer: %s", ERR_ERROR, buffer);*/
+    return buffer;
+}
+
 static struct lexer *apply_special_character(struct lexer *lexer, char *string)
 {
     io_pop(lexer->input);
@@ -105,6 +147,8 @@ static struct lexer *apply_special_character(struct lexer *lexer, char *string)
     *(token_content + buffer_length) = '\0';
     lexer->curr_token.type = evaluate_token_type(token_content, buffer_length);
     lexer->curr_token.value = token_content;
+    lexer->curr_token.value =
+        remove_singlequote(lexer->curr_token.value, buffer_length);
     g_42sh->lexer = lexer;
     return lexer;
 }
@@ -125,6 +169,8 @@ static struct lexer *apply_word(struct lexer *lexer, int c)
     *(token_content + incr) = '\0';
     lexer->curr_token.type = evaluate_token_type(token_content, buffer_length);
     lexer->curr_token.value = token_content;
+    lexer->curr_token.value =
+        remove_singlequote(lexer->curr_token.value, buffer_length);
     g_42sh->lexer = lexer;
     return lexer;
 }
@@ -166,6 +212,7 @@ struct token lexer_pop(struct lexer *lexer)
     *(value + buffer_length) = '\0';
     token.value = value;
     token.type = evaluate_token_type(value, buffer_length);
+    token.value = remove_singlequote(value, buffer_length);
     memset(buffer, 0, sizeof(buffer));
     buffer_length = 0;
 
@@ -187,6 +234,7 @@ struct token lexer_peek(struct lexer *lexer)
             *(value + buffer_length) = '\0';
             token.value = value;
             token.type = evaluate_token_type(buffer, buffer_length);
+            token.value = remove_singlequote(value, buffer_length);
             lexer->curr_token = token;
             return token;
         }
