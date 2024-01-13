@@ -12,9 +12,12 @@ char *tab[] = { [NODE_PIPELINE] = "pipeline",
                 [NODE_THEN] = "then",
                 [NODE_FI] = "fi",
 				[NODE_ROOT] = "root",
+                [NODE_COMMAND] = "command",
+                [NODE_RULE_IF] = "rule_if",
                 [NODE_LIST] = "list",
                 [NODE_SEMICOLON] = ";",
                 [NODE_BACKSLASHN] = "\\n",
+                [NODE_SHELL_COMMAND] = "shell_command",
                 [NODE_SIMPLE_COMMAND] = "simple_command" };
 
 static void _pretty_print(struct ast_node *ast, int level)

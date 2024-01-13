@@ -22,10 +22,6 @@ enum node_type convert_node_type(enum token_type token_type)
         return NODE_WORD;
     else if (token_type == TOKEN_END_OF_INPUT)
         return NODE_END_OF_INPUT;
-    else if (token_type == TOKEN_ERROR)
-        return NODE_ERROR;
-    else if (token_type == TOKEN_UNDEFINED)
-        return NODE_UNDEFINED;
     else
         return NODE_PIPELINE;
 }
