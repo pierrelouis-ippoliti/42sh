@@ -1,0 +1,6 @@
+echo "\n" # echo salut
+echo "\t" #commentaire
+#commentaire
+##########
+echo a#e
+if false; then echo 'bonjour'; else echo bonsoir; #fi

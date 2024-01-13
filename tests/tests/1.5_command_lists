@@ -1,0 +1,7 @@
+ls; ls
+ls; ls;
+ls; ls; ls; ls; ls; ls
+ls -la; ls -la;
+cat Makefile.am; ls
+find . ; dontexists
+ls        ;      ls

@@ -1,5 +1,11 @@
-true
-false
+echo -E "\n"
+echo -E "\t"
+echo -E "\k"
+echo "\n"
+echo "\t"
+echo "\k"
+echo -ne "\n"
+echo -ne "\t"
 echo salut
 echo ab cd ef
 echo
