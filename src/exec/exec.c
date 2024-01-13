@@ -51,7 +51,11 @@ int exec_extern_command(struct ast_node *ast)
     {
         char **args = get_args(ast);
         if (execvp(args[0], args) == -1)
+        {
             hlog("Execvp '%s' failed: %s\n", 2, args[0], strerror(errno));
+            if (errno == ENOENT)
+                exit(127);
+        }
         exit(1);
     }
     else if (pid == -1)
