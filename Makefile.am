@@ -16,4 +16,5 @@ bin_PROGRAMS = 42sh
        src/hmap/libhmap.a \
        src/pretty_printer/libprettyprinter.a \
        src/exec/libexec.a \
+       src/builtins/libbuiltins.a \
        src/err/liberr.a

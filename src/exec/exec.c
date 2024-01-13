@@ -1,30 +1,31 @@
 #include "exec.h"
 
+#include <errno.h>
 #include <stdlib.h>
+#include <string.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
-#include <string.h>
-#include <errno.h>
+
 #include "../builtins/builtins.h"
 
 int is_builtin(char *cmd)
 {
-	if (strcmp(cmd, "echo") == 0)
-		return (1);
-	else if (strcmp(cmd, "true") == 0)
-		return (1);
-	else if (strcmp(cmd, "false") == 0)
-		return (1);
-	return (0);
+    if (strcmp(cmd, "echo") == 0)
+        return (1);
+    else if (strcmp(cmd, "true") == 0)
+        return (1);
+    else if (strcmp(cmd, "false") == 0)
+        return (1);
+    return (0);
 }
 
 char **get_args(struct ast_node *ast)
 {
     char **res = malloc(sizeof(char *) * (ast->children_count + 1));
-	for (size_t i = 0; i < ast->children_count; i++)
-	    res[i] = ast->children[i]->value;
-	res[ast->children_count] = NULL;
+    for (size_t i = 0; i < ast->children_count; i++)
+        res[i] = ast->children[i]->value;
+    res[ast->children_count] = NULL;
     return (res);
 }
 
@@ -101,7 +102,11 @@ int exec_if(struct ast_node *ast)
 
 int exec(struct ast_node *ast)
 {
+<<<<<<< HEAD
 	if (ast == NULL)
+=======
+    if (ast == NULL)
+>>>>>>> 14a608dc0334d79fb570ebfa37c8b86d496b639b
         return (hlog("AST is NULL\n", 2, NULL), 2);
     if (ast->type == NODE_SIMPLE_COMMAND)
         return (exec_simple_command(ast));

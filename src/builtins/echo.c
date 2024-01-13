@@ -4,6 +4,8 @@
 #include <string.h>
 #include <unistd.h>
 
+#include "builtins.h"
+
 int valid_option(char c)
 {
     return (c == 'n' || c == 'E' || c == 'e');
@@ -104,6 +106,6 @@ int echo(char **args)
     j = check_options(args, &have_endline, &interpretation);
     _echo(args + j, interpretation);
     if (have_endline)
-        printf( "\n");
+        printf("\n");
     return (0);
 }
