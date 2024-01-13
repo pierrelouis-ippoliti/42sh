@@ -32,8 +32,9 @@ clang-format:
 moulinette:
   image: ubuntu:bionic
   stage: test
-  script: apt update && apt install -y bash coreutils bc make;
-    make check
+  script: apt update && apt install -y bash coreutils bc;
+    cd tests
+    bash checker.sh
   artifacts:
     when: always
     paths:
