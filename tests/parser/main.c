@@ -12,15 +12,15 @@ hshell *g_42sh = NULL;
 int main(void)
 {
     g_42sh = malloc(sizeof(hshell));
-    struct io_backend *input = io_create(INPUT_STRING, "");
-    struct lexer *lexer = lexer_init(input);
-    struct ast_node *ast = parse(lexer);
-    if (!ast)
+    io_create(INPUT_STRING, "if true; then echo a else echo b");
+    lexer_init(g_42sh->io);
+    parse(g_42sh->lexer);
+    if (!g_42sh->ast)
         hlog("AST NULL", ERR_ERROR, NULL);
     else
     {
         hlog("AST NOT NULL", ERR_LOG, NULL);
-        pretty_print(ast);
+        pretty_print(g_42sh->ast);
     }
     free(g_42sh);
     return 0;
