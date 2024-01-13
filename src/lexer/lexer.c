@@ -1,5 +1,6 @@
 #include "lexer.h"
 
+#include <ctype.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -91,6 +92,16 @@ static struct lexer *clear_spaces(struct lexer *lexer)
 static struct lexer *apply_special_character(struct lexer *lexer, char *string)
 {
     io_pop(lexer->input);
+    if (!strcmp(string, "#"))
+    {
+        int c = 1;
+        while (c != 0 && c != EOF && c != '\n')
+        {
+            c = io_pop(lexer->input);
+            c = io_peek(lexer->input);
+        }
+        return lexer;
+    }
     strcpy(buffer, string);
     buffer_length = strlen(buffer);
     char *token_content = malloc(sizeof(char) * (buffer_length + 1));
@@ -104,7 +115,7 @@ static struct lexer *apply_special_character(struct lexer *lexer, char *string)
 static struct lexer *apply_word(struct lexer *lexer, int c)
 {
     int incr = 0;
-    while (c != 0 && c != EOF && c != ' ' && c != '\n' && c != ';')
+    while (c != 0 && c != EOF && !isblank(c) && c != '\n' && c != ';')
     {
         c = io_pop(lexer->input);
         buffer[incr++] = c;
@@ -138,6 +149,8 @@ static struct lexer *update_current_token(struct lexer *lexer)
 
     if (c == EOF)
         return apply_special_character(lexer, "END_OF_INPUT");
+    else if (c == '#')
+        return apply_special_character(lexer, "#");
     else if (c == '\n')
         return apply_special_character(lexer, "\n");
     else if (c == ';')
