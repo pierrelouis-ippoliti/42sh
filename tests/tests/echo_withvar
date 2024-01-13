@@ -1,0 +1,41 @@
+echo $? | echo $? | echo $?
+echo $?$
+echo $?
+echo $UID
+echo $HOME9
+echo $9HOME
+echo $HOME%
+echo $PWD$HOME
+echo Le path de mon HOME est $HOME
+echo $USER$var\$USER$USER\$USERtest$USER
+echo $hola*
+echo -nnnn $hola
+echo $hola*
+echo $HOME*
+echo $""
+echo "$"""
+echo '$'''
+echo $"HOME"
+echo $''HOME"
+echo $''HHOME
+echo $""HOME
+echo $"$HO"ME
+echo '$HO'ME
+echo "$HO""ME"
+echo '$HO''ME'
+echo "'$HO''ME'"
+echo ""$HOME
+echo "" $HOME
+echo ''$HOME
+echo '' $HOME
+echo $"HO""ME"
+echo $'HO''ME'
+echo $'HOME'
+echo "$"HOME
+echo $=HOME
+echo $"HOLA"
+echo $'HOLA'
+echo $DONTEXIST Hola
+echo "$DONTEXIST"Makefile
+echo "$DONTEXIST""Makefile"
+echo "$DONTEXIST" "Makefile"

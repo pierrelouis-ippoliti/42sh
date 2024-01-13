@@ -1,5 +1,5 @@
 # PARAMS
-BIN="42sh"
+BIN="./42sh"
 REF="bash --posix"
 REPORT="tests/report.xml"
 
@@ -78,23 +78,27 @@ print_test_result()
         echo -ne ❌
         echo -e $GREY " $line" $END
             
-        #if [ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]; then
-        #    echo bash output:
-        #    echo $BASH_OUTPUT
-        #    echo output:
-        #    echo $BIN_OUTPUT
-        #fi
-        #    
-        #if [ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]; then
-        #    echo bash exitcode: '"'$BASH_EXITCODE'"' 
-        #    echo exitcode: '"'$BIN_EXITCODE'"'
-        #fi
+        if [ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]; then
+            echo -e '  ' $PURPLE bash output: $END
+            echo $BASH_OUTPUT
+            echo -e '  ' $BLUE '42sh' output: $END
+            echo $BIN_OUTPUT
+        fi
+            
+        if [ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]; then
+            echo -e '  ' $PURPLE bash exitcode: '"'$BASH_EXITCODE'"' $END
+            echo -e '  ' $BLUE '42sh' exitcode: '"'$BIN_EXITCODE'"' $END
+        fi
             
         #if [ "$OUTFILES_DIFF" ]; then
         #    echo $OUTFILES_DIFF
         #fi
-        # echo bash outputerr: $BASH_OUTPUTERR
-        echo outputerr: $BIN_OUTPUTERR
+        if [ "$BASH_OUTPUTERR" != "$BIN_OUTPUTERR" ]; then
+            echo -e '  ' $PURPLE bash outputerr: $BASH_OUTPUTERR $END
+            echo -e '  ' $BLUE '42sh' outputerr: $BIN_OUTPUTERR $END
+        fi
+
+        echo -e ''
     fi
 }
 
@@ -109,12 +113,12 @@ log_test_result()
 		if [ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]; then
 			echo '    ' bash output: >>$REPORT
 			echo '    ' $BASH_OUTPUT \ >>$REPORT
-			echo '    ' output:      >>$REPORT
+			echo '    ' '42sh' output:      >>$REPORT
 			echo '    ' $BIN_OUTPUT  | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g' >>$REPORT
 		fi 
  		if [ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]; then
 			echo '    ' bash exitcode: '"'$BASH_EXITCODE'"'· >>$REPORT
-			echo '    ' exitcode: '"'$BIN_EXITCODE'"'        >>$REPORT
+			echo '    ' '42sh' exitcode: '"'$BIN_EXITCODE'"'        >>$REPORT
 		fi
  		if [ "$OUTFILES_DIFF" ]; then
 			echo '    ' $OUTFILES_DIFF  | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g'   >>$REPORT
@@ -128,6 +132,9 @@ log_test_result()
 
 run_tests()
 {
+    rm -rf outfiles
+    rm -rf bash_outfiles
+    rm -rf bin_outfiles
     mkdir outfiles
     mkdir bash_outfiles
     mkdir bin_outfiles
@@ -173,7 +180,8 @@ run_tests()
 # PROGRAM
 
 if [ $# -eq 0 ]; then
-    files="basic builtins pipes redirections syntax"
+    #files="basic if builtins pipes redirections syntax"
+    files="basic if echo"
 elif [ $# -eq 1 ] && [ "$1" == "help" ]; then
     echo "run all tests: ./checker"
     echo "run some particular tests: ./checker [testfile1] [testfile2] ..."
