@@ -1,5 +1,8 @@
 .deps
 compile
+outfiles
+bin_outfiles
+bash_outfiles
 configure
 configure.status
 /Makefile
