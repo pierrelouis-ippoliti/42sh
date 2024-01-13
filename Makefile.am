@@ -12,8 +12,9 @@ bin_PROGRAMS = 42sh
        src/ast/libast.a \
        src/parser/libparser.a \
        src/lexer/liblexer.a \
+       src/builtins/libbuiltins.a \
+       src/exec/libexec.a \
        src/io_backend/libiobackend.a \
        src/hmap/libhmap.a \
        src/pretty_printer/libprettyprinter.a \
-       src/exec/libexec.a \
        src/err/liberr.a
