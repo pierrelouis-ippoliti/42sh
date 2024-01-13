@@ -8,7 +8,7 @@
 // PARSER MAIN
 int main(void)
 {
-    struct io_backend *input = io_create(INPUT_STRING, "if echo toto; then echo tata; fi");
+    struct io_backend *input = io_create(INPUT_STRING, "if echo toto; then echo tata; else echo toto; fi");
     struct lexer *lexer = lexer_init(input);
     struct ast_node *ast = parse(lexer);
     if (!ast)
