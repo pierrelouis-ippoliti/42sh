@@ -1,2 +1,2 @@
 check:
-    ./checker.sh
+	bash checker.sh

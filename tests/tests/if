@@ -3,6 +3,7 @@ if true; then echo 'bonjour'; else echo 'bonsoir'; fi
 if false; then echo 'bonjour'; else echo 'bonsoir'; fi
 if echo salut; then echo 'bonjour'; else echo 'bonsoir'; fi
 if false; then if true; then echo 'bonjour'; else echo 'bonsoir'; fi else if true; then echo 'bondour'; else echo 'bondoir'; fi fi
+<<<<<<< tests/tests/if
 if true; then echo 1; elif true; then echo 2; else echo 3; fi
 if false; then echo 1; elif true; then echo 2; else echo 3; fi
 if false; then echo 1; elif false; then echo 2; else echo 3; fi
@@ -15,3 +16,7 @@ if [ 5 -eq 5 ]; then echo "Égal"; else echo "Différent"; fi
 if [ "hello" = "hello" ]; then echo "Égal"; else echo "Différent"; fi
 if [ -e fichier.txt ]; then echo "Le fichier existe"; else echo "Le fichier n'existe pas"; fi
 if [ -d repertoire ]; then echo "Le répertoire existe"; else echo "Le répertoire n'existe pas"; fi
+if false; then echo 'bonjour'; else echo 'bonsoir'; #fi
+if true; then echo 'bonjour'; else echo 'bonsoir';
+if true; then echo 'bonjour'; else echo 'bonsoir'
+if true; then echo 'bonjour' else echo 'bonsoir';
