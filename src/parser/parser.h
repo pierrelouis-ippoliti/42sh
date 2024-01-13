@@ -12,17 +12,6 @@ enum parser_status
     PARSER_AST_NULL
 };
 
-/*struct simple_command
-{
-    struct word word;
-    struct element *elements;
-};
-
-struct element
-{
-    struct word word;
-};*/
-
 struct ast_node *parser_exit(enum parser_status parser_status,
                              struct ast_node **ast);
 struct ast_node *parse(struct lexer *lexer);

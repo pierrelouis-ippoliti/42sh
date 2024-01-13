@@ -30,15 +30,9 @@ struct ast_node *parser_exit(enum parser_status parser_status,
                              struct ast_node **ast)
 {
     if (parser_status == PARSER_OK)
-    {
         return *ast;
-    }
     else
-    {
-        /*if (*lexer)
-            lexer_free(*lexer);*/
         return NULL;
-    }
 }
 
 struct ast_node *parse(struct lexer *lexer)

@@ -35,10 +35,6 @@ static int check_if_word(char *token_content, size_t token_size)
     if (!token_content)
         return 0;
 
-    // hlog("Check if word first character: %c", ERR_LOG, *(token_content));
-    // hlog("Check if word last character: %c", ERR_LOG, *(token_content +
-    // token_size - 1));
-
     if (*token_content == '\'')
     {
         if (*(token_content + token_size - 1) == '\'')
