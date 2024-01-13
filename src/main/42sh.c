@@ -42,7 +42,7 @@ int main(int argc, char **argv)
         io_create(INPUT_STDIN, NULL);
     hlog("Reading input from %s", ERR_LOG, INPUT_SOURCES[g_42sh->io->source]);
     lexer_init(g_42sh->io);
-    parse(g_42sh->lexer);
+    g_42sh->ast = parse(g_42sh->lexer);
     int status = exec(g_42sh->ast);
     free_shell();
     return status;
