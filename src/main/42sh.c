@@ -8,11 +8,11 @@
 #include "../parser/parser.h"
 #include "../pretty_printer/pretty_printer.h"
 
-hshell *g_42sh = NULL;
+struct shell *g_42sh = NULL;
 
 int init_shell()
 {
-    g_42sh = malloc(sizeof(hshell));
+    g_42sh = malloc(sizeof(struct shell));
     if (!g_42sh)
         return 0;
     return 1;

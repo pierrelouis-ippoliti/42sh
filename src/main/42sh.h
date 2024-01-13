@@ -9,14 +9,14 @@
 #include "../parser/parser.h"
 #include "../pretty_printer/pretty_printer.h"
 
-typedef struct shell
+struct shell
 {
     struct hmap *hmap;
     struct io_backend *io;
     struct lexer *lexer;
     struct ast_node *ast;
-} hshell;
+};
 
-extern hshell *g_42sh;
+extern struct shell *g_42sh;
 
 #endif /* QUARANTEDEUXSH_H */
