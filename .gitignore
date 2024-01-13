@@ -28,3 +28,4 @@ Makefile.in
 src/42sh
 *.xml
 .vscode
+42sh
