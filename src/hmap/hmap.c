@@ -68,6 +68,16 @@ void *hmalloc(size_t size)
     return adr;
 }
 
+void *hrealloc(void *ptr, size_t size)
+{
+    remove_hmap(ptr);
+    void *adr = realloc(ptr, size);
+    if (!adr)
+        return NULL;
+    push_hmap(adr);
+    return adr;
+}
+
 void hfree(void *ptr)
 {
     remove_hmap(ptr);

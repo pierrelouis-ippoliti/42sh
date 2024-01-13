@@ -36,6 +36,7 @@ struct io_backend *io_create(enum input_source input_source, const char *data)
 {
     struct io_backend *io = malloc(sizeof(struct io_backend));
     io->source = input_source;
+    io->curr_char = 0;
     switch (input_source)
     {
     case INPUT_STDIN:
