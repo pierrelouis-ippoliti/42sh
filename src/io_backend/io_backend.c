@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../err/err.h"
+#include "../main/42sh.h"
 
 int io_pop(struct io_backend *io)
 {
@@ -59,6 +59,7 @@ struct io_backend *io_create(enum input_source input_source, const char *data)
         hlog("default switch no input :(", ERR_LOG, NULL);
         break;
     }
+    g_42sh->io = io;
     return io;
 }
 

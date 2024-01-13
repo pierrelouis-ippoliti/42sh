@@ -1,5 +1,5 @@
 # PARAMS
-BIN="src/42sh"
+BIN="42sh"
 REF="bash --posix"
 REPORT="tests/report.xml"
 
