@@ -234,12 +234,14 @@ enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast)
     if (!(*ast))
         return PARSER_AST_NULL;
 
+    struct ast_node *ast_simple_command = ast_create(NODE_SIMPLE_COMMAND, NULL);
+
     enum parser_status parser_status = PARSER_OK;
 
-    parser_status = and_or(lexer, ast);
+    parser_status = and_or(lexer, &ast_simple_command);
     if (parser_status != PARSER_OK)
         return parser_status;
-
+    ast_add_node(ast, ast_simple_command);
 
     struct token token = lexer_peek(*lexer);
     if (token.type == TOKEN_SEMICOLON)
