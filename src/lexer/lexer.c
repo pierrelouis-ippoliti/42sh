@@ -155,6 +155,26 @@ static struct lexer *update_current_token(struct lexer *lexer)
         return apply_word(lexer, c);
 }
 
+// returns value
+static char *remove_singlequote(char *buffer, size_t buffer_length)
+{
+    char *value = buffer;
+    if (*buffer == '\'')
+    {
+        if (*(buffer + buffer_length - 1) == '\'')
+        {
+            for (size_t i = 0; i < buffer_length - 1; i++)
+            {
+                value[i] = value[i + 1];
+            }
+            value[buffer_length - 2] = 0;
+            value = hrealloc(value, sizeof(char) * buffer_length - 1);
+        }
+        return value;
+    }
+    return value;
+}
+
 struct token lexer_pop(struct lexer *lexer)
 {
     struct token token = { .type = TOKEN_ERROR, .value = NULL };
@@ -166,6 +186,7 @@ struct token lexer_pop(struct lexer *lexer)
     *(value + buffer_length) = '\0';
     token.value = value;
     token.type = evaluate_token_type(value, buffer_length);
+    token.value = remove_singlequote(value, buffer_length);
     memset(buffer, 0, sizeof(buffer));
     buffer_length = 0;
 
@@ -187,6 +208,7 @@ struct token lexer_peek(struct lexer *lexer)
             *(value + buffer_length) = '\0';
             token.value = value;
             token.type = evaluate_token_type(buffer, buffer_length);
+            token.value = remove_singlequote(value, buffer_length);
             lexer->curr_token = token;
             return token;
         }
