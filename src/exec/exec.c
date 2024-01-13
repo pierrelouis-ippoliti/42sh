@@ -8,6 +8,7 @@
 #include <unistd.h>
 
 #include "../builtins/builtins.h"
+#include "../pretty_printer/pretty_printer.h"
 
 int is_builtin(char *cmd)
 {
@@ -51,7 +52,11 @@ int exec_extern_command(struct ast_node *ast)
     {
         char **args = get_args(ast);
         if (execvp(args[0], args) == -1)
+        {
             hlog("Execvp '%s' failed: %s\n", 2, args[0], strerror(errno));
+            if (errno == ENOENT)
+                exit(127);
+        }
         exit(1);
     }
     else if (pid == -1)
@@ -73,12 +78,45 @@ int exec_simple_command(struct ast_node *ast)
         return (exec_extern_command(ast));
 }
 
+int exec_list(struct ast_node *ast)
+{
+    int ret = 1;
+    for (size_t i = 0; i < ast->children_count; i++)
+        ret = exec_simple_command(ast->children[i]);
+    return (ret);
+}
+
+int exec_if(struct ast_node *ast)
+{
+    if (exec_simple_command(ast->children[1]) == 0)
+    {
+        return (exec_simple_command(ast->children[3]));
+    }
+    size_t i;
+    for (i = 4; i < ast->children_count && ast->children[i]->type == NODE_ELIF; i+= 4)
+    {
+        if  (exec_simple_command(ast->children[i + 1]) == 1)
+            return (exec_simple_command(ast->children[i + 3]));
+    }
+    if (i < ast->children_count && ast->children[i]->type == NODE_ELSE)
+    {
+        return (exec_simple_command(ast->children[i + 1]));
+    }
+    return (0);
+}
+
 int exec(struct ast_node *ast)
 {
-    if (ast == NULL)
-        return (hlog("AST is NULL\n", 2, NULL), 2);
+	if (ast == NULL)
+        return (hlog("AST is NULL\n", 2, NULL), 1);
     if (ast->type == NODE_SIMPLE_COMMAND)
         return (exec_simple_command(ast));
+    else if (ast->type == NODE_LIST)
+        return (exec_list(ast));
+    else if (ast->type == NODE_RULE_IF)
+        return (exec_if(ast));
+    else if (ast->type == NODE_ROOT)
+        return (exec(ast->children[0]));
     else
         hlog("Cant handle other node type for the moment\n", 2, NULL);
     return (3);
