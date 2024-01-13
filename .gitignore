@@ -25,6 +25,6 @@ Makefile.in
 *.o
 *.a
 .dirstamp
-/42sh
+src/42sh
 *.xml
 .vscode
