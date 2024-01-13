@@ -16,7 +16,6 @@ int is_builtin(char *cmd)
 		return (1);
 	else if (strcmp(cmd, "false") == 0)
 		return (1);
-    hlog("Not builtin '%s' strcmp(cmd, echo) == %d\n", 2, cmd, strcmp(cmd, "echo"));
 	return (0);
 }
 
