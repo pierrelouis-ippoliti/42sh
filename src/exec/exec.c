@@ -48,18 +48,9 @@ int exec_extern_command(struct ast_node *ast)
     int pid = fork();
     if (pid == 0)
     {
-<<<<<<< HEAD
         char **args = get_args(ast);
         if (execvp(args[0], args) == -1)
             hlog("Execvp '%s' failed: %s\n", 2, args[0], strerror(errno));
-=======
-        char **command = malloc(sizeof(char *) * (ast->children_count + 1));
-        for (size_t i = 0; i < ast->children_count; i++)
-            command[i] = ast->children[i]->value;
-        command[ast->children_count] = NULL;
-        if (execvp(command[0], command) == -1)
-            hlog("Execvp failed\n", 2, NULL);
->>>>>>> origin/parser
         exit(1);
     }
     else if (pid == -1)
@@ -81,17 +72,22 @@ int exec_simple_command(struct ast_node *ast)
         return (exec_extern_command(ast));
 }
 
+int exec_list(struct ast_node *ast)
+{
+    int ret;
+    for (size_t i = 0; i < ast->children_count; i++)
+        ret = exec_simple_command(ast->children[i]);
+    return (ret);
+}
+
 int exec(struct ast_node *ast)
 {
-<<<<<<< HEAD
 	if (ast == NULL)
         return (hlog("AST is NULL\n", 2, NULL), 2);
-=======
-    if (ast == NULL)
-        return (hlog("AST is NULL\n", 2, NULL), 1);
->>>>>>> origin/parser
     if (ast->type == NODE_SIMPLE_COMMAND)
         return (exec_simple_command(ast));
+    else if (ast->type == NODE_LIST)
+        return (exec_list(ast));
     else
         hlog("Cant handle other node type for the moment\n", 2, NULL);
     return (3);
