@@ -4,15 +4,17 @@ stages:
   - deploy
 
 build-job:
+  image: ubuntu:bionic
   stage: build
-  script: apk --update upgrade && apk add autoconf automake make gcc g++;
+  script: apt update && apt upgrade -y;
+    apt install -y autoconf automake make gcc g++;
     autoreconf --install;
     ./configure;
-    make -C src
+    make
   artifacts:
     when: always
     paths:
-      - src/42sh
+      - 42sh
 
 clang-format:
   image: ubuntu:bionic
@@ -28,8 +30,9 @@ clang-format:
     - if [[ ! -z "$linter_errors" ]]; then echo "Detected formatting issues; please fix"; exit 0; else echo "Formatting is correct"; exit 0; fi
 
 moulinette:
+  image: ubuntu:bionic
   stage: test
-  script: apk add --no-cache --upgrade bash coreutils;
+  script: apt update && apt install -y bash coreutils bc;
     bash tests/checker.sh
   artifacts:
     when: always

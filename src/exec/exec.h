@@ -1,5 +1,5 @@
 #ifndef EXEC_H
-# define EXEC_H
+#define EXEC_H
 
 #include "../ast/ast.h"
 #include "../parser/parser.h"

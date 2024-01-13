@@ -38,11 +38,11 @@ echo hola|cat
 echo hola || cat
 echo hola ||| cat
 ech|o hola | cat
-cat Makefile | cat -e | cat -e
-cat Makefile | grep srcs | cat -e
-cat Makefile | grep srcs | grep srcs | cat -e
-cat Makefile | grep pr | head -n 5 | cd file_not_exist
-cat Makefile | grep pr | head -n 5 | hello
+cat Makefile.am | cat -e | cat -e
+cat Makefile.am | grep srcs | cat -e
+cat Makefile.am | grep srcs | grep srcs | cat -e
+cat Makefile.am | grep pr | head -n 5 | cd file_not_exist
+cat Makefile.am | grep pr | head -n 5 | hello
 export HOLA=bonjour | cat -e | cat -e
 unset HOLA | cat -e
 export | echo hola
