@@ -85,6 +85,26 @@ static struct lexer *clear_spaces(struct lexer *lexer)
     return lexer;
 }
 
+// returns value
+static char *remove_singlequote(char *buffer, size_t buffer_length)
+{
+    char *value = buffer;
+    if (*buffer == '\'')
+    {
+        if (*(buffer + buffer_length - 1) == '\'')
+        {
+            for (size_t i = 0; i < buffer_length - 1; i++)
+            {
+                value[i] = value[i + 1];
+            }
+            value[buffer_length - 2] = 0;
+            value = hrealloc(value, sizeof(char) * buffer_length - 1);
+        }
+        return value;
+    }
+    return value;
+}
+
 static struct lexer *apply_special_character(struct lexer *lexer, char *string)
 {
     io_pop(lexer->input);
@@ -105,6 +125,8 @@ static struct lexer *apply_special_character(struct lexer *lexer, char *string)
     *(token_content + buffer_length) = '\0';
     lexer->curr_token.type = evaluate_token_type(token_content, buffer_length);
     lexer->curr_token.value = token_content;
+    lexer->curr_token.value =
+        remove_singlequote(lexer->curr_token.value, buffer_length);
     g_42sh->lexer = lexer;
     return lexer;
 }
@@ -125,6 +147,8 @@ static struct lexer *apply_word(struct lexer *lexer, int c)
     *(token_content + incr) = '\0';
     lexer->curr_token.type = evaluate_token_type(token_content, buffer_length);
     lexer->curr_token.value = token_content;
+    lexer->curr_token.value =
+        remove_singlequote(lexer->curr_token.value, buffer_length);
     g_42sh->lexer = lexer;
     return lexer;
 }
@@ -153,26 +177,6 @@ static struct lexer *update_current_token(struct lexer *lexer)
         return apply_special_character(lexer, ";");
     else
         return apply_word(lexer, c);
-}
-
-// returns value
-static char *remove_singlequote(char *buffer, size_t buffer_length)
-{
-    char *value = buffer;
-    if (*buffer == '\'')
-    {
-        if (*(buffer + buffer_length - 1) == '\'')
-        {
-            for (size_t i = 0; i < buffer_length - 1; i++)
-            {
-                value[i] = value[i + 1];
-            }
-            value[buffer_length - 2] = 0;
-            value = hrealloc(value, sizeof(char) * buffer_length - 1);
-        }
-        return value;
-    }
-    return value;
 }
 
 struct token lexer_pop(struct lexer *lexer)
