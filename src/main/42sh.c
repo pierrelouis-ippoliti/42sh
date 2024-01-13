@@ -23,6 +23,7 @@ void free_shell()
     ast_free(g_42sh->ast);
     lexer_free(g_42sh->lexer);
     io_free(g_42sh->io);
+    hmap_destroy(g_42sh->hmap);
     free(g_42sh);
 }
 
@@ -30,18 +31,17 @@ int main(int argc, char **argv)
 {
     if (!init_shell())
         return (hlog("Failed allocation of struct shell", ERR_ERROR, NULL), 1);
-    struct io_backend *io = NULL;
+    g_42sh->hmap = hmap_init();
     if (argc >= 3 && strcmp(argv[1], "-c") == 0)
     {
-        io = io_create(INPUT_STRING, argv[2]);
+        io_create(INPUT_STRING, argv[2]);
     }
     else if (argc == 2)
-        io = io_create(INPUT_FILE, argv[1]);
+        io_create(INPUT_FILE, argv[1]);
     else
-        io = io_create(INPUT_STDIN, NULL);
-
-    hlog("Reading input from %s", ERR_LOG, INPUT_SOURCES[io->source]);
-    lexer_init(io);
+        io_create(INPUT_STDIN, NULL);
+    hlog("Reading input from %s", ERR_LOG, INPUT_SOURCES[g_42sh->io->source]);
+    lexer_init(g_42sh->io);
     parse(g_42sh->lexer);
     int status = exec(g_42sh->ast);
     // pretty_print(ast);

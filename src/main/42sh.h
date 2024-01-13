@@ -1,6 +1,7 @@
 #ifndef QUARANTEDEUXSH_H
 #define QUARANTEDEUXSH_H
 
+#include "../builtins/builtins.h"
 #include "../err/err.h"
 #include "../exec/exec.h"
 #include "../hmap/hmap.h"
