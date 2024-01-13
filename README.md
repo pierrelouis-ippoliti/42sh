@@ -64,7 +64,7 @@ apt-get install autoconf gcc
 git clone https://gitlab.cri.epita.fr/louis.romain/42sh
 autoreconf --install
 ./configure
-make -C src
+make
 ```
 
 Le binaire 42sh se trouve dans le dossier `src`

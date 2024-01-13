@@ -30,6 +30,7 @@ AC_CONFIG_FILES([
                     src/pretty_printer/Makefile
                     src/exec/Makefile
                     src/lexer/Makefile
+                    src/hmap/Makefile
                     src/err/Makefile
                     tests/Makefile
                 ])

@@ -1,0 +1,44 @@
+#ifndef HMAP_H
+#define HMAP_H
+
+#include <stdlib.h>
+
+struct hmap_link
+{
+    void *ptr;
+    struct hmap *left;
+    struct hmap *right;
+};
+
+struct hmap
+{
+    struct hmap_link *root;
+};
+
+/**
+** \brief Initiliaze the hmap struct
+** \return a pointer to the hmap struct
+*/
+struct hmap *hmap_init();
+
+/**
+** \brief POSIX malloc but also adds to linked-list
+** \param size allocates size bytes
+** \return a pointer to the allocated memory
+*/
+void *hmalloc(size_t size);
+
+/**
+** \brief POSIX free but also removes from linked-list
+** \param adr address of the pointer to free
+*/
+void hfree(void *adr);
+
+/**
+** \brief Free everything allocated by hmalloc() thanks to the linked-list
+*/
+void free_hmap();
+
+#include "../main/42sh.h"
+
+#endif /* HMAP_H */

@@ -1,11 +1,7 @@
+#include "42sh.h"
+
 #include <stdio.h>
 #include <string.h>
-
-#include "err/err.h"
-#include "exec/exec.h"
-#include "io_backend/io_backend.h"
-#include "parser/parser.h"
-#include "pretty_printer/pretty_printer.h"
 
 int main(int argc, char **argv)
 {
