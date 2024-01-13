@@ -4,11 +4,15 @@
 #include "../../src/lexer/lexer.h"
 #include "../../src/parser/parser.h"
 #include "../../src/pretty_printer/pretty_printer.h"
+#include "../../src/hmap/hmap.h"
+
+hshell *g_42sh = NULL;
 
 // PARSER MAIN
 int main(void)
 {
-    struct io_backend *input = io_create(INPUT_STRING, "if echo toto; then echo tata; else echo toto; fi");
+    g_42sh = malloc(sizeof(hshell));
+    struct io_backend *input = io_create(INPUT_STRING, "if true \n false \n then \n echo toto \n else \n echo tata \n fi");
     struct lexer *lexer = lexer_init(input);
     struct ast_node *ast = parse(lexer);
     if (!ast)
@@ -18,6 +22,7 @@ int main(void)
         hlog("AST NOT NULL", ERR_LOG, NULL);
         pretty_print(ast);
     }
+    free(g_42sh);
     return 0;
 }
 
