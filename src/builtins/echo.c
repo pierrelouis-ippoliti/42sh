@@ -30,12 +30,14 @@ size_t check_options(char **args, int *have_endline, int *interpretation)
                 *interpretation = 1;
             j++;
         }
+        if (args[i][j] != 0)
+            return (*have_endline = 1, *interpretation = 1, i);
         i++;
     }
     return (i);
 }
 
-int print_interpreted(const char *str)
+void print_interpreted(const char *str)
 {
     for (size_t i = 0; i < strlen(str); i++)
     {
@@ -45,32 +47,32 @@ int print_interpreted(const char *str)
             switch (str[i])
             {
             case 'n':
-                dprintf(1, "\n");
+                printf("\n");
                 break;
 
             case 't':
-                dprintf(1, "\t");
+                printf("\t");
                 break;
 
             case '\\':
-                dprintf(1, "\\");
+                printf("\\");
                 break;
 
             case 'r':
-                dprintf(1, "\r");
+                printf("\r");
                 break;
 
             case 'v':
-                dprintf(1, "\v");
+                printf("\v");
                 break;
 
             default:
-                dprintf(1, "\\%c", str[i]);
+                printf("\\%c", str[i]);
                 break;
             }
         }
         else
-            dprintf(1, "%c", str[i]);
+            printf("%c", str[i]);
     }
 }
 int _echo(char **args, int interpretation)
@@ -81,11 +83,12 @@ int _echo(char **args, int interpretation)
         if (interpretation)
             print_interpreted(args[i]);
         else
-            dprintf(1, "%s", args[i]);
+            printf("%s", args[i]);
         if (args[i + 1])
-            dprintf(1, " ");
+            printf(" ");
         i++;
     }
+    return (0);
 }
 
 int echo(char **args)
@@ -101,6 +104,6 @@ int echo(char **args)
     j = check_options(args, &have_endline, &interpretation);
     _echo(args + j, interpretation);
     if (have_endline)
-        dprintf(1, "\n");
+        printf( "\n");
     return (0);
 }

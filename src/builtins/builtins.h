@@ -1,6 +1,6 @@
-#include BUILTINS_H
+#ifndef BUILTINS_H
 # define BUILTINS_H
 
-int     echo(t_exec *ex);
+int     echo(char **args);
 
 #endif /* BUILTINS_H */

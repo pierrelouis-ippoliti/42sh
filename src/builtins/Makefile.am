@@ -1,6 +1,6 @@
 lib_LIBRARIES = libbuiltins.a
 
-libbuiltins =  \
+libbuiltins_a_SOURCES =  \
   echo.c \
   builtins.h
 
