@@ -7,7 +7,7 @@ struct hmap *hmap_init()
     return h;
 }
 
-void push(void *ptr)
+void push_hmap(void *ptr)
 {
     if (!g_42sh->hmap)
         return;
@@ -30,7 +30,7 @@ void push(void *ptr)
     return;
 }
 
-void remove(void *ptr)
+void remove_hmap(void *ptr)
 {
     if (!g_42sh->hmap)
         return;
@@ -51,7 +51,7 @@ void *hmalloc(size_t size)
     void *adr = malloc(size);
     if (!adr)
         return NULL;
-    push(adr);
+    push_hmap(adr);
     return adr;
 }
 

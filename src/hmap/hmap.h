@@ -6,8 +6,8 @@
 struct hmap_link
 {
     void *ptr;
-    struct hmap *left;
-    struct hmap *right;
+    struct hmap_link *left;
+    struct hmap_link *right;
 };
 
 struct hmap
