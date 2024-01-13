@@ -119,5 +119,5 @@ int exec(struct ast_node *ast)
         return (exec(ast->children[0]));
     else
         hlog("Cant handle other node type for the moment\n", 2, NULL);
-    return (3);
+    return (2);
 }

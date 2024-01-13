@@ -1,7 +1,7 @@
 # PARAMS
 BIN="./../src/42sh"
 REF="bash --posix"
-REPORT="tests/report.xml"
+REPORT="report.xml"
 
 if [ ! -f $BIN ]; then
     echo "Binary not found"
@@ -147,7 +147,7 @@ run_tests()
 	echo '<testsuites time="15.682687">' >>$REPORT
 
     for file in $files; do
-        if [ -r "tests/tests/$file" ] && [ -s "tests/tests/$file" ]; then
+        if [ -r "tests/$file" ] && [ -s "tests/$file" ]; then
             tests=0
             passed=0
             ((file_id++))
@@ -159,13 +159,13 @@ run_tests()
                 execute_tests_string
                 print_test_result
 				log_test_result
-            done < "tests/tests/$file"
+            done < "tests/$file"
 			echo \<\/testsuite\> >>$REPORT
             ((total_tests += tests))
             ((total_passed += passed))
             ((total_time += file_time))
         else
-            if [ -r "tests/tests/$file" ]; then
+            if [ -r "tests/$file" ]; then
                 echo "$file test unkown"
             fi
         fi
@@ -192,9 +192,9 @@ fi
 
 run_tests
 
-
 if [ $total_tests -eq 0 ]; then
-    exit 0
+    echo error: no tests done
+    exit 1
 fi
 
 percentage=$(echo "scale=4; $total_passed / $total_tests * 100" | bc)
