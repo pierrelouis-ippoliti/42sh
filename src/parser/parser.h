@@ -12,12 +12,24 @@ enum parser_status
     PARSER_AST_NULL
 };
 
+enum parser_status element(struct lexer **lexer, struct ast_node **ast);
+enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast);
+enum parser_status else_clause(struct lexer **lexer, struct ast_node **ast);
+enum parser_status command(struct lexer **lexer, struct ast_node **ast);
+enum parser_status and_or(struct lexer **lexer, struct ast_node **ast);
+enum parser_status list(struct lexer **lexer, struct ast_node **ast);
+struct ast_node *input(struct lexer **lexer, struct ast_node **ast);
+
+enum parser_status simple_command_list(struct lexer **lexer,
+                                       struct ast_node **ast);
+enum parser_status simple_command(struct lexer **lexer, struct ast_node **ast);
+enum parser_status rule_if(struct lexer **lexer, struct ast_node **ast);
+enum parser_status shell_command(struct lexer **lexer, struct ast_node **ast);
+enum parser_status pipeline(struct lexer **lexer, struct ast_node **ast);
+
 struct ast_node *parser_exit(enum parser_status parser_status,
                              struct ast_node **ast);
 struct ast_node *parse(struct lexer *lexer);
-struct ast_node *input(struct lexer **lexer, struct ast_node **ast);
 enum node_type convert_node_type(enum token_type token_type);
-
-enum parser_status and_or(struct lexer **lexer, struct ast_node **ast);
 
 #endif /* ! PARSER_H */
