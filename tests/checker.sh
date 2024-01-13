@@ -94,7 +94,7 @@ print_test_result()
         #    echo $OUTFILES_DIFF
         #fi
         # echo bash outputerr: $BASH_OUTPUTERR
-        # echo outputerr: $BIN_OUTPUTERR
+        echo outputerr: $BIN_OUTPUTERR
     fi
 }
 
