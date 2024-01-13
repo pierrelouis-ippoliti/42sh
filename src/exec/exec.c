@@ -5,6 +5,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 #include <string.h>
+#include <errno.h>
 #include "../builtins/builtins.h"
 
 int is_builtin(char *cmd)
@@ -49,7 +50,7 @@ int exec_extern_command(struct ast_node *ast)
     {
         char **args = get_args(ast);
         if (execvp(args[0], args) == -1)
-            hlog("Execvp failed\n", 2, NULL);
+            hlog("Execvp failed: %s\n", 2, strerror(errno));
         exit(1);
     }
     else if (pid == -1)
