@@ -74,10 +74,15 @@ int exec_simple_command(struct ast_node *ast)
 
 int exec_list(struct ast_node *ast)
 {
-    int ret;
+    int ret = 1;
     for (size_t i = 0; i < ast->children_count; i++)
         ret = exec_simple_command(ast->children[i]);
     return (ret);
+}
+
+int exec_if(struct ast_node *ast)
+{
+    return (0);
 }
 
 int exec(struct ast_node *ast)
@@ -88,6 +93,8 @@ int exec(struct ast_node *ast)
         return (exec_simple_command(ast));
     else if (ast->type == NODE_LIST)
         return (exec_list(ast));
+    else if (ast->type == NODE_ROOT)
+        return (exec(ast->children[0]));
     else
         hlog("Cant handle other node type for the moment\n", 2, NULL);
     return (3);
