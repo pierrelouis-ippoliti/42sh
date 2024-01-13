@@ -1,7 +1,6 @@
 #include "ast.h"
 
 #include <stdio.h>
-
 #include <stdlib.h>
 
 #include "../lexer/lexer.h"
@@ -19,8 +18,9 @@ struct ast_node *ast_create(enum node_type type, void *value)
 void ast_add_node(struct ast_node **parent, struct ast_node *child)
 {
     (*parent)->children_count++;
-    (*parent)->children = realloc(
-        (*parent)->children, (*parent)->children_count * sizeof(struct ast_node *));
+    (*parent)->children =
+        realloc((*parent)->children,
+                (*parent)->children_count * sizeof(struct ast_node *));
     (*parent)->children[(*parent)->children_count - 1] = child;
 }
 
