@@ -34,11 +34,7 @@ struct ast_node *parser_exit(enum parser_status parser_status,
         return *ast;
     else
     {
-        hlog("RETURN OF ERROR IN AST", ERR_ERROR, NULL);
-        pretty_print(*ast);
-        hlog("NUMBER OF CHILDREN: %ld", ERR_WARN, (*ast)->children[2]->children_count);
         ast_destroy(&(g_42sh->ast));
-        hlog("PASS: %p", ERR_LOG, *ast);
         return NULL;
     }
 }
