@@ -8,6 +8,7 @@ enum parser_status
 {
     PARSER_OK,
     PARSER_UNEXPECTED_TOKEN,
+    PARSER_INPUT_EMPTY,
     PARSER_LEXER_NULL,
     PARSER_AST_NULL
 };

@@ -213,9 +213,11 @@ struct ast_node *input(struct lexer **lexer, struct ast_node **ast)
     {
     case TOKEN_END_OF_INPUT:
         token = lexer_pop(*lexer);
+        return parser_exit(PARSER_INPUT_EMPTY, ast);
         break;
     case TOKEN_BACKSLASHN:
         token = lexer_pop(*lexer);
+        return parser_exit(PARSER_INPUT_EMPTY, ast);
         break;
     default:
         if (token.type == TOKEN_WORD || token.type == TOKEN_IF
