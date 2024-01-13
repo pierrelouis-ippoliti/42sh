@@ -1,6 +1,7 @@
 #include "parser.h"
 
 #include "../main/42sh.h"
+#include "../pretty_printer/pretty_printer.h"
 
 enum node_type convert_node_type(enum token_type token_type)
 {
@@ -32,7 +33,14 @@ struct ast_node *parser_exit(enum parser_status parser_status,
     if (parser_status == PARSER_OK)
         return *ast;
     else
+    {
+        hlog("RETURN OF ERROR IN AST", ERR_ERROR, NULL);
+        pretty_print(*ast);
+        hlog("NUMBER OF CHILDREN: %ld", ERR_WARN, (*ast)->children[2]->children_count);
+        ast_destroy(&(g_42sh->ast));
+        hlog("PASS: %p", ERR_LOG, *ast);
         return NULL;
+    }
 }
 
 struct ast_node *parse(struct lexer *lexer)
