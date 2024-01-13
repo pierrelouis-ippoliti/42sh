@@ -93,11 +93,11 @@ _Pour plus d'informations, voir la [Documentation]()_
     - [x] Testsuite
     - [x] Gitlab CI
     - [ ] [Single Quotes](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/4)
-    - [ ] [Commandes IF](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/2)
+    - [x] [Commandes IF](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/2)
     - [ ] [Compound Lists](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/3)
     - [ ] Command Lists
-    - [ ] [Builtin true/false](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/5)
-    - [ ] [Builtin echo](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/6)
+    - [x] [Builtin true/false](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/5)
+    - [x] [Builtin echo](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/6)
     - [ ] [Commentaires](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/7)
 - [ ] STEP 2
     - [ ] Redirections
