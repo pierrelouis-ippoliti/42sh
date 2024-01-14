@@ -4,3 +4,4 @@ echo test >outfiles/a >outfiles/b
 >echo>
 <echo<
 >>echo>>
+echo > <
