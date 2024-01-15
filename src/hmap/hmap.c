@@ -1,6 +1,6 @@
 #include "hmap.h"
 
-struct hmap *hmap_init()
+struct hmap *hmap_init(void)
 {
     struct hmap *h = malloc(sizeof(struct hmap));
     h->root = NULL;
@@ -84,7 +84,7 @@ void hfree(void *ptr)
     free(ptr);
 }
 
-void free_hmap()
+void free_hmap(void)
 {
     struct hmap_link *node = g_42sh->hmap->root;
     if (!node)
@@ -100,7 +100,7 @@ void free_hmap()
     return;
 }
 
-void hmap_destroy()
+void hmap_destroy(void)
 {
     free_hmap();
     free(g_42sh->hmap);

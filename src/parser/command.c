@@ -18,6 +18,8 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
         while (redir_status == PARSER_OK && token.type == TOKEN_WORD)
         {
             redir_status = redirection(lexer, ast);
+            if (redir_status != PARSER_OK)
+                return PARSER_UNEXPECTED_TOKEN;
             token = lexer_peek(*lexer);
         }
         return redir_status;

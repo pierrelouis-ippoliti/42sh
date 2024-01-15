@@ -11,7 +11,8 @@ struct shell *g_42sh = NULL;
 int main(void)
 {
     g_42sh = malloc(sizeof(struct shell));
-    io_create(INPUT_STRING, "echo 456 a >lol");
+    g_42sh->hmap = hmap_init();
+    io_create(INPUT_STRING, "echo 456 a 2>lol");
     lexer_init(g_42sh->io);
     if (g_42sh->lexer)
     {
@@ -19,19 +20,15 @@ int main(void)
         token = lexer_peek(g_42sh->lexer);
         while (token.type != TOKEN_END_OF_INPUT)
         {
-            if (token.type == TOKEN_WORD)
-                hlog("word: \"%s\"", ERR_ERROR, token.value);
-            else if (token.type == TOKEN_IONUMBER)
-                hlog("io_number: \"%s\"", ERR_ERROR, token.value);
-            else
-                hlog("%s", ERR_ERROR, TOKENS[token.type]);
             token = lexer_pop(g_42sh->lexer);
+            // set LOG_MODE to 3 to pretty print lexer
             token = lexer_peek(g_42sh->lexer);
         }
     }
     else
         hlog("LEXER NULL", ERR_WARN, NULL);
     return 0;
+    hmap_destroy();
     free(g_42sh);
     return 0;
 }

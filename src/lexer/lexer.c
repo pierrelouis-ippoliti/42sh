@@ -211,6 +211,16 @@ static struct lexer *update_current_token(struct lexer *lexer)
         return apply_word_or_ionumber(lexer, c);
 }
 
+void pretty_print_token(struct token token)
+{
+    if (token.type == TOKEN_WORD)
+        hlog("word: \"%s\"", ERR_LOG, token.value);
+    else if (token.type == TOKEN_IONUMBER)
+        hlog("io_number: \"%s\"", ERR_LOG, token.value);
+    else
+        hlog("%s", ERR_LOG, TOKENS[token.type]);
+}
+
 struct token lexer_pop(struct lexer *lexer)
 {
     struct token token = { .type = TOKEN_ERROR, .value = NULL };
@@ -224,7 +234,7 @@ struct token lexer_pop(struct lexer *lexer)
     token.type = evaluate_token_type(value, buffer_length);
     memset(buffer, 0, sizeof(buffer));
     buffer_length = 0;
-
+    pretty_print_token(lexer->curr_token);
     return token;
 }
 

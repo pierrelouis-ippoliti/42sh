@@ -14,6 +14,7 @@ enum token_type
     TOKEN_BACKSLASHN = 6, //        '\n'
     TOKEN_WORD = 7, //              [a-zA-Z0-9]+
     TOKEN_IONUMBER = 8, //          [0-9]
+
     TOKEN_OUTPUT = 9, //            > or >|
     TOKEN_INPUT = 10, //            <
     TOKEN_CONCA_OUTPUT = 11, //     >>
@@ -21,6 +22,7 @@ enum token_type
     TOKEN_DUP_OUTPUT = 13, //       >&
     TOKEN_DUP_INPUT = 14, //        <&
     TOKEN_READ_WRITE = 15, //       <>
+
     TOKEN_END_OF_INPUT = 16, //     'EOF'
     TOKEN_ERROR = 17, //            (!error)
     TOKEN_UNDEFINED = 18 //         (undefined)
@@ -81,5 +83,7 @@ struct token lexer_peek(struct lexer *lexer);
  * Returns the very next token to arrive from input stream (whith increment)
  */
 struct token lexer_pop(struct lexer *lexer);
+
+void pretty_print_token(struct token token);
 
 #endif /* ! LEXER_H */

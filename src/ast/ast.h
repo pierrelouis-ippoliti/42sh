@@ -13,19 +13,19 @@ enum redirection_type
     REDIR_CONCA_INPUT = 3,
     REDIR_DUP_OUTPUT = 4,
     REDIR_DUP_INPUT = 5,
-    REDIR_READ_WRITE = 6
+    REDIR_READ_WRITE = 6,
+    REDIR_ERROR = 7,
 };
 
 #define REDIRS                                                                 \
-    ((char const *[]){                                                         \
-        [REDIR_OUTPUT] = ">",                                                  \
-        [REDIR_INPUT] = "<",                                                   \
-        [REDIR_CONCA_OUTPUT] = ">>",                                           \
-        [REDIR_CONCA_INPUT] = "<<",                                            \
-        [REDIR_DUP_OUTPUT] = ">&",                                             \
-        [REDIR_DUP_INPUT] = "<&",                                              \
-        [REDIR_READ_WRITE] = "<>",                                             \
-    })
+    ((char const *[]){ [REDIR_OUTPUT] = ">",                                   \
+                       [REDIR_INPUT] = "<",                                    \
+                       [REDIR_CONCA_OUTPUT] = ">>",                            \
+                       [REDIR_CONCA_INPUT] = "<<",                             \
+                       [REDIR_DUP_OUTPUT] = ">&",                              \
+                       [REDIR_DUP_INPUT] = "<&",                               \
+                       [REDIR_READ_WRITE] = "<>",                              \
+                       [REDIR_ERROR] = "(redir error)" })
 
 enum node_type
 {

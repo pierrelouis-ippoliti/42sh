@@ -3,6 +3,39 @@
 #include "../main/42sh.h"
 #include "../pretty_printer/pretty_printer.h"
 
+enum redirection_type convert_redir_type(enum token_type token)
+{
+    if (token == TOKEN_OUTPUT)
+    {
+        return REDIR_OUTPUT;
+    }
+    else if (token == TOKEN_INPUT)
+    {
+        return REDIR_INPUT;
+    }
+    else if (token == TOKEN_CONCA_OUTPUT)
+    {
+        return REDIR_CONCA_OUTPUT;
+    }
+    else if (token == TOKEN_CONCA_INPUT)
+    {
+        return REDIR_CONCA_INPUT;
+    }
+    else if (token == TOKEN_DUP_OUTPUT)
+    {
+        return REDIR_DUP_OUTPUT;
+    }
+    else if (token == TOKEN_DUP_INPUT)
+    {
+        return REDIR_DUP_INPUT;
+    }
+    else if (token == TOKEN_READ_WRITE)
+    {
+        return REDIR_READ_WRITE;
+    }
+    return REDIR_ERROR;
+}
+
 enum node_type convert_node_type(enum token_type token_type)
 {
     if (token_type == TOKEN_IF)
@@ -48,5 +81,6 @@ struct ast_node *parse(struct lexer *lexer)
     }
     struct ast_node *ast_root = ast_create(NODE_ROOT, NULL);
     g_42sh->ast = ast_root;
-    return input(&lexer, &ast_root);
+    g_42sh->ast = input(&lexer, &g_42sh->ast);
+    return g_42sh->ast;
 }
