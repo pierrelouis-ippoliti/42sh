@@ -35,7 +35,7 @@ enum parser_status pipeline(struct lexer **lexer, struct ast_node **ast);
 
 enum redirection_type convert_redir_type(enum token_type token);
 struct ast_node *parser_exit(enum parser_status parser_status,
-                             struct ast_node **ast);
+                             struct ast_node **ast, const char *origin);
 struct ast_node *parse(struct lexer *lexer);
 enum node_type convert_node_type(enum token_type token_type);
 

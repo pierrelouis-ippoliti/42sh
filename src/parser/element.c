@@ -24,6 +24,9 @@ enum parser_status element(struct lexer **lexer, struct ast_node **ast)
         status = redirection(lexer, &ast_redir);
     }
     else
+    {
+        hlog("error from end element", ERR_LOG, NULL);
         return PARSER_UNEXPECTED_TOKEN;
+    }
     return status;
 }

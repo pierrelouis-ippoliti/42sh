@@ -20,7 +20,7 @@ int init_shell()
 
 void free_shell()
 {
-    ast_free(*(g_42sh->ast));
+    ast_free(g_42sh->ast);
     hfree(g_42sh->ast);
     lexer_free(g_42sh->lexer);
     io_free(g_42sh->io);
