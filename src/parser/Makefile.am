@@ -13,6 +13,8 @@ libparser_a_SOURCES =  \
   rule_if.c \
   shell_command.c \
   pipeline.c \
+  redirection.c \
+  prefix.c \
   parser.h
 
 libparser_a_CPPFLAGS = -I$(top_srcdir)/src

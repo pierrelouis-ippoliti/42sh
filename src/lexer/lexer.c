@@ -30,6 +30,29 @@ void lexer_free(struct lexer *lexer)
     free(lexer);
 }
 
+static int check_if_ionumber(char *token_content, size_t token_size)
+{
+    if (!token_content)
+        return 0;
+
+    int got_digits = 0;
+
+    // If number is quoted, not a ionumber
+    if (*token_content == '\\')
+        return 0;
+    for (size_t i = 0; i < token_size; i++)
+    {
+        if (isdigit(token_content[i]) > 0)
+            got_digits = 1;
+        else if (got_digits == 1
+                 && (token_content[i] == '<' || token_content[i] == '>'))
+            return 1;
+        else
+            return 0;
+    }
+    return 0;
+}
+
 static int check_if_word(char *token_content, size_t token_size)
 {
     if (!token_content)
@@ -44,12 +67,15 @@ static int check_if_word(char *token_content, size_t token_size)
     return 1;
 }
 
+// Warning : 38 line function
 static int evaluate_token_type(char *token_content, size_t token_size)
 {
     if (!token_content)
         return TOKEN_ERROR;
 
-    if (!strcmp(token_content, "if"))
+    if (!strcmp(token_content, "END_OF_INPUT"))
+        return TOKEN_END_OF_INPUT;
+    else if (!strcmp(token_content, "if"))
         return TOKEN_IF;
     else if (!strcmp(token_content, "then"))
         return TOKEN_THEN;
@@ -63,8 +89,22 @@ static int evaluate_token_type(char *token_content, size_t token_size)
         return TOKEN_SEMICOLON;
     else if (!strcmp(token_content, "\n"))
         return TOKEN_BACKSLASHN;
-    else if (!strcmp(token_content, "END_OF_INPUT"))
-        return TOKEN_END_OF_INPUT;
+    else if (check_if_ionumber(token_content, token_size))
+        return TOKEN_IONUMBER;
+    else if (!strcmp(token_content, ">") || !strcmp(token_content, ">|"))
+        return TOKEN_OUTPUT;
+    else if (!strcmp(token_content, "<"))
+        return TOKEN_INPUT;
+    else if (!strcmp(token_content, ">>"))
+        return TOKEN_CONCA_OUTPUT;
+    else if (!strcmp(token_content, "<<"))
+        return TOKEN_CONCA_INPUT;
+    else if (!strcmp(token_content, ">&"))
+        return TOKEN_DUP_OUTPUT;
+    else if (!strcmp(token_content, "<&"))
+        return TOKEN_DUP_INPUT;
+    else if (!strcmp(token_content, "<>"))
+        return TOKEN_READ_WRITE;
     else if (check_if_word(token_content, token_size))
         return TOKEN_WORD;
     else
@@ -85,48 +125,6 @@ static struct lexer *clear_spaces(struct lexer *lexer)
     return lexer;
 }
 
-// returns value
-static char *remove_singlequote(char *buffer, size_t buffer_length)
-{
-    buffer_length = buffer_length + 1;
-    /*char *value = buffer;
-    size_t count = 0;
-    while (*value != 0)
-    {
-        if (*value == '\'')
-        {
-            hlog("first: %d", ERR_ERROR, count);
-            char *val = value + 1;
-            size_t co = count;
-            while (*val && *val != '\'')
-            {
-                val++;
-                co++;
-            }
-            if (*val == '\'')
-            {
-                hlog("second: %d", ERR_ERROR, co);
-                for (size_t i = count; i < buffer_length - count; i++)
-                {
-                    buffer[i] = buffer[i + 1];
-                }
-                hlog("first after: %s", ERR_ERROR, buffer);
-                for (size_t i = co; i < buffer_length - co; i++)
-                {
-                    buffer[i] = buffer[i + 1];
-                }
-                hlog("second after: %s", ERR_ERROR, buffer);
-                buffer_length = buffer_length - 2;
-                buffer = hrealloc(buffer, sizeof(char) * buffer_length);
-            }
-        }
-        value++;
-        count++;
-    }
-    hlog("buffer: %s", ERR_ERROR, buffer);*/
-    return buffer;
-}
-
 static struct lexer *apply_special_character(struct lexer *lexer, char *string)
 {
     io_pop(lexer->input);
@@ -138,6 +136,7 @@ static struct lexer *apply_special_character(struct lexer *lexer, char *string)
             c = io_pop(lexer->input);
             c = io_peek(lexer->input);
         }
+        g_42sh->lexer = lexer;
         return lexer;
     }
     strcpy(buffer, string);
@@ -147,13 +146,11 @@ static struct lexer *apply_special_character(struct lexer *lexer, char *string)
     *(token_content + buffer_length) = '\0';
     lexer->curr_token.type = evaluate_token_type(token_content, buffer_length);
     lexer->curr_token.value = token_content;
-    lexer->curr_token.value =
-        remove_singlequote(lexer->curr_token.value, buffer_length);
     g_42sh->lexer = lexer;
     return lexer;
 }
 
-static struct lexer *apply_word(struct lexer *lexer, int c)
+static struct lexer *apply_word_or_ionumber(struct lexer *lexer, int c)
 {
     int incr = 0;
     while (c != 0 && c != EOF && !isblank(c) && c != '\n' && c != ';')
@@ -169,8 +166,6 @@ static struct lexer *apply_word(struct lexer *lexer, int c)
     *(token_content + incr) = '\0';
     lexer->curr_token.type = evaluate_token_type(token_content, buffer_length);
     lexer->curr_token.value = token_content;
-    lexer->curr_token.value =
-        remove_singlequote(lexer->curr_token.value, buffer_length);
     g_42sh->lexer = lexer;
     return lexer;
 }
@@ -198,7 +193,7 @@ static struct lexer *update_current_token(struct lexer *lexer)
     else if (c == ';')
         return apply_special_character(lexer, ";");
     else
-        return apply_word(lexer, c);
+        return apply_word_or_ionumber(lexer, c);
 }
 
 struct token lexer_pop(struct lexer *lexer)
@@ -212,7 +207,6 @@ struct token lexer_pop(struct lexer *lexer)
     *(value + buffer_length) = '\0';
     token.value = value;
     token.type = evaluate_token_type(value, buffer_length);
-    token.value = remove_singlequote(value, buffer_length);
     memset(buffer, 0, sizeof(buffer));
     buffer_length = 0;
 
@@ -234,7 +228,6 @@ struct token lexer_peek(struct lexer *lexer)
             *(value + buffer_length) = '\0';
             token.value = value;
             token.type = evaluate_token_type(buffer, buffer_length);
-            token.value = remove_singlequote(value, buffer_length);
             lexer->curr_token = token;
             return token;
         }

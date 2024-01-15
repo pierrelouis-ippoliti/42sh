@@ -10,7 +10,7 @@ enum parser_status element(struct lexer **lexer, struct ast_node **ast)
     struct token token = lexer_peek(*lexer);
     if (token.type != TOKEN_WORD)
         return PARSER_UNEXPECTED_TOKEN;
-
+    
     token = lexer_pop(*lexer);
     struct ast_node *ast_word =
         ast_create(convert_node_type(token.type), token.value);

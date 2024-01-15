@@ -25,6 +25,8 @@ struct ast_node *input(struct lexer **lexer, struct ast_node **ast);
 
 enum parser_status simple_command_list(struct lexer **lexer,
                                        struct ast_node **ast);
+enum parser_status redirection(struct lexer **lexer, struct ast_node **ast);
+enum parser_status prefix(struct lexer **lexer, struct ast_node **ast);
 enum parser_status simple_command(struct lexer **lexer, struct ast_node **ast);
 enum parser_status rule_if(struct lexer **lexer, struct ast_node **ast);
 enum parser_status shell_command(struct lexer **lexer, struct ast_node **ast);
