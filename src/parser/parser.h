@@ -3,6 +3,7 @@
 
 #include "../ast/ast.h"
 #include "../err/err.h"
+#include "../hmap/hmap.h"
 #include "../lexer/lexer.h"
 #include "../pretty_printer/pretty_printer.h"
 
@@ -25,13 +26,16 @@ struct ast_node *input(struct lexer **lexer, struct ast_node **ast);
 
 enum parser_status simple_command_list(struct lexer **lexer,
                                        struct ast_node **ast);
+enum parser_status redirection(struct lexer **lexer, struct ast_node **ast);
+enum parser_status prefix(struct lexer **lexer, struct ast_node **ast);
 enum parser_status simple_command(struct lexer **lexer, struct ast_node **ast);
 enum parser_status rule_if(struct lexer **lexer, struct ast_node **ast);
 enum parser_status shell_command(struct lexer **lexer, struct ast_node **ast);
 enum parser_status pipeline(struct lexer **lexer, struct ast_node **ast);
 
+enum redirection_type convert_redir_type(enum token_type token);
 struct ast_node *parser_exit(enum parser_status parser_status,
-                             struct ast_node **ast);
+                             struct ast_node **ast, const char *origin);
 struct ast_node *parse(struct lexer *lexer);
 enum node_type convert_node_type(enum token_type token_type);
 
