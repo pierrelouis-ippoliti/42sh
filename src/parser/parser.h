@@ -3,6 +3,7 @@
 
 #include "../ast/ast.h"
 #include "../err/err.h"
+#include "../hmap/hmap.h"
 #include "../lexer/lexer.h"
 #include "../pretty_printer/pretty_printer.h"
 

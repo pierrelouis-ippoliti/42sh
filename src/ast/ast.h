@@ -5,6 +5,28 @@
 
 #include "../lexer/lexer.h"
 
+enum redirection_type
+{
+    REDIR_OUTPUT = 0,
+    REDIR_INPUT = 1,
+    REDIR_CONCA_OUTPUT = 2,
+    REDIR_CONCA_INPUT = 3,
+    REDIR_DUP_OUTPUT = 4,
+    REDIR_DUP_INPUT = 5,
+    REDIR_READ_WRITE = 6
+};
+
+#define REDIRS                                                                 \
+    ((char const *[]){                                                         \
+        [REDIR_OUTPUT] = ">",                                                  \
+        [REDIR_INPUT] = "<",                                                   \
+        [REDIR_CONCA_OUTPUT] = ">>",                                           \
+        [REDIR_CONCA_INPUT] = "<<",                                            \
+        [REDIR_DUP_OUTPUT] = ">&",                                             \
+        [REDIR_DUP_INPUT] = "<&",                                              \
+        [REDIR_READ_WRITE] = "<>",                                             \
+    })
+
 enum node_type
 {
     NODE_ROOT,
@@ -25,7 +47,10 @@ enum node_type
     NODE_SEMICOLON,
     NODE_BACKSLASHN,
     NODE_END_OF_INPUT,
-    NODE_WORD
+    NODE_WORD,
+
+    NODE_REDIRECTION,
+    NODE_IONUMBER
 };
 
 struct ast_node

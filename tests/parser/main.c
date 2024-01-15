@@ -8,11 +8,10 @@
 
 struct shell *g_42sh = NULL;
 
-// PARSER MAIN
 int main(void)
 {
     g_42sh = malloc(sizeof(struct shell));
-    io_create(INPUT_STRING, "if true; then echo a else echo b;");
+    io_create(INPUT_STRING, "echo 456 a >lol");
     lexer_init(g_42sh->io);
     parse(g_42sh->lexer);
     if (!g_42sh->ast)
@@ -25,25 +24,3 @@ int main(void)
     free(g_42sh);
     return 0;
 }
-
-// LEXER MAIN
-/*int main(void)
-{
-    struct io_backend *input = io_create(INPUT_STRING, "cat -e Makefile");
-    struct lexer *lexer = lexer_init(input);
-    if (lexer)
-    {
-        struct token token = { .type = TOKEN_UNDEFINED, .value = NULL };
-        token = lexer_peek(lexer);
-        int incr = 0;
-        while (token.type != TOKEN_END_OF_INPUT && incr != 5)
-        {
-            token = lexer_pop(lexer);
-            token = lexer_peek(lexer);
-            incr++;
-        }
-    }
-    else
-        hlog("LEXER NULL", ERR_WARN, NULL);
-    return 0;
-}*/
