@@ -12,10 +12,11 @@ enum token_type
     TOKEN_FI = 4,
     TOKEN_SEMICOLON = 5,
     TOKEN_BACKSLASHN = 6,
-    TOKEN_WORD = 7,
-    TOKEN_END_OF_INPUT = 8,
-    TOKEN_ERROR = 9,
-    TOKEN_UNDEFINED = 10
+    TOKEN_PIPE = 7,
+    TOKEN_WORD = 8,
+    TOKEN_END_OF_INPUT = 9,
+    TOKEN_ERROR = 10,
+    TOKEN_UNDEFINED = 11
 };
 
 struct token

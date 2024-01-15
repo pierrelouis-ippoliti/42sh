@@ -63,6 +63,8 @@ static int evaluate_token_type(char *token_content, size_t token_size)
         return TOKEN_SEMICOLON;
     else if (!strcmp(token_content, "\n"))
         return TOKEN_BACKSLASHN;
+    else if (!strcmp(token_content, "|"))
+        return TOKEN_PIPE;
     else if (!strcmp(token_content, "END_OF_INPUT"))
         return TOKEN_END_OF_INPUT;
     else if (check_if_word(token_content, token_size))
