@@ -30,29 +30,6 @@ void lexer_free(struct lexer *lexer)
     free(lexer);
 }
 
-static int check_if_ionumber(char *token_content, size_t token_size)
-{
-    if (!token_content)
-        return 0;
-
-    int got_digits = 0;
-
-    // If number is quoted, not a ionumber
-    if (*token_content == '\\')
-        return 0;
-    for (size_t i = 0; i < token_size; i++)
-    {
-        if (isdigit(token_content[i]) > 0)
-            got_digits = 1;
-        else if (got_digits == 1
-                 && (token_content[i] == '<' || token_content[i] == '>'))
-            return 1;
-        else
-            return 0;
-    }
-    return 0;
-}
-
 static int check_if_word(char *token_content, size_t token_size)
 {
     if (!token_content)
@@ -89,8 +66,6 @@ static int evaluate_token_type(char *token_content, size_t token_size)
         return TOKEN_SEMICOLON;
     else if (!strcmp(token_content, "\n"))
         return TOKEN_BACKSLASHN;
-    else if (check_if_ionumber(token_content, token_size))
-        return TOKEN_IONUMBER;
     else if (!strcmp(token_content, ">") || !strcmp(token_content, ">|"))
         return TOKEN_OUTPUT;
     else if (!strcmp(token_content, "<"))
@@ -153,18 +128,32 @@ static struct lexer *apply_special_character(struct lexer *lexer, char *string)
 static struct lexer *apply_word_or_ionumber(struct lexer *lexer, int c)
 {
     int incr = 0;
+    int isDigit = 0;
     while (c != 0 && c != EOF && !isblank(c) && c != '\n' && c != ';')
     {
+        if (isDigit <= 1 && isdigit(c) > 0)
+            isDigit = 1;
+        else if ((c == '<' || c == '>') && isDigit == 1)
+        {
+            isDigit = 2;
+            c = io_peek(lexer->input);
+            break;
+        }
+        else
+            isDigit = 3;
         c = io_pop(lexer->input);
         buffer[incr++] = c;
         c = io_peek(lexer->input);
     }
-
     buffer_length = strlen(buffer);
     char *token_content = hmalloc(sizeof(char) * (buffer_length + 1));
     strcpy(token_content, buffer);
     *(token_content + incr) = '\0';
-    lexer->curr_token.type = evaluate_token_type(token_content, buffer_length);
+    if (isDigit == 2)
+        lexer->curr_token.type = TOKEN_IONUMBER;
+    else
+        lexer->curr_token.type =
+            evaluate_token_type(token_content, buffer_length);
     lexer->curr_token.value = token_content;
     g_42sh->lexer = lexer;
     return lexer;
@@ -184,6 +173,7 @@ static struct lexer *update_current_token(struct lexer *lexer)
 
     lexer = clear_spaces(lexer);
     int c = io_peek(lexer->input);
+    hlog("%c", ERR_ERROR, c);
     if (c == EOF)
         return apply_special_character(lexer, "END_OF_INPUT");
     else if (c == '#')
