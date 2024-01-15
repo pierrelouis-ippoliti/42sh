@@ -78,11 +78,15 @@ int exec_simple_command(struct ast_node *ast)
         return (exec_extern_command(ast));
 }
 
+int exec_pipeline(struct ast_node *ast)
+{
+    return (exec_simple_command(ast->children[0]));
+}
 int exec_list(struct ast_node *ast)
 {
     int ret = 1;
     for (size_t i = 0; i < ast->children_count; i++)
-        ret = exec_simple_command(ast->children[i]);
+        ret = exec_pipeline(ast->children[i]);
     return (ret);
 }
 

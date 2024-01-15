@@ -2,6 +2,7 @@
 
 enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast)
 {
+    hlog("Calling compound_list rule", 0, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))
@@ -16,8 +17,10 @@ enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast)
     struct ast_node *ast_pipeline = ast_create(NODE_PIPELINE, NULL);
     parser_status = and_or(lexer, &ast_pipeline);
 
+    hlog("Before command parser status", 0, NULL);
     if (parser_status != PARSER_OK)
         return parser_status;
+    hlog("After command parser status", 0, NULL);
 
     ast_add_node(ast, ast_pipeline);
     token = lexer_peek(*lexer);
@@ -34,7 +37,7 @@ enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast)
         if (token.type == TOKEN_WORD)
         {
             struct ast_node *ast_pipeline2 =
-                ast_create(NODE_SIMPLE_COMMAND, NULL);
+                ast_create(NODE_PIPELINE, NULL);
             parser_status = and_or(lexer, &ast_pipeline2);
             if (parser_status != PARSER_OK)
                 return parser_status;
