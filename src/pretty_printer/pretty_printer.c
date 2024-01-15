@@ -27,16 +27,20 @@ static void _pretty_print(struct ast_node *ast, int level)
     for (int i = 0; i < (level * 2); i++)
         printf(" ");
     if (ast->type == NODE_WORD)
-        printf("%s\n", (char *)ast->value);
+        printf("word: %s\n", (char *)ast->value);
     else if (ast->type == NODE_IONUMBER)
     {
         int ionumber = *((int *)ast->value);
-        printf("%d\n", ionumber);
+        printf("fd: %d\n", ionumber);
     }
     else if (ast->type == NODE_REDIRECTION)
     {
         enum redirection_type redir = *((enum redirection_type *)ast->value);
-        printf("%s\n", REDIRS[redir]);
+        printf("redir: %s\n", REDIRS[redir]);
+        for (size_t i = 0; i < ast->children_count; i++)
+        {
+            _pretty_print(ast->children[i], level + 2);
+        }
     }
     else
     {

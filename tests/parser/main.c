@@ -8,11 +8,13 @@
 
 struct shell *g_42sh = NULL;
 
-int main(void)
+int main(int argc, char **argv)
 {
+    if (argc == 1)
+        return 1;
     g_42sh = malloc(sizeof(struct shell));
     g_42sh->hmap = hmap_init();
-    io_create(INPUT_STRING, "echo salut lol 2>lol");
+    io_create(INPUT_STRING, argv[1]);
     lexer_init(g_42sh->io);
     parse(g_42sh->lexer);
     if (!(g_42sh->ast))

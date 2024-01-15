@@ -8,11 +8,13 @@
 
 struct shell *g_42sh = NULL;
 
-int main(void)
+int main(int argc, char **argv)
 {
+    if (argc == 1)
+        return 1;
     g_42sh = malloc(sizeof(struct shell));
     g_42sh->hmap = hmap_init();
-    io_create(INPUT_STRING, "echo 456 a 2>lol");
+    io_create(INPUT_STRING, argv[1]);
     lexer_init(g_42sh->io);
     if (g_42sh->lexer)
     {
@@ -21,7 +23,7 @@ int main(void)
         while (token.type != TOKEN_END_OF_INPUT)
         {
             token = lexer_pop(g_42sh->lexer);
-            // set LOG_MODE to 3 to pretty print lexer
+            pretty_print_token(token);
             token = lexer_peek(g_42sh->lexer);
         }
     }
