@@ -80,6 +80,8 @@ static int evaluate_token_type(char *token_content, size_t token_size)
         return TOKEN_DUP_INPUT;
     else if (!strcmp(token_content, "<>"))
         return TOKEN_READ_WRITE;
+    else if (!strcmp(token_content, "><"))
+        return TOKEN_ERROR;
     else if (check_if_word(token_content, token_size))
         return TOKEN_WORD;
     else
@@ -159,6 +161,28 @@ static struct lexer *apply_word_or_ionumber(struct lexer *lexer, int c)
     return lexer;
 }
 
+static struct lexer *apply_redir(struct lexer *lexer, int c)
+{
+    int incr = 0;
+    while (c != 0 && c != EOF && !isblank(c) && c != '\n' && c != ';'
+           && incr < 2)
+    {
+        if (incr == 1 && c != '<' && c != '>' && c != '&' && c != '|')
+            break;
+        c = io_pop(lexer->input);
+        buffer[incr++] = c;
+        c = io_peek(lexer->input);
+    }
+    buffer_length = strlen(buffer);
+    char *token_content = hmalloc(sizeof(char) * (buffer_length + 1));
+    strcpy(token_content, buffer);
+    *(token_content + incr) = '\0';
+    lexer->curr_token.type = evaluate_token_type(token_content, buffer_length);
+    lexer->curr_token.value = token_content;
+    g_42sh->lexer = lexer;
+    return lexer;
+}
+
 static struct lexer *update_current_token(struct lexer *lexer)
 {
     if (!lexer)
@@ -173,7 +197,6 @@ static struct lexer *update_current_token(struct lexer *lexer)
 
     lexer = clear_spaces(lexer);
     int c = io_peek(lexer->input);
-    hlog("%c", ERR_ERROR, c);
     if (c == EOF)
         return apply_special_character(lexer, "END_OF_INPUT");
     else if (c == '#')
@@ -182,6 +205,8 @@ static struct lexer *update_current_token(struct lexer *lexer)
         return apply_special_character(lexer, "\n");
     else if (c == ';')
         return apply_special_character(lexer, ";");
+    else if (c == '<' || c == '>')
+        return apply_redir(lexer, c);
     else
         return apply_word_or_ionumber(lexer, c);
 }

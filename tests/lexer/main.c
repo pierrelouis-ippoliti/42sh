@@ -11,7 +11,7 @@ struct shell *g_42sh = NULL;
 int main(void)
 {
     g_42sh = malloc(sizeof(struct shell));
-    io_create(INPUT_STRING, "echo 456 a 4562>lol");
+    io_create(INPUT_STRING, "echo 456 a >lol");
     lexer_init(g_42sh->io);
     if (g_42sh->lexer)
     {
