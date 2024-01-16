@@ -1,10 +1,10 @@
 #ifndef SHELL_H
 #define SHELL_H
 
+#include "../ast/ast.h"
 #include "../hmap/hmap.h"
 #include "../io_backend/io_backend.h"
 #include "../lexer/lexer.h"
-#include "../ast/ast.h"
 
 struct shell
 {
@@ -15,6 +15,7 @@ struct shell
     char *buffer;
     size_t buffer_length;
     int ionumber;
+    int prettyprinter;
 };
 
 extern struct shell *g_42sh;
