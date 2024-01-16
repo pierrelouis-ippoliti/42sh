@@ -59,6 +59,6 @@ void *hrealloc(void *ptr, size_t size);
 */
 void hmap_destroy();
 
-#include "../main/42sh.h"
+#include "../main/shell.h"
 
 #endif /* HMAP_H */

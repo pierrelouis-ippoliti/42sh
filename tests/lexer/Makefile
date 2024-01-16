@@ -2,7 +2,8 @@ CC ?= gcc
 CFLAGS = -std=c99 -Wall -Wextra -Wvla -Werror -pedantic -g
 
 BIN = test
-OBJS = ../../src/lexer/lexer.o ../../src/hmap/hmap.o ../../src/io_backend/io_backend.o ../../src/err/err.o ../../src/pretty_printer/pretty_printer.o ../../src/lexer/lexer.h main.o
+LEXER = ../../src/lexer/liblexer.a
+OBJS = $(LEXER) ../../src/hmap/hmap.o ../../src/io_backend/io_backend.o ../../src/err/err.o ../../src/pretty_printer/pretty_printer.o ../../src/lexer/lexer.h main.o
 
 $(BIN): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(BIN)

@@ -1,22 +1,19 @@
 #ifndef EXEC_H
 #define EXEC_H
 
-#include <unistd.h>
-
-#include "../ast/ast.h"
-#include "../err/err.h"
-#include "../parser/parser.h"
 #include <errno.h>
+#include <fcntl.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
-#include <fcntl.h>
 
+#include "../ast/ast.h"
 #include "../builtins/builtins.h"
-#include "../pretty_printer/pretty_printer.h"
+#include "../err/err.h"
 #include "../hmap/hmap.h"
+#include "../pretty_printer/pretty_printer.h"
 
 struct redir
 {

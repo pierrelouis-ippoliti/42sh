@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../main/42sh.h"
+#include "../main/shell.h"
 
 int io_pop(struct io_backend *io)
 {

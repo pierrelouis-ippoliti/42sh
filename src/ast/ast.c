@@ -4,7 +4,6 @@
 #include <stdlib.h>
 
 #include "../hmap/hmap.h"
-#include "../lexer/lexer.h"
 
 struct ast_node *ast_create(enum node_type type, void *value)
 {
