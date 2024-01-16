@@ -1,5 +1,8 @@
 echo '          ' | cat -e
+echo |
 echo | |
+| | | |
+| echo
 cat checker | grep a
 cat checker | grep a | grep b
 echo coucou | wc -l
@@ -29,6 +32,5 @@ ech|o hola | cat
 cat Makefile.am | cat -e | cat -e
 cat Makefile.am | grep srcs | cat -e
 cat Makefile.am | grep srcs | grep srcs | cat -e
-cat Makefile.am | grep pr | head -n 5 | cd file_not_exist
 cat Makefile.am | grep pr | head -n 5 | hello
 cat | cat | cat | ls
