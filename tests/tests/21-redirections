@@ -1,3 +1,9 @@
+ls >outfiles/a
+date >outfiles/a; ls >>outfiles>a
+cat <Makefile.am >outfiles/a
+cat <Makefile.am
+cat <pasla
+ls >cheminfaux/truc/non
 echo test >outfiles/a
 echo test >outfiles/b
 echo test 2>outfiles/c

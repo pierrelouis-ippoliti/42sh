@@ -25,7 +25,7 @@ enum parser_status list(struct lexer **lexer, struct ast_node **ast)
         token = lexer_peek(*lexer);
         if (token.type == TOKEN_WORD)
         {
-            if ((*ast)->type == NODE_SIMPLE_COMMAND)
+            if ((*ast)->type == NODE_PIPELINE)
             {
                 struct ast_node *ast_list = ast_create(NODE_LIST, NULL);
                 ast_add_node(&ast_list, *ast);

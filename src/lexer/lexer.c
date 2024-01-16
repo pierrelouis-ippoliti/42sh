@@ -66,6 +66,10 @@ static int evaluate_token_type(char *token_content, size_t token_size)
         return TOKEN_SEMICOLON;
     else if (!strcmp(token_content, "\n"))
         return TOKEN_BACKSLASHN;
+    else if (!strcmp(token_content, "|"))
+        return TOKEN_PIPE;
+    else if (!strcmp(token_content, "END_OF_INPUT"))
+        return TOKEN_END_OF_INPUT;
     else if (!strcmp(token_content, ">") || !strcmp(token_content, ">|"))
         return TOKEN_OUTPUT;
     else if (!strcmp(token_content, "<"))
@@ -213,7 +217,7 @@ static struct lexer *apply_word(struct lexer *lexer, int c)
             buffer[incr++] = c;
             sq_counter++;
         }
-        else if (c == ';')
+        else if (c == ';' || c == '|')
         {
             if (sq_counter == 0 || ((sq_counter % 2) != 0))
             {
@@ -297,6 +301,8 @@ static struct lexer *update_current_token(struct lexer *lexer)
         return apply_special_character(lexer, "\n");
     else if (c == ';')
         return apply_special_character(lexer, ";");
+    else if (c == '|')
+        return apply_special_character(lexer, "|");
     else if (c == '<' || c == '>')
         return apply_redir(lexer, c);
     else

@@ -12,20 +12,21 @@ enum token_type
     TOKEN_FI = 4, //                fi
     TOKEN_SEMICOLON = 5, //         ;
     TOKEN_BACKSLASHN = 6, //        '\n'
-    TOKEN_WORD = 7, //              [a-zA-Z0-9]+
-    TOKEN_IONUMBER = 8, //          [0-9]
+    TOKEN_PIPE = 7, //              |
+    TOKEN_WORD = 8, //              [a-zA-Z0-9]+
+    TOKEN_IONUMBER = 9, //          [0-9]
 
-    TOKEN_OUTPUT = 9, //            > or >|
-    TOKEN_INPUT = 10, //            <
-    TOKEN_CONCA_OUTPUT = 11, //     >>
-    TOKEN_CONCA_INPUT = 12, //      <<
-    TOKEN_DUP_OUTPUT = 13, //       >&
-    TOKEN_DUP_INPUT = 14, //        <&
-    TOKEN_READ_WRITE = 15, //       <>
+    TOKEN_OUTPUT = 10, //            > or >|
+    TOKEN_INPUT = 11, //            <
+    TOKEN_CONCA_OUTPUT = 12, //     >>
+    TOKEN_CONCA_INPUT = 13, //      <<
+    TOKEN_DUP_OUTPUT = 14, //       >&
+    TOKEN_DUP_INPUT = 15, //        <&
+    TOKEN_READ_WRITE = 16, //       <>
 
-    TOKEN_END_OF_INPUT = 16, //     'EOF'
-    TOKEN_ERROR = 17, //            (!error)
-    TOKEN_UNDEFINED = 18 //         (undefined)
+    TOKEN_END_OF_INPUT = 17, //     'EOF'
+    TOKEN_ERROR = 18, //            (!error)
+    TOKEN_UNDEFINED = 19 //         (undefined)
 };
 
 #define TOKENS                                                                 \
@@ -36,6 +37,7 @@ enum token_type
                        [TOKEN_FI] = "fi",                                      \
                        [TOKEN_SEMICOLON] = ";",                                \
                        [TOKEN_BACKSLASHN] = "\\n",                             \
+                       [TOKEN_PIPE] = "|",                                     \
                        [TOKEN_WORD] = "word",                                  \
                        [TOKEN_IONUMBER] = "ionumber",                          \
                        [TOKEN_END_OF_INPUT] = "(eof)",                         \
