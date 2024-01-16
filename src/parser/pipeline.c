@@ -44,6 +44,8 @@ enum parser_status pipeline(struct lexer **lexer, struct ast_node **ast)
                 return (parser_status);
             ast_add_node(ast, ast_simple_command2);
         }
+        else
+            return PARSER_UNEXPECTED_TOKEN;
         token = lexer_peek(*lexer);
     }
     (*ast)->type = NODE_PIPELINE;
