@@ -1,6 +1,14 @@
 #ifndef LEXER_H
 #define LEXER_H
 
+#include <ctype.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "../err/err.h"
+#include "../hmap/hmap.h"
 #include "../io_backend/io_backend.h"
 
 enum token_type
@@ -87,5 +95,18 @@ struct token lexer_peek(struct lexer *lexer);
 struct token lexer_pop(struct lexer *lexer);
 
 void pretty_print_token(struct token token);
+
+// Private functions
+
+struct lexer *update_current_token(struct lexer *lexer);
+struct lexer *apply_redir(struct lexer *lexer, int c);
+struct lexer *apply_word(struct lexer *lexer, int c);
+size_t handle_single_quotes(void);
+struct lexer *apply_special_character(struct lexer *lexer, char *string);
+struct lexer *clear_spaces(struct lexer *lexer);
+int evaluate_token_type(char *token_content, size_t token_size);
+int check_if_word(char *token_content, size_t token_size);
+
+#include "../main/shell.h"
 
 #endif /* ! LEXER_H */

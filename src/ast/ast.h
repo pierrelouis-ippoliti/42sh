@@ -3,8 +3,6 @@
 
 #include <stddef.h>
 
-#include "../lexer/lexer.h"
-
 enum redirection_type
 {
     REDIR_OUTPUT = 0,

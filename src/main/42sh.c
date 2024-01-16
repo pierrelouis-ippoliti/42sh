@@ -7,6 +7,7 @@
 #include "../io_backend/io_backend.h"
 #include "../parser/parser.h"
 #include "../pretty_printer/pretty_printer.h"
+#include "shell.h"
 
 struct shell *g_42sh = NULL;
 
@@ -15,6 +16,10 @@ int init_shell()
     g_42sh = malloc(sizeof(struct shell));
     if (!g_42sh)
         return 0;
+    g_42sh->hmap = hmap_init();
+    g_42sh->buffer = hcalloc(4096, sizeof(char));
+    g_42sh->buffer_length = 0;
+    g_42sh->ionumber = 0;
     return 1;
 }
 
@@ -31,7 +36,6 @@ int main(int argc, char **argv)
 {
     if (!init_shell())
         return (hlog("Failed allocation of struct shell", ERR_ERROR, NULL), 1);
-    g_42sh->hmap = hmap_init();
     if (argc >= 3 && strcmp(argv[1], "-c") == 0)
     {
         io_create(INPUT_STRING, argv[2]);

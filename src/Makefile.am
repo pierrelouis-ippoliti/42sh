@@ -11,7 +11,7 @@ SUBDIRS = ast \
 
 bin_PROGRAMS = 42sh
 
-42sh_SOURCES = main/42sh.c main/42sh.h
+42sh_SOURCES = main/42sh.c main/42sh.h main/shell.h
 
 42sh_CPPFLAGS = -I%D%
 
