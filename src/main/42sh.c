@@ -44,8 +44,6 @@ int main(int argc, char **argv)
     lexer_init(g_42sh->io);
     g_42sh->ast = parse(g_42sh->lexer);
     hlog("Parsing finished", ERR_LOG, NULL);
-//    pretty_print(g_42sh->ast);
-//    hlog("Pretty print finished", ERR_LOG, NULL);
     int status = exec(g_42sh->ast);
     free_shell();
     return status;
