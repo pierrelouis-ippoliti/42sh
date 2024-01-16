@@ -2,6 +2,7 @@
 
 enum parser_status rule_if(struct lexer **lexer, struct ast_node **ast)
 {
+//    hlog("Calling rule if", 0, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))

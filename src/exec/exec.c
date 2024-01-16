@@ -53,7 +53,6 @@ int exec_extern_command(struct ast_node *ast)
         char **args = get_args(ast);
         if (execvp(args[0], args) == -1)
         {
-            hlog("Execvp '%s' failed: %s\n", 2, args[0], strerror(errno));
             if (errno == ENOENT)
                 exit(127);
         }
@@ -72,6 +71,7 @@ int exec_extern_command(struct ast_node *ast)
 
 int exec_simple_command(struct ast_node *ast)
 {
+    pretty_print(ast);
     if (is_builtin(ast->children[0]->value))
         return (exec_builtin(ast));
     else
@@ -80,8 +80,11 @@ int exec_simple_command(struct ast_node *ast)
 
 int exec_pipeline(struct ast_node *ast)
 {
-    return (exec_simple_command(ast->children[0]));
+    hlog("Exec pipeline", 0, NULL);
+    pretty_print(ast);
+    return (exec(ast->children[0]));
 }
+
 int exec_list(struct ast_node *ast)
 {
     int ret = 1;
@@ -117,6 +120,8 @@ int exec(struct ast_node *ast)
         return (exec_simple_command(ast));
     else if (ast->type == NODE_LIST)
         return (exec_list(ast));
+    else if (ast->type == NODE_PIPELINE)
+        return (exec_pipeline(ast));
     else if (ast->type == NODE_RULE_IF)
         return (exec_if(ast));
     else if (ast->type == NODE_ROOT)
