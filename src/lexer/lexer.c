@@ -158,7 +158,7 @@ static struct lexer *apply_special_character(struct lexer *lexer, char *string)
 static struct lexer *apply_word(struct lexer *lexer, int c)
 {
     int incr = 0;
-    while (c != 0 && c != EOF && !isblank(c) && c != '\n' && c != ';')
+    while (c != 0 && c != EOF && !isblank(c) && c != '\n' && c != ';' && c != '|')
     {
         c = io_pop(lexer->input);
         buffer[incr++] = c;
@@ -199,6 +199,8 @@ static struct lexer *update_current_token(struct lexer *lexer)
         return apply_special_character(lexer, "\n");
     else if (c == ';')
         return apply_special_character(lexer, ";");
+    else if (c == '|')
+        return apply_special_character(lexer, "|");
     else
         return apply_word(lexer, c);
 }

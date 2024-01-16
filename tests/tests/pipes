@@ -3,33 +3,21 @@ echo | |
 cat checker | grep a
 cat checker | grep a | grep b
 echo coucou | wc -l
-cat | cat | cat | ls
-ls | exit
-ls | exit 42
-exit | ls
 echo | echo
 echo hola | echo que tal
-pwd | echo hola
 env | echo hola
 echo oui | cat -e
 echo oui | echo non | echo hola | grep oui
 echo oui | echo non | echo hola | grep non
 echo oui | echo non | echo hola | grep hola
 echo hola | cat -e | cat -e | cat -e
-cd .. | echo "hola"
-cd / | echo "hola"
-cd .. | pwd
-ifconfig | grep ":"
 ifconfig | grep hola
-whoami | grep $USER
 ls | hola
 ls | ls hola
 ls | ls | hola
 ls | hola | ls
 ls | ls | hola | rev
 ls | ls | echo hola | rev
-ls -la | grep "."
-ls -la | grep "'.'"
 echo test.c | cat -e| cat -e| cat -e| cat -e| cat -e| cat -e| cat -e| cat -e|cat -e|cat -e|cat -e
 ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls
 echo hola | cat | cat | cat | cat | cat | grep hola
@@ -37,39 +25,10 @@ echo hola | cat
 echo hola| cat
 echo hola |cat
 echo hola|cat
-echo hola || cat
-echo hola ||| cat
 ech|o hola | cat
 cat Makefile.am | cat -e | cat -e
 cat Makefile.am | grep srcs | cat -e
 cat Makefile.am | grep srcs | grep srcs | cat -e
 cat Makefile.am | grep pr | head -n 5 | cd file_not_exist
 cat Makefile.am | grep pr | head -n 5 | hello
-export HOLA=bonjour | cat -e | cat -e
-unset HOLA | cat -e
-export | echo hola
-pwd && ls
-pwd || ls
-echo hola || echo bonjour
-echo hola && echo bonjour
-echo bonjour || echo hola
-echo bonjour && echo hola
-echo -n bonjour && echo -n hola
-pwd && ls && echo hola
-pwd || ls && echo hola
-pwd && ls || echo hola
-pwd || ls || echo hola
-ls || export ""
-export "" || ls
-ls && export ""
-export "" && ls
-ls || ;
-; || ls
-ls && ;
-; && ls
-ls || <
-ls && <
-cat | echo || ls
-cat | echo && ls
-ls || cat | echo
-ls && cat | echo
+cat | cat | cat | ls

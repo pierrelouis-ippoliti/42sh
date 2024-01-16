@@ -2,7 +2,6 @@
 
 enum parser_status list(struct lexer **lexer, struct ast_node **ast)
 {
-    hlog("Calling list rule", 0, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))

@@ -3,7 +3,6 @@
 enum parser_status pipeline(struct lexer **lexer, struct ast_node **ast)
 {
 //    hlog("Calling pipeline rule", 0, NULL);
-//    pretty_print(*ast);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))

@@ -12,7 +12,7 @@ int exec_builtin(struct ast_node *ast)
         ret = 1;
     else
         hlog("Unkown Builtin", 2, NULL);
-    return (free(args), ret);
+    exit(ret);
 }
 
 int is_builtin(char *cmd)

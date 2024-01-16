@@ -15,6 +15,7 @@
 
 #include "../builtins/builtins.h"
 #include "../pretty_printer/pretty_printer.h"
+#include "../hmap/hmap.h"
 
 int exec(struct ast_node *ast);
 char **get_args(struct ast_node *ast);
