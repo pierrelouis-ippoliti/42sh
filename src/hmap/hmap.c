@@ -68,6 +68,15 @@ void *hmalloc(size_t size)
     return adr;
 }
 
+void *hcalloc(size_t nmemb, size_t size)
+{
+    void *adr = calloc(nmemb, size);
+    if (!adr)
+        return NULL;
+    push_hmap(adr);
+    return adr;
+}
+
 void *hrealloc(void *ptr, size_t size)
 {
     remove_hmap(ptr);
@@ -80,8 +89,11 @@ void *hrealloc(void *ptr, size_t size)
 
 void hfree(void *ptr)
 {
-    remove_hmap(ptr);
-    free(ptr);
+    if (ptr)
+    {
+        remove_hmap(ptr);
+        free(ptr);
+    }
 }
 
 void free_hmap(void)
@@ -91,7 +103,8 @@ void free_hmap(void)
         return;
     while (node)
     {
-        free(node->ptr);
+        if (node->ptr)
+            free(node->ptr);
         struct hmap_link *del = node;
         node = node->right;
         g_42sh->hmap->root = node;
