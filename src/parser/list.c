@@ -13,8 +13,10 @@ enum parser_status list(struct lexer **lexer, struct ast_node **ast)
 
     parser_status = and_or(lexer, ast);
     if (parser_status != PARSER_OK)
+    {
+        hlog("error from: %s", ERR_LOG, "first and_or");
         return parser_status;
-
+    }
     struct token token = lexer_peek(*lexer);
 
     while (token.type == TOKEN_SEMICOLON)
@@ -33,13 +35,19 @@ enum parser_status list(struct lexer **lexer, struct ast_node **ast)
             struct ast_node *ast_and_or = ast_create(NODE_AND_OR, NULL);
             parser_status = and_or(lexer, &ast_and_or);
             if (parser_status != PARSER_OK)
+            {
+                hlog("error from: %s", ERR_LOG, "second and_or");
                 return parser_status;
+            }
 
             ast_add_node(ast, ast_and_or);
         }
         token = lexer_peek(*lexer);
     }
     if (token.type == TOKEN_ERROR)
+    {
+        hlog("error from: %s", ERR_LOG, "token_error");
         return PARSER_UNEXPECTED_TOKEN;
+    }
     return PARSER_OK;
 }

@@ -1,6 +1,6 @@
 #include "hmap.h"
 
-struct hmap *hmap_init()
+struct hmap *hmap_init(void)
 {
     struct hmap *h = malloc(sizeof(struct hmap));
     h->root = NULL;
@@ -68,6 +68,15 @@ void *hmalloc(size_t size)
     return adr;
 }
 
+void *hcalloc(size_t nmemb, size_t size)
+{
+    void *adr = calloc(nmemb, size);
+    if (!adr)
+        return NULL;
+    push_hmap(adr);
+    return adr;
+}
+
 void *hrealloc(void *ptr, size_t size)
 {
     remove_hmap(ptr);
@@ -80,18 +89,22 @@ void *hrealloc(void *ptr, size_t size)
 
 void hfree(void *ptr)
 {
-    remove_hmap(ptr);
-    free(ptr);
+    if (ptr)
+    {
+        remove_hmap(ptr);
+        free(ptr);
+    }
 }
 
-void free_hmap()
+void free_hmap(void)
 {
     struct hmap_link *node = g_42sh->hmap->root;
     if (!node)
         return;
     while (node)
     {
-        free(node->ptr);
+        if (node->ptr)
+            free(node->ptr);
         struct hmap_link *del = node;
         node = node->right;
         g_42sh->hmap->root = node;
@@ -100,7 +113,7 @@ void free_hmap()
     return;
 }
 
-void hmap_destroy()
+void hmap_destroy(void)
 {
     free_hmap();
     free(g_42sh->hmap);

@@ -12,10 +12,19 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include <fcntl.h>
 
 #include "../builtins/builtins.h"
 #include "../pretty_printer/pretty_printer.h"
 #include "../hmap/hmap.h"
+
+struct redir
+{
+    int fd;
+    int dup;
+    enum redirection_type type;
+    char *filename;
+};
 
 int exec(struct ast_node *ast);
 char **get_args(struct ast_node *ast);

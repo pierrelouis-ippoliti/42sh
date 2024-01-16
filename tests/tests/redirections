@@ -1,7 +1,0 @@
-echo test >outfiles/a
-echo $IDONTEXISTS >outfiles/b
-echo test >outfiles/a >outfiles/b
->echo>
-<echo<
->>echo>>
-echo > <

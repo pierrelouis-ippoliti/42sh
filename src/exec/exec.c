@@ -1,8 +1,10 @@
+#define _POSIX_C_SOURCE 200809L
+
 #include "exec.h"
 
 int exec(struct ast_node *ast)
 {
-	if (ast == NULL)
+    if (ast == NULL)
         return (hlog("AST is NULL\n", 2, NULL), 2);
     if (ast->type == NODE_SIMPLE_COMMAND)
         return (exec_simple_command(ast));

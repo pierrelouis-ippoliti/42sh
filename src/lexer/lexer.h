@@ -5,19 +5,51 @@
 
 enum token_type
 {
-    TOKEN_IF = 0,
-    TOKEN_THEN = 1,
-    TOKEN_ELIF = 2,
-    TOKEN_ELSE = 3,
-    TOKEN_FI = 4,
-    TOKEN_SEMICOLON = 5,
-    TOKEN_BACKSLASHN = 6,
-    TOKEN_PIPE = 7,
-    TOKEN_WORD = 8,
-    TOKEN_END_OF_INPUT = 9,
-    TOKEN_ERROR = 10,
-    TOKEN_UNDEFINED = 11
+    TOKEN_IF = 0, //                if
+    TOKEN_THEN = 1, //              then
+    TOKEN_ELIF = 2, //              elif
+    TOKEN_ELSE = 3, //              else
+    TOKEN_FI = 4, //                fi
+    TOKEN_SEMICOLON = 5, //         ;
+    TOKEN_BACKSLASHN = 6, //        '\n'
+    TOKEN_PIPE = 7, //              |
+    TOKEN_WORD = 8, //              [a-zA-Z0-9]+
+    TOKEN_IONUMBER = 9, //          [0-9]
+
+    TOKEN_OUTPUT = 10, //            > or >|
+    TOKEN_INPUT = 11, //            <
+    TOKEN_CONCA_OUTPUT = 12, //     >>
+    TOKEN_CONCA_INPUT = 13, //      <<
+    TOKEN_DUP_OUTPUT = 14, //       >&
+    TOKEN_DUP_INPUT = 15, //        <&
+    TOKEN_READ_WRITE = 16, //       <>
+
+    TOKEN_END_OF_INPUT = 17, //     'EOF'
+    TOKEN_ERROR = 18, //            (!error)
+    TOKEN_UNDEFINED = 19 //         (undefined)
 };
+
+#define TOKENS                                                                 \
+    ((char const *[]){ [TOKEN_IF] = "if",                                      \
+                       [TOKEN_THEN] = "then",                                  \
+                       [TOKEN_ELIF] = "elif",                                  \
+                       [TOKEN_ELSE] = "else",                                  \
+                       [TOKEN_FI] = "fi",                                      \
+                       [TOKEN_SEMICOLON] = ";",                                \
+                       [TOKEN_BACKSLASHN] = "\\n",                             \
+                       [TOKEN_PIPE] = "|",                                     \
+                       [TOKEN_WORD] = "word",                                  \
+                       [TOKEN_IONUMBER] = "ionumber",                          \
+                       [TOKEN_END_OF_INPUT] = "(eof)",                         \
+                       [TOKEN_OUTPUT] = "> or >|",                             \
+                       [TOKEN_INPUT] = "<",                                    \
+                       [TOKEN_CONCA_OUTPUT] = ">>",                            \
+                       [TOKEN_CONCA_INPUT] = "<<",                             \
+                       [TOKEN_DUP_OUTPUT] = ">&",                              \
+                       [TOKEN_DUP_INPUT] = "<&",                               \
+                       [TOKEN_READ_WRITE] = "<>",                              \
+                       [TOKEN_ERROR] = "(!error)",                             \
+                       [TOKEN_UNDEFINED] = "(undefined)" })
 
 struct token
 {
@@ -53,5 +85,7 @@ struct token lexer_peek(struct lexer *lexer);
  * Returns the very next token to arrive from input stream (whith increment)
  */
 struct token lexer_pop(struct lexer *lexer);
+
+void pretty_print_token(struct token token);
 
 #endif /* ! LEXER_H */
