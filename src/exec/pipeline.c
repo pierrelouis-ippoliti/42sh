@@ -33,7 +33,7 @@ int exec_pipeline(struct ast_node *ast)
 {
     int *pids = hmalloc(sizeof(int) * ast->children_count);
     int fd[2];
-    int ret;
+    int ret = 0;
     int previous_fd = 0;
 
     pids[0] = 0;
