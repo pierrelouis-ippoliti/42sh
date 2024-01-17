@@ -2,9 +2,12 @@
 
 char **get_args(struct ast_node *ast)
 {
-    char **res = malloc(sizeof(char *) * (ast->children_count + 1));
+    char **res = hmalloc(sizeof(char *) * (ast->children_count + 1));
     for (size_t i = 0; i < ast->children_count; i++)
-        res[i] = ast->children[i]->value;
+    {
+        if (ast->children[i]->type == NODE_WORD)
+            res[i] = ast->children[i]->value;
+    }
     res[ast->children_count] = NULL;
     return (res);
 }

@@ -17,9 +17,9 @@ enum redirection_type convert_redir_type(enum token_type token)
     {
         return REDIR_CONCA_OUTPUT;
     }
-    else if (token == TOKEN_CONCA_INPUT)
+    else if (token == TOKEN_NOCLOBBER)
     {
-        return REDIR_CONCA_INPUT;
+        return REDIR_NOCLOBBER;
     }
     else if (token == TOKEN_DUP_OUTPUT)
     {

@@ -26,7 +26,6 @@ struct redir **has_redir(struct ast_node *ast)
                 }
             }
             rd++;
-            break;
         }
     }
     return save;
@@ -37,14 +36,19 @@ int init_redir(struct redir *redir)
     if (redir)
     {
         int outin = STDIN_FILENO;
-        if (redir->type == REDIR_OUTPUT || redir->type == REDIR_CONCA_OUTPUT)
+        if (redir->type == REDIR_OUTPUT || redir->type == REDIR_NOCLOBBER
+            || redir->type == REDIR_CONCA_OUTPUT)
         {
             outin = redir->fd;
         }
         redir->dup = dup(outin);
         int flags = O_CREAT | O_TRUNC | O_RDWR;
-        if (redir->type == REDIR_CONCA_OUTPUT)
+        if (redir->type == REDIR_OUTPUT || redir->type == REDIR_NOCLOBBER)
+            flags = O_CREAT | O_TRUNC | O_RDWR;
+        else if (redir->type == REDIR_CONCA_OUTPUT)
             flags = O_APPEND | O_CREAT | O_TRUNC | O_RDWR;
+        else if (redir->type == REDIR_INPUT)
+            flags = O_RDONLY;
         int fd = open(redir->filename, flags, 0644);
         fcntl(fd, F_SETFD, FD_CLOEXEC);
         if (fd == -1)
@@ -62,7 +66,8 @@ int clear_redir(struct redir *redir)
     {
         FILE *inout = stdin;
         int outin = STDIN_FILENO;
-        if (redir->type == REDIR_OUTPUT || redir->type == REDIR_CONCA_OUTPUT)
+        if (redir->type == REDIR_OUTPUT || redir->type == REDIR_NOCLOBBER
+            || redir->type == REDIR_CONCA_OUTPUT)
         {
             inout = stdout;
             outin = redir->fd;
@@ -85,6 +90,8 @@ int exec_simple_command(struct ast_node *ast)
     while (red && red[c])
     {
         status[c] = init_redir(red[c]);
+        if (status[c] == 0)
+            hlog("Error with redirect", ERR_LOG, NULL);
         c++;
     }
     if (is_builtin(ast->children[0]->value))
