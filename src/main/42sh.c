@@ -1,13 +1,13 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "../ast/ast.h"
 #include "../err/err.h"
 #include "../exec/exec.h"
 #include "../hmap/hmap.h"
 #include "../io_backend/io_backend.h"
 #include "../parser/parser.h"
 #include "../pretty_printer/pretty_printer.h"
-#include "shell.h"
 
 struct shell *g_42sh = NULL;
 
@@ -37,10 +37,14 @@ int main(int argc, char **argv)
     if (!init_shell())
         return (hlog("Failed allocation of struct shell", ERR_ERROR, NULL), 1);
     g_42sh->prettyprinter = 0;
-    if (argc >= 3 && strcmp(argv[1], "-c") == 0)
+    if (argc == 4 && strcmp(argv[1], "-c") == 0)
     {
-        if (argc >= 4 && strcmp(argv[3], "--prettyprint") == 0)
+        if (strcmp(argv[3], "--prettyprint") == 0)
             g_42sh->prettyprinter = 1;
+        io_create(INPUT_STRING, argv[2]);
+    }
+    else if (argc == 3 && strcmp(argv[1], "-c") == 0)
+    {
         io_create(INPUT_STRING, argv[2]);
     }
     else if (argc == 3)
@@ -66,6 +70,11 @@ int main(int argc, char **argv)
     hlog("Reading input from %s", ERR_LOG, INPUT_SOURCES[g_42sh->io->source]);
     lexer_init(g_42sh->io);
     g_42sh->ast = parse(g_42sh->lexer);
+    if (!(g_42sh->ast))
+    {
+        hlog("AST NULL", ERR_ERROR, NULL);
+        return 1;
+    }
     hlog("Parsing finished", ERR_LOG, NULL);
     if (g_42sh->prettyprinter)
         pretty_print(g_42sh->ast);
