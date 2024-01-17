@@ -23,7 +23,7 @@ enum parser_status list(struct lexer **lexer, struct ast_node **ast)
     {
         token = lexer_pop(*lexer);
         token = lexer_peek(*lexer);
-        if (token.type == TOKEN_WORD)
+        if (token.type == TOKEN_WORD || token.type == TOKEN_NEGATION)
         {
             if ((*ast)->type == NODE_PIPELINE)
             {

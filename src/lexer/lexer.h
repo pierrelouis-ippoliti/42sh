@@ -47,7 +47,7 @@ enum token_type
                        [TOKEN_SEMICOLON] = ";",                                \
                        [TOKEN_BACKSLASHN] = "\\n",                             \
                        [TOKEN_PIPE] = "|",                                     \
-                       [TOKEN_NEGATION] = "!",                                     \
+                       [TOKEN_NEGATION] = "!",                                 \
                        [TOKEN_WORD] = "word",                                  \
                        [TOKEN_IONUMBER] = "ionumber",                          \
                        [TOKEN_END_OF_INPUT] = "(eof)",                         \
