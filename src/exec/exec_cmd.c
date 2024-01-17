@@ -15,13 +15,13 @@ char **get_args(struct ast_node *ast)
 int exec_extern_command(struct ast_node *ast)
 {
     int pid = fork();
+    char **args = get_args(ast);
     if (pid == 0)
     {
-        char **args = get_args(ast);
-        if (execvp(args[0], args) == -1)
+        int st = execvp(args[0], args);
+        if (st == -1 && (errno == EACCES || errno == ENOENT))
         {
-            if (errno == ENOENT)
-                exit(127);
+            exit(127);
         }
         exit(1);
     }
@@ -31,7 +31,10 @@ int exec_extern_command(struct ast_node *ast)
     {
         int status;
         waitpid(pid, &status, 0);
-        return (WEXITSTATUS(status));
+        int code = WEXITSTATUS(status);
+        if (code == 127)
+            hlog("%s: command not found", ERR_ERROR, args[0]);
+        return (code);
     }
     return 2;
 }

@@ -19,6 +19,7 @@ struct redir
 {
     int fd;
     int dup;
+    int dupped;
     enum redirection_type type;
     char *filename;
 };
