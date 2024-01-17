@@ -8,9 +8,9 @@ enum redirection_type
     REDIR_OUTPUT = 0,
     REDIR_INPUT = 1,
     REDIR_CONCA_OUTPUT = 2,
-    REDIR_CONCA_INPUT = 3,
-    REDIR_DUP_OUTPUT = 4,
-    REDIR_DUP_INPUT = 5,
+    REDIR_DUP_OUTPUT = 3,
+    REDIR_DUP_INPUT = 4,
+    REDIR_NOCLOBBER = 5,
     REDIR_READ_WRITE = 6,
     REDIR_ERROR = 7,
 };
@@ -19,9 +19,9 @@ enum redirection_type
     ((char const *[]){ [REDIR_OUTPUT] = ">",                                   \
                        [REDIR_INPUT] = "<",                                    \
                        [REDIR_CONCA_OUTPUT] = ">>",                            \
-                       [REDIR_CONCA_INPUT] = "<<",                             \
                        [REDIR_DUP_OUTPUT] = ">&",                              \
                        [REDIR_DUP_INPUT] = "<&",                               \
+                       [REDIR_NOCLOBBER] = ">|",                               \
                        [REDIR_READ_WRITE] = "<>",                              \
                        [REDIR_ERROR] = "(redir error)" })
 

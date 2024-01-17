@@ -25,13 +25,13 @@ enum token_type
     TOKEN_WORD = 9, //              [a-zA-Z0-9]+
     TOKEN_IONUMBER = 10, //          [0-9]
 
-    TOKEN_OUTPUT = 11, //            > or >|
-    TOKEN_INPUT = 12, //            <
-    TOKEN_CONCA_OUTPUT = 13, //     >>
-    TOKEN_CONCA_INPUT = 14, //      <<
-    TOKEN_DUP_OUTPUT = 15, //       >&
-    TOKEN_DUP_INPUT = 16, //        <&
-    TOKEN_READ_WRITE = 17, //       <>
+    TOKEN_OUTPUT = 10, //            >
+    TOKEN_INPUT = 11, //            <
+    TOKEN_CONCA_OUTPUT = 12, //     >>
+    TOKEN_NOCLOBBER = 13, //      <<
+    TOKEN_DUP_OUTPUT = 14, //       >&
+    TOKEN_DUP_INPUT = 15, //        <&
+    TOKEN_READ_WRITE = 16, //       <>
 
     TOKEN_END_OF_INPUT = 18, //     'EOF'
     TOKEN_ERROR = 19, //            (!error)
@@ -51,10 +51,10 @@ enum token_type
                        [TOKEN_WORD] = "word",                                  \
                        [TOKEN_IONUMBER] = "ionumber",                          \
                        [TOKEN_END_OF_INPUT] = "(eof)",                         \
-                       [TOKEN_OUTPUT] = "> or >|",                             \
+                       [TOKEN_OUTPUT] = ">",                                   \
                        [TOKEN_INPUT] = "<",                                    \
                        [TOKEN_CONCA_OUTPUT] = ">>",                            \
-                       [TOKEN_CONCA_INPUT] = "<<",                             \
+                       [TOKEN_NOCLOBBER] = ">|",                               \
                        [TOKEN_DUP_OUTPUT] = ">&",                              \
                        [TOKEN_DUP_INPUT] = "<&",                               \
                        [TOKEN_READ_WRITE] = "<>",                              \

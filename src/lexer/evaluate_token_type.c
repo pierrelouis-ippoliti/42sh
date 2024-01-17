@@ -27,14 +27,14 @@ int evaluate_token_type(char *token_content, size_t token_size)
         return TOKEN_NEGATION;
     else if (!strcmp(token_content, "END_OF_INPUT"))
         return TOKEN_END_OF_INPUT;
-    else if (!strcmp(token_content, ">") || !strcmp(token_content, ">|"))
+    else if (!strcmp(token_content, ">"))
         return TOKEN_OUTPUT;
     else if (!strcmp(token_content, "<"))
         return TOKEN_INPUT;
     else if (!strcmp(token_content, ">>"))
         return TOKEN_CONCA_OUTPUT;
-    else if (!strcmp(token_content, "<<"))
-        return TOKEN_CONCA_INPUT;
+    else if (!strcmp(token_content, ">|"))
+        return TOKEN_NOCLOBBER;
     else if (!strcmp(token_content, ">&"))
         return TOKEN_DUP_OUTPUT;
     else if (!strcmp(token_content, "<&"))
