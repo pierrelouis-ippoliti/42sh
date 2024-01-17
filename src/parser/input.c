@@ -26,7 +26,7 @@ struct ast_node *input(struct lexer **lexer, struct ast_node **ast)
         break;
     default:
         if (token.type == TOKEN_WORD || token.type == TOKEN_IF
-            || token.type == TOKEN_ELSE || token.type == TOKEN_ELIF)
+            || token.type == TOKEN_ELSE || token.type == TOKEN_ELIF || TOKEN_NEGATION)
         {
             parser_status = list(lexer, ast);
             if (parser_status != PARSER_OK)

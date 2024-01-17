@@ -36,8 +36,8 @@ int exec_pipeline(struct ast_node *ast)
     int ret = 0;
     int previous_fd = 0;
 
-    if (ast->children_count == 1 && is_builtin(ast->children[0]->children[0]->value))
-        exec_simple_command(ast->children[0]);
+    if (ast->children_count == 1 && ast->type == NODE_SIMPLE_COMMAND && (ast->children[0]->children[0]->value))
+        return (exec(ast->children[0]));
     pids[0] = 0;
     pids[ast->children_count - 1] = 1;
     for (size_t i = 0; i < ast->children_count; i++)
