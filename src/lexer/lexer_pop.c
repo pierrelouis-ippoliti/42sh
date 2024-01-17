@@ -2,7 +2,6 @@
 
 struct token lexer_pop(struct lexer *lexer)
 {
-    // hlog("CALL POP", ERR_LOG, NULL);
     struct token token = { .type = TOKEN_ERROR, .value = NULL };
     if (!lexer)
         return token;
