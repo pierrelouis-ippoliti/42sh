@@ -11,24 +11,12 @@ char **get_args(struct ast_node *ast)
 
 int exec_extern_command(struct ast_node *ast)
 {
-    int pid = fork();
-    if (pid == 0)
+    char **args = get_args(ast);
+    if (execvp(args[0], args) == -1)
     {
-        char **args = get_args(ast);
-        if (execvp(args[0], args) == -1)
-        {
-            if (errno == ENOENT)
-                exit(127);
-        }
-        exit(1);
+        if (errno == ENOENT)
+            exit(127);
     }
-    else if (pid == -1)
-        hlog("Fork failed\n", 2, NULL);
-    else
-    {
-        int status;
-        waitpid(pid, &status, 0);
-        return (WEXITSTATUS(status));
-    }
-    return 2;
+    exit(1);
+    return (2);
 }
