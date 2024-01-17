@@ -3,4 +3,5 @@ ls;
 ls -la
 cat Makefile.am
 dontexists
-      
+echo 'this\nsure\nis\na\nbig\ncommand'
+echo 'X O X O'
