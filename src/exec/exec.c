@@ -15,7 +15,7 @@ int exec(struct ast_node *ast)
     else if (ast->type == NODE_RULE_IF)
         return (exec_if(ast));
     else if (ast->type == NODE_NEGATION)
-        return (negation(ast));
+        return (exec_negation(ast));
     else if (ast->type == NODE_ROOT)
         return (exec(ast->children[0]));
     else

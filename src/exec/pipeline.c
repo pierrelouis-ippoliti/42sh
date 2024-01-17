@@ -31,15 +31,13 @@ int exec_redirect_pipe(struct ast_node *ast, int previous_fd, int fd[2], int las
 
 int exec_pipeline(struct ast_node *ast)
 {
-    hlog("exec pipeline", 2, NULL);
     int *pids = hmalloc(sizeof(int) * ast->children_count);
     int fd[2];
     int ret = 0;
     int previous_fd = 0;
 
-    pretty_print(ast);
-    if (ast->children_count == 1 && is_builtin(ast->children[0]->children[0]->value))
-        return (exec_simple_command(ast->children[0]));
+    if (ast->children_count == 1 && ast->type == NODE_SIMPLE_COMMAND && (ast->children[0]->children[0]->value))
+        return (exec(ast->children[0]));
     pids[0] = 0;
     pids[ast->children_count - 1] = 1;
     for (size_t i = 0; i < ast->children_count; i++)

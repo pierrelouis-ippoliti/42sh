@@ -32,6 +32,6 @@ int exec_simple_command(struct ast_node *ast);
 int exec_list(struct ast_node *ast);
 int exec_if(struct ast_node *ast);
 int exec_pipeline(struct ast_node *ast);
-int negation(struct ast_node *ast);
+int exec_negation(struct ast_node *ast);
 
 #endif /* EXEC_H */
