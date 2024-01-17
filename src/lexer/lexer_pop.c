@@ -15,7 +15,9 @@ struct token lexer_pop(struct lexer *lexer)
     if (g_42sh->ionumber == 2)
         g_42sh->ionumber = 0;
     if (g_42sh->ionumber == 0)
+    {
         token.type = evaluate_token_type(value, g_42sh->buffer_length);
+    }
     else
     {
         token.type = TOKEN_IONUMBER;
@@ -23,6 +25,5 @@ struct token lexer_pop(struct lexer *lexer)
     }
     memset(g_42sh->buffer, 0, 4096);
     g_42sh->buffer_length = 0;
-
     return token;
 }

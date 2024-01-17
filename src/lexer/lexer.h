@@ -24,15 +24,13 @@ enum token_type
     TOKEN_NEGATION = 8, //          !
     TOKEN_WORD = 9, //              [a-zA-Z0-9]+
     TOKEN_IONUMBER = 10, //          [0-9]
-
-    TOKEN_OUTPUT = 10, //            >
-    TOKEN_INPUT = 11, //            <
-    TOKEN_CONCA_OUTPUT = 12, //     >>
-    TOKEN_NOCLOBBER = 13, //      <<
-    TOKEN_DUP_OUTPUT = 14, //       >&
-    TOKEN_DUP_INPUT = 15, //        <&
-    TOKEN_READ_WRITE = 16, //       <>
-
+    TOKEN_OUTPUT = 11, //            >
+    TOKEN_INPUT = 12, //            <
+    TOKEN_CONCA_OUTPUT = 13, //     >>
+    TOKEN_NOCLOBBER = 14, //      <<
+    TOKEN_DUP_OUTPUT = 15, //       >&
+    TOKEN_DUP_INPUT = 16, //        <&
+    TOKEN_READ_WRITE = 17, //       <>
     TOKEN_END_OF_INPUT = 18, //     'EOF'
     TOKEN_ERROR = 19, //            (!error)
     TOKEN_UNDEFINED = 20 //         (undefined)
