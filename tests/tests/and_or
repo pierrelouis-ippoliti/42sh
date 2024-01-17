@@ -1,0 +1,27 @@
+pwd && ls
+pwd || ls
+echo hola || echo bonjour
+echo hola && echo bonjour
+echo bonjour || echo hola
+echo bonjour && echo hola
+echo -n bonjour && echo -n hola
+pwd && ls && echo hola
+pwd || ls && echo hola
+pwd && ls || echo hola
+pwd || ls || echo hola
+ls || export ""
+export "" || ls
+ls && export ""
+export "" && ls
+ls || ;
+; || ls
+ls && ;
+; && ls
+ls || <
+ls && <
+cat | echo || ls
+cat | echo && ls
+ls || cat | echo
+ls && cat | echo
+echo hola || cat
+echo hola ||| cat

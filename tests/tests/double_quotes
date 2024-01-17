@@ -1,0 +1,6 @@
+cd .. | echo "hola"
+cd / | echo "hola"
+
+ifconfig | grep ":"
+ls -la | grep "."
+ls -la | grep "'.'"

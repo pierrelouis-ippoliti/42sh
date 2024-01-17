@@ -18,11 +18,9 @@ echo        ca         va    k
 echo '          ' | cat -e
 echo -p
 echo --------n
-echo > <
 EechoE
 .echo.
 echo *
-echo '*'
 echo D*
 echo *Z
 echo *t hola

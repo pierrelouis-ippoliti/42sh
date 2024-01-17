@@ -2,6 +2,13 @@ lib_LIBRARIES = libexec.a
 
 libexec_a_SOURCES =  \
   exec.c \
+  builtins.c \
+  exec_cmd.c \
+  if.c \
+  list.c \
+  pipeline.c \
+  negation.c \
+  simple_command.c \
   exec.h
 
 libexec_a_CPPFLAGS = -I$(top_srcdir)/src

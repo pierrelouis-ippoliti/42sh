@@ -1,0 +1,14 @@
+ls >outfiles/a
+date >outfiles/a; ls >>outfiles>a
+cat <outfiles/Makefile.am >outfiles/a
+cat <outfiles/Makefile.am
+cat <outfiles/pasla
+ls >cheminfaux/truc/non
+echo test >outfiles/a
+echo test >outfiles/b
+echo test 2>outfiles/c
+echo lol 1>outfiles/d
+>echo>
+<echo<
+>>echo>>
+echo > <

@@ -10,12 +10,15 @@ char *tab[] = { [NODE_PIPELINE] = "pipeline",
                 [NODE_ELIF] = "elif",
                 [NODE_ELSE] = "else",
                 [NODE_THEN] = "then",
+                [NODE_AND_OR] = "&& ||",
                 [NODE_FI] = "fi",
                 [NODE_ROOT] = "root",
+                [NODE_NEGATION] = "negation",
                 [NODE_COMMAND] = "command",
                 [NODE_RULE_IF] = "rule_if",
                 [NODE_LIST] = "list",
                 [NODE_SEMICOLON] = ";",
+                [NODE_REDIRECTION] = "redirection",
                 [NODE_BACKSLASHN] = "\\n",
                 [NODE_SHELL_COMMAND] = "shell_command",
                 [NODE_SIMPLE_COMMAND] = "simple_command" };
@@ -27,10 +30,26 @@ static void _pretty_print(struct ast_node *ast, int level)
     for (int i = 0; i < (level * 2); i++)
         printf(" ");
     if (ast->type == NODE_WORD)
-        printf("%s\n", (char *)ast->value);
+        printf("\033[1;33m[word = \033[0m%s\033[1;33m]\n\033[0m",
+               (char *)ast->value);
+    else if (ast->type == NODE_IONUMBER)
+    {
+        int ionumber = *((int *)ast->value);
+        printf("\033[1;34m[ionumber = \033[0m%d\033[1;34m]\n\033[0m", ionumber);
+    }
+    else if (ast->type == NODE_REDIRECTION)
+    {
+        enum redirection_type redir = *((enum redirection_type *)ast->value);
+        printf("\033[1;35m[redir = \033[0m%s\033[1;35m]\n\033[0m",
+               REDIRS[redir]);
+        for (size_t i = 0; i < ast->children_count; i++)
+        {
+            _pretty_print(ast->children[i], level + 2);
+        }
+    }
     else
     {
-        printf("%s\n", tab[ast->type]);
+        printf("\033[1;35m[%s]\n\033[0m", tab[ast->type]);
         for (size_t i = 0; i < ast->children_count; i++)
         {
             _pretty_print(ast->children[i], level + 2);
@@ -40,5 +59,9 @@ static void _pretty_print(struct ast_node *ast, int level)
 
 void pretty_print(struct ast_node *ast)
 {
+    printf("\033[1;31m===================[\033[1;36mPRETTY "
+           "PRINT\033[1;31m]===================\033[0m\n\n");
     _pretty_print(ast, 0);
+    printf("\n\033[1;31m===================[\033[1;36mPRETTY "
+           "PRINT\033[1;31m]===================\033[0m\n");
 }

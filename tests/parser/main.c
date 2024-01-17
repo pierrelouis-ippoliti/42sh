@@ -8,42 +8,26 @@
 
 struct shell *g_42sh = NULL;
 
-// PARSER MAIN
-int main(void)
+int main(int argc, char **argv)
 {
+    if (argc == 1)
+        return 1;
     g_42sh = malloc(sizeof(struct shell));
-    io_create(INPUT_STRING, "if true; then echo a else echo b;");
+    g_42sh->hmap = hmap_init();
+    g_42sh->buffer = hcalloc(4096, sizeof(char));
+    g_42sh->ionumber = 0;
+    g_42sh->buffer_length = 0;
+    io_create(INPUT_STRING, argv[1]);
     lexer_init(g_42sh->io);
     parse(g_42sh->lexer);
-    if (!g_42sh->ast)
+    if (!(g_42sh->ast))
         hlog("AST NULL", ERR_ERROR, NULL);
     else
     {
         hlog("AST NOT NULL", ERR_LOG, NULL);
         pretty_print(g_42sh->ast);
     }
+    hmap_destroy();
     free(g_42sh);
     return 0;
 }
-
-// LEXER MAIN
-/*int main(void)
-{
-    struct io_backend *input = io_create(INPUT_STRING, "cat -e Makefile");
-    struct lexer *lexer = lexer_init(input);
-    if (lexer)
-    {
-        struct token token = { .type = TOKEN_UNDEFINED, .value = NULL };
-        token = lexer_peek(lexer);
-        int incr = 0;
-        while (token.type != TOKEN_END_OF_INPUT && incr != 5)
-        {
-            token = lexer_pop(lexer);
-            token = lexer_peek(lexer);
-            incr++;
-        }
-    }
-    else
-        hlog("LEXER NULL", ERR_WARN, NULL);
-    return 0;
-}*/

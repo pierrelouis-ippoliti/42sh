@@ -5,7 +5,7 @@ REPORT="report.xml"
 
 if [ ! -f $BIN ]; then
     echo "Binary not found"
-    ls ../src/42sh
+    ls ../src
     exit 1
 fi
 
@@ -90,9 +90,9 @@ print_test_result()
             echo -e '  ' $BLUE '42sh' exitcode: '"'$BIN_EXITCODE'"' $END
         fi
             
-        #if [ "$OUTFILES_DIFF" ]; then
-        #    echo $OUTFILES_DIFF
-        #fi
+        if [ "$OUTFILES_DIFF" ]; then
+            echo $OUTFILES_DIFF
+        fi
         if [ "$BASH_OUTPUTERR" != "$BIN_OUTPUTERR" ]; then
             echo -e '  ' $PURPLE bash outputerr: $BASH_OUTPUTERR $END
             echo -e '  ' $BLUE '42sh' outputerr: $BIN_OUTPUTERR $END
@@ -180,7 +180,7 @@ run_tests()
 # PROGRAM
 
 if [ $# -eq 0 ]; then
-    files="1.4_simple_command  1.5_command_lists  1.6_if  1.8_single_quotes  1.9_true_false 1.10_echo  1.11_comments"
+    files="1-simple_command 2-if 3-command_lists 4-single_quotes 5-true_false 6-echo 7-comments 21-redirections 22-pipes 23-negation"
 elif [ $# -eq 1 ] && [ "$1" == "help" ]; then
     echo "run all tests: ./checker"
     echo "run some particular tests: ./checker [testfile1] [testfile2] ..."

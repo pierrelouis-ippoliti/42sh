@@ -29,6 +29,13 @@ struct hmap *hmap_init();
 void *hmalloc(size_t size);
 
 /**
+** \brief POSIX calloc but also adds to linked-list
+** \param nmemb size of each member
+** \param size allocates size nmemb
+** \return a pointer to the allocated memory
+*/
+void *hcalloc(size_t nmemb, size_t size);
+/**
 ** \brief POSIX free but also removes from linked-list
 ** \param adr address of the pointer to free
 */
@@ -52,6 +59,6 @@ void *hrealloc(void *ptr, size_t size);
 */
 void hmap_destroy();
 
-#include "../main/42sh.h"
+#include "../main/shell.h"
 
 #endif /* HMAP_H */
