@@ -12,11 +12,13 @@ int exec_builtin(struct ast_node *ast)
         ret = 1;
     else
         hlog("Unkown Builtin", 2, NULL);
-    exit(ret);
+    return(ret);
 }
 
 int is_builtin(char *cmd)
 {
+    if (cmd == NULL)
+        hlog("Error cmd is NULL", 2, NULL);
     if (strcmp(cmd, "echo") == 0)
         return (1);
     else if (strcmp(cmd, "true") == 0)

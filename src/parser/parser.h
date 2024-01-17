@@ -4,6 +4,8 @@
 #include "../ast/ast.h"
 #include "../lexer/lexer.h"
 
+#include "../pretty_printer/pretty_printer.h"
+
 enum parser_status
 {
     PARSER_OK,

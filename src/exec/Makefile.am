@@ -7,6 +7,7 @@ libexec_a_SOURCES =  \
   if.c \
   list.c \
   pipeline.c \
+  negation.c \
   simple_command.c \
   exec.h
 

@@ -1,0 +1,14 @@
+! true
+! false
+true ; ! false
+! true | false
+! false | false
+!true|false
+!true | ! false
+if ! true ; then echo bonjour ; else echo bonsoir ; fi
+if ! false ; then echo bonjour ; else echo bonsoir; fi
+if ! false ; then ! echo bonjour ; else ! echo bonsoir; fi
+if ! false; then ! echo bonjour; else ! echo bonsoir; fi
+if ! false ; then if ! true; then ! echo 'bonjour' ; else echo bonsoir; fi else if true; then echo 'bondour'; else echo 'bondoir'; fi fi
+! ls
+! ls -la fdsjaklfndsafnqewrq/fdsafsdf
