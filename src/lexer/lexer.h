@@ -11,7 +11,7 @@
 #include "../hmap/hmap.h"
 #include "../io_backend/io_backend.h"
 
-enum token_type
+/*enum token_type
 {
     TOKEN_IF = 0, //                if
     TOKEN_THEN = 1, //              then
@@ -34,6 +34,27 @@ enum token_type
     TOKEN_END_OF_INPUT = 18, //     'EOF'
     TOKEN_ERROR = 19, //            (!error)
     TOKEN_UNDEFINED = 20 //         (undefined)
+};*/
+
+enum token_type
+{
+    // RESERVED WORDS
+    TOKEN_NEGATION = 0,
+    TOKEN_OPEN_BRACKET = 1,
+    TOKEN_CLOSE_BRACKET = 2,
+    TOKEN_CASE = 3,
+    TOKEN_DO = 4,
+    TOKEN_DONE = 5,
+    TOKEN_ELIF = 6,
+    TOKEN_ELSE = 7,
+    TOKEN_ESAC = 8,
+    TOKEN_FI = 9,
+    TOKEN_FOR = 10,
+    TOKEN_IF = 11,
+    TOKEN_IN = 12,
+    TOKEN_THEN = 13,
+    TOKEN_UNTIL = 14,
+    TOKEN_WHILE = 15
 };
 
 #define TOKENS                                                                 \
