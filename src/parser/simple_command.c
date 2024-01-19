@@ -29,7 +29,7 @@ static enum parser_status __simple_command(struct lexer **lexer,
     while (token.type == TOKEN_WORD || token.type == TOKEN_IONUMBER
            || convert_redir_type(token.type) != REDIR_ERROR)
     {
-        hlog("token in while loop: %s", ERR_LOG, TOKENS[token.type]);
+        // hlog("token in while loop: %s", ERR_LOG, TOKENS[token.type]);
         parser_status = element(lexer, ast);
         if (parser_status != PARSER_OK)
         {

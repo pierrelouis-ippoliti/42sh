@@ -16,13 +16,11 @@ struct ast_node *input(struct lexer **lexer, struct ast_node **ast)
     {
     case TOKEN_EOI:
         token = lexer_pop(*lexer);
-        return parser_exit(PARSER_INPUT_EMPTY, ast,
-                           "line input TOKEN_EOI");
+        return parser_exit(PARSER_INPUT_EMPTY, ast, "line input TOKEN_EOI");
         break;
     case TOKEN_NEWLINE:
         token = lexer_pop(*lexer);
-        return parser_exit(PARSER_INPUT_EMPTY, ast,
-                           "line input TOKEN_NEWLINE");
+        return parser_exit(PARSER_INPUT_EMPTY, ast, "line input TOKEN_NEWLINE");
         break;
     default:
         if (token.type == TOKEN_WORD)
@@ -31,8 +29,7 @@ struct ast_node *input(struct lexer **lexer, struct ast_node **ast)
             if (parser_status != PARSER_OK)
                 return parser_exit(parser_status, ast, "line input list");
             token = lexer_peek(*lexer);
-            if (token.type != TOKEN_NEWLINE
-                && token.type != TOKEN_EOI)
+            if (token.type != TOKEN_NEWLINE && token.type != TOKEN_EOI)
                 return parser_exit(PARSER_UNEXPECTED_TOKEN, ast, "line other");
             token = lexer_pop(*lexer);
         }

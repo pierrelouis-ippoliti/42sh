@@ -37,6 +37,14 @@ static void _pretty_print(struct ast_node *ast, int level)
         int ionumber = *((int *)ast->value);
         printf("\033[1;34m[ionumber = \033[0m%d\033[1;34m]\n\033[0m", ionumber);
     }
+    else if (ast->type == NODE_AND_OR)
+    {
+        short type = *((int *)ast->value);
+        if (type == 0)
+            printf("\033[1;34m[&&]\n\033[0m");
+        else
+            printf("\033[1;34m[||]\n\033[0m");
+    }
     else if (ast->type == NODE_REDIRECTION)
     {
         enum redirection_type redir = *((enum redirection_type *)ast->value);
@@ -44,7 +52,8 @@ static void _pretty_print(struct ast_node *ast, int level)
                REDIRS[redir]);
         for (size_t i = 0; i < ast->children_count; i++)
         {
-            _pretty_print(ast->children[i], level + 2);
+            if (ast->children[i])
+                _pretty_print(ast->children[i], level + 2);
         }
     }
     else
@@ -52,7 +61,8 @@ static void _pretty_print(struct ast_node *ast, int level)
         printf("\033[1;35m[%s]\n\033[0m", tab[ast->type]);
         for (size_t i = 0; i < ast->children_count; i++)
         {
-            _pretty_print(ast->children[i], level + 2);
+            if (ast->children[i])
+                _pretty_print(ast->children[i], level + 2);
         }
     }
 }
