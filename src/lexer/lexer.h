@@ -38,24 +38,6 @@
 
 enum token_type
 {
-    // RESERVED WORDS
-    TOKEN_NEGATION,
-    TOKEN_OBRACKET,
-    TOKEN_CBRACKET,
-    TOKEN_CASE,
-    TOKEN_DO,
-    TOKEN_DONE,
-    TOKEN_ELIF,
-    TOKEN_ELSE,
-    TOKEN_ESAC,
-    TOKEN_FI,
-    TOKEN_FOR,
-    TOKEN_IF,
-    TOKEN_IN,
-    TOKEN_THEN,
-    TOKEN_UNTIL,
-    TOKEN_WHILE,
-
     // OPERATORS
     TOKEN_AND,
     TOKEN_AND_IF,
@@ -108,23 +90,7 @@ enum token_type
 */
 
 #define TOKENS                                                                  \
-    ((char const *[]){  [TOKEN_NEGATION] = "!",                                 \
-                        [TOKEN_OBRACKET] = "{",                                 \
-                        [TOKEN_CBRACKET] = "}",                                 \
-                        [TOKEN_CASE] = "case",                                  \
-                        [TOKEN_DO] = "do",                                      \
-                        [TOKEN_DONE] = "done",                                  \
-                        [TOKEN_ELIF] = "elif",                                  \
-                        [TOKEN_ELSE] = "else",                                  \
-                        [TOKEN_ESAC] = "esac",                                  \
-                        [TOKEN_FI] = "fi",                                      \
-                        [TOKEN_FOR] = "for",                                    \
-                        [TOKEN_IF] = "if",                                      \
-                        [TOKEN_IN] = "in",                                      \
-                        [TOKEN_THEN] = "then",                                  \
-                        [TOKEN_UNTIL] = "until",                                \
-                        [TOKEN_WHILE] = "while",                                \
-                        [TOKEN_AND] = "&",                                      \
+    ((char const *[]){  [TOKEN_AND] = "&",                                      \
                         [TOKEN_AND_IF] = "&&",                                  \
                         [TOKEN_OR] = "|",                                       \
                         [TOKEN_OR_IF] = "||",                                   \
@@ -188,13 +154,13 @@ void pretty_print_token(struct token token);
 
 // Private functions
 
-struct lexer *update_current_token(struct lexer *lexer);
+struct lexer *token_recognition(struct lexer *lexer);
 struct lexer *apply_redir(struct lexer *lexer, int c);
 struct lexer *apply_word(struct lexer *lexer, int c);
 size_t handle_single_quotes(void);
 struct lexer *apply_special_character(struct lexer *lexer, char *string);
 struct lexer *clear_spaces(struct lexer *lexer);
-int categorize_token(char *token_content);
+int categorize_token(char *token_content, struct lexer *lexer);
 int check_if_word(char *token_content, size_t token_size);
 
 #include "../main/shell.h"

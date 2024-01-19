@@ -19,7 +19,7 @@ struct token lexer_peek(struct lexer *lexer)
         *(value + g_42sh->buffer_length) = '\0';
         token.value = value;
         if (g_42sh->ionumber == 0)
-            token.type = categorize_token(value);
+            token.type = categorize_token(value, lexer);
         else
             token.type = TOKEN_IONUMBER;
         lexer->curr_token = token;
@@ -27,7 +27,7 @@ struct token lexer_peek(struct lexer *lexer)
     }
     else
     {
-        lexer = update_current_token(lexer);
+        lexer = token_recognition(lexer);
         if (!lexer)
             return token;
         token = lexer->curr_token;

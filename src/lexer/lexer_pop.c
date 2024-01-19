@@ -10,7 +10,7 @@ struct token lexer_pop(struct lexer *lexer)
     strcpy(value, g_42sh->buffer);
     *(value + g_42sh->buffer_length) = '\0';
     token.value = value;
-    token.type = categorize_token(value);
+    token.type = categorize_token(value, lexer);
 
     memset(g_42sh->buffer, 0, 4096);
     g_42sh->buffer_length = 0;
