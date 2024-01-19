@@ -32,15 +32,12 @@ enum parser_status list(struct lexer **lexer, struct ast_node **ast)
                 *ast = ast_list;
             }
 
-            struct ast_node *ast_and_or = ast_create(NODE_AND_OR, NULL);
-            parser_status = and_or(lexer, &ast_and_or);
+            parser_status = and_or(lexer, ast);
             if (parser_status != PARSER_OK)
             {
                 hlog("error from: %s", ERR_LOG, "second and_or");
                 return parser_status;
             }
-
-            ast_add_node(ast, ast_and_or);
         }
         token = lexer_peek(*lexer);
     }

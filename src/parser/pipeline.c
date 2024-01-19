@@ -21,8 +21,6 @@ enum parser_status _pipeline(struct lexer **lexer, struct ast_node **ast)
     if (parser_status != PARSER_OK)
         return parser_status;
 
-    ast_add_node(ast, pipel);
-
     ast_add_node(&pipel, ast_simple_command);
     token = lexer_peek(*lexer);
 
@@ -51,7 +49,7 @@ enum parser_status _pipeline(struct lexer **lexer, struct ast_node **ast)
 
     while (token.type == TOKEN_NEWLINE)
         lexer_pop(*lexer);
-
+    ast_add_node(ast, pipel);
     return PARSER_OK;
 }
 

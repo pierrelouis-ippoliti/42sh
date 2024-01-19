@@ -9,6 +9,7 @@ libexec_a_SOURCES =  \
   pipeline.c \
   negation.c \
   simple_command.c \
+  and_or.c \
   exec.h
 
 libexec_a_CPPFLAGS = -I$(top_srcdir)/src

@@ -44,6 +44,11 @@ static void _pretty_print(struct ast_node *ast, int level)
             printf("\033[1;34m[&&]\n\033[0m");
         else
             printf("\033[1;34m[||]\n\033[0m");
+        for (size_t i = 0; i < ast->children_count; i++)
+        {
+            if (ast->children[i])
+                _pretty_print(ast->children[i], level + 2);
+        }
     }
     else if (ast->type == NODE_REDIRECTION)
     {
