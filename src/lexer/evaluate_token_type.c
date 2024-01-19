@@ -1,6 +1,6 @@
 #include "lexer.h"
 
-int evaluate_token_type(char *token_content, size_t token_size)
+/*int evaluate_token_type(char *token_content, size_t token_size)
 {
     if (!token_content)
         return TOKEN_ERROR;
@@ -47,4 +47,4 @@ int evaluate_token_type(char *token_content, size_t token_size)
         return TOKEN_WORD;
     else
         return TOKEN_ERROR;
-}
+}*/

@@ -1,6 +1,6 @@
 #include "lexer.h"
 
-struct lexer *apply_word(struct lexer *lexer, int c)
+/*struct lexer *apply_word(struct lexer *lexer, int c)
 {
     int incr = 0;
     char first_character = c;
@@ -80,4 +80,4 @@ struct lexer *apply_word(struct lexer *lexer, int c)
     g_42sh->lexer = lexer;
 
     return lexer;
-}
+}*/

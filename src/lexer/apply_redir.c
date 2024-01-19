@@ -1,6 +1,6 @@
 #include "lexer.h"
 
-struct lexer *apply_redir(struct lexer *lexer, int c)
+/*struct lexer *apply_redir(struct lexer *lexer, int c)
 {
     int incr = 0;
     g_42sh->ionumber = 0;
@@ -23,4 +23,4 @@ struct lexer *apply_redir(struct lexer *lexer, int c)
     lexer->curr_token.value = token_content;
     g_42sh->lexer = lexer;
     return lexer;
-}
+}*/

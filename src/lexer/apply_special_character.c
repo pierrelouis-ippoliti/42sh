@@ -1,6 +1,6 @@
 #include "lexer.h"
 
-struct lexer *apply_special_character(struct lexer *lexer, char *string)
+/*struct lexer *apply_special_character(struct lexer *lexer, char *string)
 {
     io_pop(lexer->input);
     g_42sh->ionumber = 0;
@@ -24,4 +24,4 @@ struct lexer *apply_special_character(struct lexer *lexer, char *string)
     lexer->curr_token.value = token_content;
     g_42sh->lexer = lexer;
     return lexer;
-}
+}*/
