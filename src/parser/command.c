@@ -9,12 +9,12 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
 
     (*ast)->type = NODE_COMMAND;
     struct token token = lexer_peek(*lexer);
-    if (token.type == TOKEN_ERROR || token.type == TOKEN_END_OF_INPUT)
+    if (token.type == TOKEN_ERROR || token.type == TOKEN_EOI)
     {
         hlog("error from: %s", ERR_LOG, "and_or");
         return PARSER_UNEXPECTED_TOKEN;
     }
-    else if (token.type == TOKEN_IF)
+    else if (token.type == TOKEN_WORD && !strcmp(token.value, "if"))
     {
         enum parser_status redir_status = shell_command(lexer, ast);
         token = lexer_peek(*lexer);

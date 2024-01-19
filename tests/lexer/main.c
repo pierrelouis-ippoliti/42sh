@@ -23,7 +23,7 @@ int main(int argc, char **argv)
     {
         struct token token = { .type = TOKEN_UNDEFINED, .value = NULL };
         token = lexer_peek(g_42sh->lexer);
-        while (token.type != TOKEN_END_OF_INPUT)
+        while (token.type != TOKEN_EOI)
         {
             token = lexer_pop(g_42sh->lexer);
             pretty_print_token(token);

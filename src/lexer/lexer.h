@@ -13,55 +13,59 @@
 
 enum token_type
 {
-    TOKEN_IF, //                if
-    TOKEN_THEN, //              then
-    TOKEN_ELIF, //              elif
-    TOKEN_OR_IF, // ||
-    TOKEN_AND_IF, // &&
-    TOKEN_ELSE, //              else
-    TOKEN_FI, //                fi
-    TOKEN_SEMICOLON, //         ;
-    TOKEN_BACKSLASHN, //        '\n'
-    TOKEN_PIPE, //              |
-    TOKEN_NEGATION, //          !
-    TOKEN_WORD, //              [a-zA-Z0-9]+
-    TOKEN_IONUMBER, //          [0-9]
-    TOKEN_OUTPUT, //            >
-    TOKEN_INPUT, //            <
-    TOKEN_CONCA_OUTPUT, //     >>
-    TOKEN_NOCLOBBER, //      <<
-    TOKEN_DUP_OUTPUT, //       >&
-    TOKEN_DUP_INPUT, //        <&
-    TOKEN_READ_WRITE, //       <>
-    TOKEN_END_OF_INPUT, //     'EOF'
-    TOKEN_ERROR, //            (!error)
-    TOKEN_UNDEFINED //         (undefined)
+    // OPERATORS
+    TOKEN_AND,
+    TOKEN_AND_IF,
+    TOKEN_OR,
+    TOKEN_OR_IF,
+    TOKEN_SEMI,
+    TOKEN_DSEMI,
+    TOKEN_LESS,
+    TOKEN_DLESS,
+    TOKEN_GREAT,
+    TOKEN_DGREAT,
+    TOKEN_LESSAND,
+    TOKEN_GREATAND,
+    TOKEN_LESSGREAT,
+    TOKEN_DLESSDASH,
+    TOKEN_CLOBBER,
+
+    TOKEN_WORD,
+    TOKEN_ASSIGNMENT_WORD,
+    TOKEN_NAME,
+    TOKEN_NEWLINE,
+    TOKEN_IONUMBER,
+    TOKEN_ERROR,
+    TOKEN_UNDEFINED,
+    TOKEN_EOI
 };
 
 #define TOKENS                                                                 \
-    ((char const *[]){ [TOKEN_IF] = "if",                                      \
-                       [TOKEN_THEN] = "then",                                  \
-                       [TOKEN_ELIF] = "elif",                                  \
-                       [TOKEN_ELSE] = "else",                                  \
-                       [TOKEN_FI] = "fi",                                      \
-                       [TOKEN_OR_IF] = "||",                                   \
-                       [TOKEN_AND_IF] = "&&",                                  \
-                       [TOKEN_SEMICOLON] = ";",                                \
-                       [TOKEN_BACKSLASHN] = "\\n",                             \
-                       [TOKEN_PIPE] = "|",                                     \
-                       [TOKEN_NEGATION] = "!",                                 \
-                       [TOKEN_WORD] = "word",                                  \
-                       [TOKEN_IONUMBER] = "ionumber",                          \
-                       [TOKEN_END_OF_INPUT] = "(eof)",                         \
-                       [TOKEN_OUTPUT] = ">",                                   \
-                       [TOKEN_INPUT] = "<",                                    \
-                       [TOKEN_CONCA_OUTPUT] = ">>",                            \
-                       [TOKEN_NOCLOBBER] = ">|",                               \
-                       [TOKEN_DUP_OUTPUT] = ">&",                              \
-                       [TOKEN_DUP_INPUT] = "<&",                               \
-                       [TOKEN_READ_WRITE] = "<>",                              \
-                       [TOKEN_ERROR] = "(!error)",                             \
-                       [TOKEN_UNDEFINED] = "(undefined)" })
+    ((char const *[]){                                                         \
+        [TOKEN_AND] = "&",                                                     \
+        [TOKEN_AND_IF] = "&&",                                                 \
+        [TOKEN_OR] = "|",                                                      \
+        [TOKEN_OR_IF] = "||",                                                  \
+        [TOKEN_SEMI] = ";",                                                    \
+        [TOKEN_DSEMI] = ";;",                                                  \
+        [TOKEN_LESS] = "<",                                                    \
+        [TOKEN_DLESS] = "<<",                                                  \
+        [TOKEN_GREAT] = ">",                                                   \
+        [TOKEN_DGREAT] = ">>",                                                 \
+        [TOKEN_LESSAND] = "<&",                                                \
+        [TOKEN_GREATAND] = ">&",                                               \
+        [TOKEN_LESSGREAT] = "<>",                                              \
+        [TOKEN_DLESSDASH] = "<<-",                                             \
+        [TOKEN_CLOBBER] = ">|",                                                \
+        [TOKEN_WORD] = "word",                                                 \
+        [TOKEN_ASSIGNMENT_WORD] = "assignment word",                           \
+        [TOKEN_NAME] = "name",                                                 \
+        [TOKEN_NEWLINE] = "newline",                                           \
+        [TOKEN_IONUMBER] = "ionumber",                                         \
+        [TOKEN_ERROR] = "error",                                               \
+        [TOKEN_UNDEFINED] = "undefined",                                       \
+        [TOKEN_EOI] = "end_of_input",                                          \
+    })
 
 struct token
 {
@@ -102,14 +106,8 @@ void pretty_print_token(struct token token);
 
 // Private functions
 
-struct lexer *update_current_token(struct lexer *lexer);
-struct lexer *apply_redir(struct lexer *lexer, int c);
-struct lexer *apply_word(struct lexer *lexer, int c);
-size_t handle_single_quotes(void);
-struct lexer *apply_special_character(struct lexer *lexer, char *string);
-struct lexer *clear_spaces(struct lexer *lexer);
-int evaluate_token_type(char *token_content, size_t token_size);
-int check_if_word(char *token_content, size_t token_size);
+struct lexer *token_recognition(struct lexer *lexer);
+int categorize_token(char *token_content, struct lexer *lexer);
 
 #include "../main/shell.h"
 
