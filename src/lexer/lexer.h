@@ -11,7 +11,7 @@
 #include "../hmap/hmap.h"
 #include "../io_backend/io_backend.h"
 
-enum token_type
+/*enum token_type
 {
     TOKEN_IF = 0, //                if
     TOKEN_THEN = 1, //              then
@@ -34,9 +34,37 @@ enum token_type
     TOKEN_END_OF_INPUT = 18, //     'EOF'
     TOKEN_ERROR = 19, //            (!error)
     TOKEN_UNDEFINED = 20 //         (undefined)
+};*/
+
+enum token_type {
+  // OPERATORS
+  TOKEN_AND,
+  TOKEN_AND_IF,
+  TOKEN_OR,
+  TOKEN_OR_IF,
+  TOKEN_SEMI,
+  TOKEN_DSEMI,
+  TOKEN_LESS,
+  TOKEN_DLESS,
+  TOKEN_GREAT,
+  TOKEN_DGREAT,
+  TOKEN_LESSAND,
+  TOKEN_GREATAND,
+  TOKEN_LESSGREAT,
+  TOKEN_DLESSDASH,
+  TOKEN_CLOBBER,
+
+  TOKEN_WORD,
+  TOKEN_ASSIGNMENT_WORD,
+  TOKEN_NAME,
+  TOKEN_NEWLINE,
+  TOKEN_IONUMBER,
+  TOKEN_ERROR,
+  TOKEN_UNDEFINED,
+  TOKEN_EOI
 };
 
-#define TOKENS                                                                 \
+/*#define TOKENS \
     ((char const *[]){ [TOKEN_IF] = "if",                                      \
                        [TOKEN_THEN] = "then",                                  \
                        [TOKEN_ELIF] = "elif",                                  \
@@ -58,17 +86,43 @@ enum token_type
                        [TOKEN_READ_WRITE] = "<>",                              \
                        [TOKEN_ERROR] = "(!error)",                             \
                        [TOKEN_UNDEFINED] = "(undefined)" })
+*/
 
-struct token
-{
-    enum token_type type;
-    char *value;
+#define TOKENS                                                                 \
+  ((char const *[]){                                                           \
+      [TOKEN_AND] = "&",                                                       \
+      [TOKEN_AND_IF] = "&&",                                                   \
+      [TOKEN_OR] = "|",                                                        \
+      [TOKEN_OR_IF] = "||",                                                    \
+      [TOKEN_SEMI] = ";",                                                      \
+      [TOKEN_DSEMI] = ";;",                                                    \
+      [TOKEN_LESS] = "<",                                                      \
+      [TOKEN_DLESS] = "<<",                                                    \
+      [TOKEN_GREAT] = ">",                                                     \
+      [TOKEN_DGREAT] = ">>",                                                   \
+      [TOKEN_LESSAND] = "<&",                                                  \
+      [TOKEN_GREATAND] = ">&",                                                 \
+      [TOKEN_LESSGREAT] = "<>",                                                \
+      [TOKEN_DLESSDASH] = "<<-",                                               \
+      [TOKEN_CLOBBER] = ">|",                                                  \
+      [TOKEN_WORD] = "word",                                                   \
+      [TOKEN_ASSIGNMENT_WORD] = "assignment word",                             \
+      [TOKEN_NAME] = "name",                                                   \
+      [TOKEN_NEWLINE] = "newline",                                             \
+      [TOKEN_IONUMBER] = "ionumber",                                           \
+      [TOKEN_ERROR] = "error",                                                 \
+      [TOKEN_UNDEFINED] = "undefined",                                         \
+      [TOKEN_EOI] = "end_of_input",                                            \
+  })
+
+struct token {
+  enum token_type type;
+  char *value;
 };
 
-struct lexer
-{
-    struct token curr_token;
-    struct io_backend *input;
+struct lexer {
+  struct token curr_token;
+  struct io_backend *input;
 };
 
 /*
@@ -98,13 +152,13 @@ void pretty_print_token(struct token token);
 
 // Private functions
 
-struct lexer *update_current_token(struct lexer *lexer);
+struct lexer *token_recognition(struct lexer *lexer);
 struct lexer *apply_redir(struct lexer *lexer, int c);
 struct lexer *apply_word(struct lexer *lexer, int c);
 size_t handle_single_quotes(void);
 struct lexer *apply_special_character(struct lexer *lexer, char *string);
 struct lexer *clear_spaces(struct lexer *lexer);
-int evaluate_token_type(char *token_content, size_t token_size);
+int categorize_token(char *token_content, struct lexer *lexer);
 int check_if_word(char *token_content, size_t token_size);
 
 #include "../main/shell.h"

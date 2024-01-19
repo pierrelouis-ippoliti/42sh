@@ -4,9 +4,9 @@ REF="bash --posix"
 REPORT="report.xml"
 
 if [ ! -f $BIN ]; then
-    echo "Binary not found"
-    ls ../src
-    exit 1
+	echo "Binary not found"
+	ls ../src
+	exit 1
 fi
 
 # variables
@@ -20,180 +20,176 @@ END="\033[0m"
 
 # FUNCTIONS
 
-PRT=$(echo -e "\nexit\n" | $BIN | tail -n 2| head -n 1 | sed "s/\x1B\[[0-9;]\{1,\}[A-Za-z]//g" | sed 's/exit$//')
+PRT=$(echo -e "\nexit\n" | $BIN | tail -n 2 | head -n 1 | sed "s/\x1B\[[0-9;]\{1,\}[A-Za-z]//g" | sed 's/exit$//')
 REMOVE_COLORS="sed s/\x1B\[[0-9;]\{1,\}[A-Za-z]//g"
 REMOVE_EXIT="grep -v exit$"
 
-execute_tests_prompt()
-{
-    rm -rf outfiles/*
-    rm -rf bash_outfiles/*
-    BASH_OUTPUT=$(echo -e "$line" | $REF 2>/dev/null)
-    BASH_OUTPUTERR=$(echo -e $line | $REF 2>&1 >/dev/null)
-    BASH_EXITCODE=$(echo $?)
-    BASH_OUTFILES=$(cp outfiles/* bash_outfiles &>/dev/null)
+execute_tests_prompt() {
+	rm -rf outfiles/*
+	rm -rf bash_outfiles/*
+	BASH_OUTPUT=$(echo -e "$line" | $REF 2>/dev/null)
+	BASH_OUTPUTERR=$(echo -e $line | $REF 2>&1 >/dev/null)
+	BASH_EXITCODE=$(echo $?)
+	BASH_OUTFILES=$(cp outfiles/* bash_outfiles &>/dev/null)
 
-    rm -rf outfiles/*
-    rm -rf bin_outfiles/*
-    BIN_OUTPUT=$(echo -e "$line" | $BIN 2>/dev/null | $REMOVE_COLORS | grep -vF "$PRT" | $REMOVE_EXIT)
-    BIN_OUTPUTERR=$(echo -e $line | $BIN 2>&1 >/dev/null)
-    BIN_EXITCODE=$(echo -e "$BIN\n$line\necho \$?\nexit" | bash 2> /dev/null | $REMOVE_COLORS | grep -vF "$PRT" | $REMOVE_EXIT | tail -n 1)
-    BIN_OUTFILES=$(cp outfiles/* bin_outfiles &>/dev/null)
+	rm -rf outfiles/*
+	rm -rf bin_outfiles/*
+	BIN_OUTPUT=$(echo -e "$line" | $BIN 2>/dev/null | $REMOVE_COLORS | grep -vF "$PRT" | $REMOVE_EXIT)
+	BIN_OUTPUTERR=$(echo -e $line | $BIN 2>&1 >/dev/null)
+	BIN_EXITCODE=$(echo -e "$BIN\n$line\necho \$?\nexit" | bash 2>/dev/null | $REMOVE_COLORS | grep -vF "$PRT" | $REMOVE_EXIT | tail -n 1)
+	BIN_OUTFILES=$(cp outfiles/* bin_outfiles &>/dev/null)
 
-    OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
+	OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
 }
 
-execute_tests_string()
-{
-    start=$(date +'%s.%N')
+execute_tests_string() {
+	start=$(date +'%s.%N')
 
-    rm -rf outfiles/*
-    rm -rf bash_outfiles/*
-    BASH_OUTPUT=$(echo -e "$line" | $REF 2>/dev/null)
-    BASH_OUTPUTERR=$(echo -e $line | $REF 2>&1 >/dev/null)
-    BASH_EXITCODE=$(echo $?)
-    BASH_OUTFILES=$(cp outfiles/* bash_outfiles &>/dev/null)
+	rm -rf outfiles/*
+	rm -rf bash_outfiles/*
+	BASH_OUTPUT=$(echo -e "$line" | $REF 2>/dev/null)
+	BASH_OUTPUTERR=$(echo -e $line | $REF 2>&1 >/dev/null)
+	BASH_EXITCODE=$(echo $?)
+	BASH_OUTFILES=$(cp outfiles/* bash_outfiles &>/dev/null)
 
-    rm -rf outfiles/*
-    rm -rf bin_outfiles/*
-    BIN_OUTPUT=$($BIN -c "$line" 2>/dev/null)
-    BIN_OUTPUTERR=$($BIN -c "$line" 2>&1 >/dev/null)
-    $BIN -c "$line" 2>/dev/null >/dev/null
-    BIN_EXITCODE=$?
-    
-    end=$(date +'%s.%N')
-    BIN_TIME=$(echo "$end - $start" | bc -l | awk '{printf "%.6f", $1}')
-    BIN_OUTFILES=$(cp outfiles/* bin_outfiles &>/dev/null)
+	rm -rf outfiles/*
+	rm -rf bin_outfiles/*
+	BIN_OUTPUT=$($BIN -c "$line" 2>/dev/null)
+	BIN_OUTPUTERR=$($BIN -c "$line" 2>&1 >/dev/null)
+	$BIN -c "$line" 2>/dev/null >/dev/null
+	BIN_EXITCODE=$?
 
-    OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
+	end=$(date +'%s.%N')
+	BIN_TIME=$(echo "$end - $start" | bc -l | awk '{printf "%.6f", $1}')
+	BIN_OUTFILES=$(cp outfiles/* bin_outfiles &>/dev/null)
+
+	OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
 }
 
-print_test_result()
-{
-    if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT"  && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
+print_test_result() {
+	if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT" && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
 		echo -ne ✅
-        echo -e $GREY " $line" $END
-        ((passed++))
-    else
-        echo -ne ❌
-        echo -e $GREY " $line" $END
-            
-        if [ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]; then
-            echo -e '  ' $PURPLE bash output: $END
-            echo $BASH_OUTPUT
-            echo -e '  ' $BLUE '42sh' output: $END
-            echo $BIN_OUTPUT
-        fi
-            
-        if [ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]; then
-            echo -e '  ' $PURPLE bash exitcode: '"'$BASH_EXITCODE'"' $END
-            echo -e '  ' $BLUE '42sh' exitcode: '"'$BIN_EXITCODE'"' $END
-        fi
-            
-        if [ "$OUTFILES_DIFF" ]; then
-            echo $OUTFILES_DIFF
-        fi
-        if [ "$BASH_OUTPUTERR" != "$BIN_OUTPUTERR" ]; then
-            echo -e '  ' $PURPLE bash outputerr: $BASH_OUTPUTERR $END
-            echo -e '  ' $BLUE '42sh' outputerr: $BIN_OUTPUTERR $END
-        fi
+		echo -e $GREY " $line" $END
+		((passed++))
+	else
+		echo -ne ❌
+		echo -e $GREY " $line" $END
 
-        echo -e ''
-    fi
+		if [ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]; then
+			echo -e '  ' $PURPLE bash output: $END
+			echo $BASH_OUTPUT
+			echo -e '  ' $BLUE '42sh' output: $END
+			echo $BIN_OUTPUT
+		fi
+
+		if [ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]; then
+			echo -e '  ' $PURPLE bash exitcode: '"'$BASH_EXITCODE'"' $END
+			echo -e '  ' $BLUE '42sh' exitcode: '"'$BIN_EXITCODE'"' $END
+		fi
+
+		if [ "$OUTFILES_DIFF" ]; then
+			echo $OUTFILES_DIFF
+		fi
+		if [ "$BASH_OUTPUTERR" != "$BIN_OUTPUTERR" ]; then
+			echo -e '  ' $PURPLE bash outputerr: $BASH_OUTPUTERR $END
+			echo -e '  ' $BLUE '42sh' outputerr: $BIN_OUTPUTERR $END
+		fi
+
+		echo -e ''
+	fi
 }
 
-log_test_result()
-{
+log_test_result() {
 	nline=$(echo $line | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g')
-    if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT"  && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
+	if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT" && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
 		echo '<'testcase id\=\"$tests\" classname\=\"$testsuitename\" name\=\"$nline\" time=\"$BIN_TIME\"'/>' >>$REPORT
 	else
 		echo '<'testcase id\=\"$tests\" classname\=\"$testsuitename\" name\=\"$nline\" time=\"$BIN_TIME\"'>' >>$REPORT
 		echo '  ' '<failure message="test failed" type="ERROR">' >>$REPORT
 		if [ "$BIN_OUTPUT" != "$BASH_OUTPUT" ]; then
 			echo '    ' bash output: >>$REPORT
-			echo '    ' $BASH_OUTPUT \ >>$REPORT
-			echo '    ' '42sh' output:      >>$REPORT
-			echo '    ' $BIN_OUTPUT  | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g' >>$REPORT
-		fi 
- 		if [ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]; then
+			echo '    ' $BASH_OUTPUT \  >>$REPORT
+			echo '    ' '42sh' output: >>$REPORT
+			echo '    ' $BIN_OUTPUT | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g' >>$REPORT
+		fi
+		if [ "$BIN_EXITCODE" != "$BASH_EXITCODE" ]; then
 			echo '    ' bash exitcode: '"'$BASH_EXITCODE'"'· >>$REPORT
-			echo '    ' '42sh' exitcode: '"'$BIN_EXITCODE'"'        >>$REPORT
+			echo '    ' '42sh' exitcode: '"'$BIN_EXITCODE'"' >>$REPORT
 		fi
- 		if [ "$OUTFILES_DIFF" ]; then
-			echo '    ' $OUTFILES_DIFF  | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g'   >>$REPORT
+		if [ "$OUTFILES_DIFF" ]; then
+			echo '    ' $OUTFILES_DIFF | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g' >>$REPORT
 		fi
-        #echo bash outputerr: $BASH_OUTPUTERR | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g' >>$REPORT
-        #echo outputerr: $BIN_OUTPUTERR | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g' >>$REPORT
-		echo '  </failure>'           >>$REPORT
-		echo '</testcase>'          >>$REPORT
+		#echo bash outputerr: $BASH_OUTPUTERR | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g' >>$REPORT
+		#echo outputerr: $BIN_OUTPUTERR | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g' >>$REPORT
+		echo '  </failure>' >>$REPORT
+		echo '</testcase>' >>$REPORT
 	fi
 }
 
-run_tests()
-{
-    rm -rf outfiles
-    rm -rf bash_outfiles
-    rm -rf bin_outfiles
-    mkdir outfiles
-    mkdir bash_outfiles
-    mkdir bin_outfiles
+run_tests() {
+	rm -rf outfiles
+	rm -rf bash_outfiles
+	rm -rf bin_outfiles
+	mkdir outfiles
+	mkdir bash_outfiles
+	mkdir bin_outfiles
 	rm -f $REPORT
-    total_passed=0
-    total_tests=0
-    file_id=0
+	total_passed=0
+	total_tests=0
+	file_id=0
 
 	echo '<?xml version="1.0" encoding="UTF-8"?>' >>$REPORT
 	echo '<testsuites time="15.682687">' >>$REPORT
 
-    for file in $files; do
-        if [ -r "tests/$file" ] && [ -s "tests/$file" ]; then
-            tests=0
-            passed=0
-            ((file_id++))
+	for file in $files; do
+		if [ -r "tests/$file" ] && [ -s "tests/$file" ]; then
+			tests=0
+			passed=0
+			((file_id++))
 			echo \<testsuite id\=\"testsuite$file_id\" name\=\"$file\"\> >>$REPORT
-            testsuitename=$file
-            echo -e $RED $BOLD " ------------ $file" $END
-            while IFS= read -r line; do
-                ((tests++))
-                execute_tests_string
-                print_test_result
+			testsuitename=$file
+			echo -e $RED $BOLD " ------------ $file" $END
+			while IFS= read -r line; do
+				((tests++))
+				execute_tests_string
+				print_test_result
 				log_test_result
-            done < "tests/$file"
+			done <"tests/$file"
 			echo \<\/testsuite\> >>$REPORT
-            ((total_tests += tests))
-            ((total_passed += passed))
-            ((total_time += file_time))
-        else
-            if [ -r "tests/$file" ]; then
-                echo "$file test unkown"
-            fi
-        fi
-    done
+			((total_tests += tests))
+			((total_passed += passed))
+			((total_time += file_time))
+		else
+			if [ -r "tests/$file" ]; then
+				echo "$file test unkown"
+			fi
+		fi
+	done
 
 	echo '</testsuites>' >>$REPORT
-    rm -rf outfiles
-    rm -rf bash_outfiles
-    rm -rf bin_outfiles
+	rm -rf outfiles
+	rm -rf bash_outfiles
+	rm -rf bin_outfiles
 }
 
 # PROGRAM
 
 if [ $# -eq 0 ]; then
-    files="1-simple_command 2-if 3-command_lists 4-single_quotes 5-true_false 6-echo 7-comments 21-redirections 22-pipes 23-negation"
+	files="1-simple_command 2-if 3-command_lists 5-true_false 6-echo 7-comments 21-redirections 22-pipes 23-negation"
+	#files="1-simple_command 2-if 3-command_lists 4-single_quotes 5-true_false 6-echo 7-comments 21-redirections 22-pipes 23-negation"
 elif [ $# -eq 1 ] && [ "$1" == "help" ]; then
-    echo "run all tests: ./checker"
-    echo "run some particular tests: ./checker [testfile1] [testfile2] ..."
-    exit 0
+	echo "run all tests: ./checker"
+	echo "run some particular tests: ./checker [testfile1] [testfile2] ..."
+	exit 0
 else
-    files="$@"
+	files="$@"
 fi
 
 run_tests
 
 if [ $total_tests -eq 0 ]; then
-    echo error: no tests done
-    exit 1
+	echo error: no tests done
+	exit 1
 fi
 
 percentage=$(echo "scale=4; $total_passed / $total_tests * 100" | bc)

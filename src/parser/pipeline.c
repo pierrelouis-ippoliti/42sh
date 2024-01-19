@@ -11,7 +11,7 @@ enum parser_status _pipeline(struct lexer **lexer, struct ast_node **ast)
     enum parser_status parser_status = PARSER_OK;
     
     struct token token = lexer_peek(*lexer);
-    while (token.type == TOKEN_BACKSLASHN)
+    while (token.type == TOKEN_NEWLINE)
         token = lexer_pop(*lexer);
 
     struct ast_node *ast_simple_command = ast_create(NODE_SIMPLE_COMMAND, NULL);
@@ -23,12 +23,12 @@ enum parser_status _pipeline(struct lexer **lexer, struct ast_node **ast)
     ast_add_node(ast, ast_simple_command);
     token = lexer_peek(*lexer);
 
-    while (token.type == TOKEN_PIPE)
+    while (token.type == TOKEN_OR)
     {
         token = lexer_pop(*lexer);
         token = lexer_peek(*lexer);
 
-        while (token.type == TOKEN_BACKSLASHN)
+        while (token.type == TOKEN_NEWLINE)
             token = lexer_pop(*lexer);
 
         token = lexer_peek(*lexer);
@@ -46,7 +46,7 @@ enum parser_status _pipeline(struct lexer **lexer, struct ast_node **ast)
     }
     (*ast)->type = NODE_PIPELINE;
 
-    while (token.type == TOKEN_BACKSLASHN)
+    while (token.type == TOKEN_NEWLINE)
         lexer_pop(*lexer);
 
     return PARSER_OK;
@@ -55,7 +55,7 @@ enum parser_status _pipeline(struct lexer **lexer, struct ast_node **ast)
 enum parser_status negation(struct lexer **lexer, struct ast_node **ast)
 {
     struct token token = lexer_peek(*lexer);
-    if (token.type == TOKEN_NEGATION)
+    if (token.type == TOKEN_WORD && !strcmp(token.value, "!"))
     {
         (*ast)->type = NODE_NEGATION;
         token = lexer_pop(*lexer);

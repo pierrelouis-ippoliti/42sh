@@ -12,7 +12,7 @@ enum parser_status rule_if(struct lexer **lexer, struct ast_node **ast)
     enum parser_status parser_status = PARSER_OK;
 
     struct token token = lexer_peek(*lexer);
-    if (token.type != TOKEN_IF)
+    if ((token.type == TOKEN_WORD && strcmp(token.value, "if")) || token.type != TOKEN_WORD)
         return PARSER_UNEXPECTED_TOKEN;
 
     token = lexer_pop(*lexer);
@@ -24,7 +24,7 @@ enum parser_status rule_if(struct lexer **lexer, struct ast_node **ast)
         return parser_status;
 
     token = lexer_peek(*lexer);
-    if (token.type != TOKEN_THEN)
+    if ((token.type == TOKEN_WORD && strcmp(token.value, "then")) || token.type != TOKEN_WORD)
         return PARSER_UNEXPECTED_TOKEN;
 
     token = lexer_pop(*lexer);
@@ -36,14 +36,14 @@ enum parser_status rule_if(struct lexer **lexer, struct ast_node **ast)
         return parser_status;
 
     token = lexer_peek(*lexer);
-    if (token.type == TOKEN_ELSE || token.type == TOKEN_ELIF)
+    if (token.type == TOKEN_WORD && (!strcmp(token.value, "else") || !strcmp(token.value, "elif")))
     {
         parser_status = else_clause(lexer, ast);
         if (parser_status != PARSER_OK)
             return parser_status;
     }
     token = lexer_peek(*lexer);
-    if (token.type == TOKEN_FI)
+    if (token.type == TOKEN_WORD && !strcmp(token.value, "fi"))
     {
         token = lexer_pop(*lexer);
         struct ast_node *ast_fi = ast_create(NODE_FI, NULL);
