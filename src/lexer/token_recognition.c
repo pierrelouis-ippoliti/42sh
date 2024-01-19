@@ -3,7 +3,7 @@
 static int can_form_operator(char last, char current) {
   if (last == 0) {
     if (current == '&' || current == '|' || current == ';' || current == '<' ||
-        current == '>')
+        current == '>' || current == '\n')
       return 1;
     else
       return 0;

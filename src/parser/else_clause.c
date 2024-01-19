@@ -10,7 +10,7 @@ enum parser_status else_clause(struct lexer **lexer, struct ast_node **ast)
     enum parser_status parser_status = PARSER_OK;
 
     struct token token = lexer_peek(*lexer);
-    if (token.type == TOKEN_ELSE)
+    if (token.type == TOKEN_WORD && !strcmp(token.value, "else"))
     {
         token = lexer_pop(*lexer);
         struct ast_node *ast_else = ast_create(NODE_ELSE, NULL);
@@ -18,7 +18,7 @@ enum parser_status else_clause(struct lexer **lexer, struct ast_node **ast)
 
         return compound_list(lexer, ast);
     }
-    else if (token.type == TOKEN_ELIF)
+    else if (token.type == TOKEN_WORD && !strcmp(token.value, "elif"))
     {
         token = lexer_pop(*lexer);
         struct ast_node *ast_elif = ast_create(NODE_ELIF, NULL);
@@ -29,7 +29,7 @@ enum parser_status else_clause(struct lexer **lexer, struct ast_node **ast)
             return parser_status;
 
         token = lexer_peek(*lexer);
-        if (token.type != TOKEN_THEN)
+        if (token.type == TOKEN_WORD && strcmp(token.value, "then"))
             return PARSER_UNEXPECTED_TOKEN;
 
         token = lexer_pop(*lexer);
@@ -41,7 +41,7 @@ enum parser_status else_clause(struct lexer **lexer, struct ast_node **ast)
             return parser_status;
 
         token = lexer_peek(*lexer);
-        if (token.type == TOKEN_ELSE || token.type == TOKEN_ELIF)
+        if ((token.type == TOKEN_WORD && !strcmp(token.value, "else")) || (token.type == TOKEN_WORD && !strcmp(token.value, "elif")))
             return else_clause(lexer, ast);
         return PARSER_OK;
     }

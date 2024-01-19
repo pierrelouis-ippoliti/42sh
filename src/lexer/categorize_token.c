@@ -54,6 +54,8 @@ int categorize_token(char *token_content, struct lexer *lexer) {
     return TOKEN_DLESSDASH;
   else if (!strcmp(token_content, ">|"))
     return TOKEN_CLOBBER;
+  else if (!strcmp(token_content, "\n"))
+    return TOKEN_NEWLINE;
   else if (!strcmp(token_content, "END_OF_INPUT"))
     return TOKEN_EOI;
   else if (is_ionumber(token_content, lexer))
