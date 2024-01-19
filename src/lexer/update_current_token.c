@@ -22,8 +22,6 @@ struct lexer *update_current_token(struct lexer *lexer)
         return apply_special_character(lexer, "\n");
     else if (c == ';')
         return apply_special_character(lexer, ";");
-    else if (c == '|')
-        return apply_special_character(lexer, "|");
     else if (c == '<' || c == '>')
         return apply_redir(lexer, c);
     else

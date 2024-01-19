@@ -24,7 +24,6 @@ int main(int argc, char **argv)
         hlog("AST NULL", ERR_ERROR, NULL);
     else
     {
-        hlog("AST NOT NULL", ERR_LOG, NULL);
         pretty_print(g_42sh->ast);
     }
     hmap_destroy();

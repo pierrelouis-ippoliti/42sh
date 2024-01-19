@@ -13,27 +13,29 @@
 
 enum token_type
 {
-    TOKEN_IF = 0, //                if
-    TOKEN_THEN = 1, //              then
-    TOKEN_ELIF = 2, //              elif
-    TOKEN_ELSE = 3, //              else
-    TOKEN_FI = 4, //                fi
-    TOKEN_SEMICOLON = 5, //         ;
-    TOKEN_BACKSLASHN = 6, //        '\n'
-    TOKEN_PIPE = 7, //              |
-    TOKEN_NEGATION = 8, //          !
-    TOKEN_WORD = 9, //              [a-zA-Z0-9]+
-    TOKEN_IONUMBER = 10, //          [0-9]
-    TOKEN_OUTPUT = 11, //            >
-    TOKEN_INPUT = 12, //            <
-    TOKEN_CONCA_OUTPUT = 13, //     >>
-    TOKEN_NOCLOBBER = 14, //      <<
-    TOKEN_DUP_OUTPUT = 15, //       >&
-    TOKEN_DUP_INPUT = 16, //        <&
-    TOKEN_READ_WRITE = 17, //       <>
-    TOKEN_END_OF_INPUT = 18, //     'EOF'
-    TOKEN_ERROR = 19, //            (!error)
-    TOKEN_UNDEFINED = 20 //         (undefined)
+    TOKEN_IF, //                if
+    TOKEN_THEN, //              then
+    TOKEN_ELIF, //              elif
+    TOKEN_OR_IF, // ||
+    TOKEN_AND_IF, // &&
+    TOKEN_ELSE, //              else
+    TOKEN_FI, //                fi
+    TOKEN_SEMICOLON, //         ;
+    TOKEN_BACKSLASHN, //        '\n'
+    TOKEN_PIPE, //              |
+    TOKEN_NEGATION, //          !
+    TOKEN_WORD, //              [a-zA-Z0-9]+
+    TOKEN_IONUMBER, //          [0-9]
+    TOKEN_OUTPUT, //            >
+    TOKEN_INPUT, //            <
+    TOKEN_CONCA_OUTPUT, //     >>
+    TOKEN_NOCLOBBER, //      <<
+    TOKEN_DUP_OUTPUT, //       >&
+    TOKEN_DUP_INPUT, //        <&
+    TOKEN_READ_WRITE, //       <>
+    TOKEN_END_OF_INPUT, //     'EOF'
+    TOKEN_ERROR, //            (!error)
+    TOKEN_UNDEFINED //         (undefined)
 };
 
 #define TOKENS                                                                 \
@@ -42,6 +44,8 @@ enum token_type
                        [TOKEN_ELIF] = "elif",                                  \
                        [TOKEN_ELSE] = "else",                                  \
                        [TOKEN_FI] = "fi",                                      \
+                       [TOKEN_OR_IF] = "||",                                   \
+                       [TOKEN_AND_IF] = "&&",                                  \
                        [TOKEN_SEMICOLON] = ";",                                \
                        [TOKEN_BACKSLASHN] = "\\n",                             \
                        [TOKEN_PIPE] = "|",                                     \

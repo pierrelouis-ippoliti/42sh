@@ -21,6 +21,10 @@ int evaluate_token_type(char *token_content, size_t token_size)
         return TOKEN_SEMICOLON;
     else if (!strcmp(token_content, "\n"))
         return TOKEN_BACKSLASHN;
+    else if (!strcmp(token_content, "||"))
+        return TOKEN_OR_IF;
+    else if (!strcmp(token_content, "&&"))
+        return TOKEN_AND_IF;
     else if (!strcmp(token_content, "|"))
         return TOKEN_PIPE;
     else if (!strcmp(token_content, "!"))
