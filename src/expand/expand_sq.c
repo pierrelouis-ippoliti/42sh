@@ -3,12 +3,12 @@
 #include "expand.h"
 #include "../ast/ast.h"
 
-void clean_single_quotes(char **value)
+void expand_single_quotes(char **value)
 {
     char *value_bis = *value;
     size_t incr = 0;
     size_t length = strlen(value_bis);
-    while (incr != length)
+    while ((*value)[incr] != '\0' && (*value)[incr] != '\'')
     {
         if (*(value_bis + incr) == '\'')
         {
@@ -24,21 +24,13 @@ void clean_single_quotes(char **value)
         }
         incr++;
     }
-    if (*(value_bis + length) == '\'')
-        *(value_bis + length) = '\0';
-    *value = value_bis;
-}
-
-void expand_single_quotes(struct ast_node **ast)
-{
-    if (*(ast->type) != NODE_WORD)
-        return;
-
-    size_t incr = 0;
-    while (incr != *(ast->children_count))
+    if (*(value_bis + incr) == '\'')
     {
-        clean_single_quotes(*(ast->value));
-        expand_single_quotes(*(ast->children[incr]));
+        *(value_bis + incr) = *(value_bis + incr + 1);
         incr++;
+        length--;
+        *(value_bis + length) = '\0';
+        incr--;
     }
+    *value = value_bis;
 }
