@@ -1,5 +1,6 @@
 #include "../../src/ast/ast.h"
 #include "../../src/err/err.h"
+#include "../../src/expand/expand.h"
 #include "../../src/hmap/hmap.h"
 #include "../../src/io_backend/io_backend.h"
 #include "../../src/lexer/lexer.h"
@@ -24,6 +25,8 @@ int main(int argc, char **argv)
         hlog("AST NULL", ERR_ERROR, NULL);
     else
     {
+        pretty_print(g_42sh->ast);
+        expand(g_42sh->ast);
         pretty_print(g_42sh->ast);
     }
     hmap_destroy();
