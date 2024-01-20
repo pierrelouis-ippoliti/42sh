@@ -9,7 +9,6 @@ enum parser_status element(struct lexer **lexer, struct ast_node **ast)
 
     enum parser_status status = PARSER_OK;
     struct token token = lexer_peek(*lexer);
-    pretty_print_token(token);
     if (token.type == TOKEN_WORD)
     {
         token = lexer_pop(*lexer);
@@ -20,9 +19,7 @@ enum parser_status element(struct lexer **lexer, struct ast_node **ast)
     else if (token.type == TOKEN_IONUMBER
              || convert_redir_type(token.type) != REDIR_ERROR)
     {
-        struct ast_node *ast_redir = ast_create(NODE_REDIRECTION, token.value);
-        ast_add_node(ast, ast_redir);
-        status = redirection(lexer, &ast_redir);
+        status = redirection(lexer, ast);
         token = lexer_pop(*lexer);
     }
     else
