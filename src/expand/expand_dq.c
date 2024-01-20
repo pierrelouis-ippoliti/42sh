@@ -1,7 +1,7 @@
 #include <string.h>
 
-#include "expand.h"
 #include "../err/err.h"
+#include "expand.h"
 
 size_t expand_double_quotes(char **value, size_t incr)
 {

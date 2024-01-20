@@ -11,9 +11,11 @@ enum parser_status and_or(struct lexer **lexer, struct ast_node **ast)
     status = pipeline(lexer, ast);
     struct token token = lexer_peek(*lexer);
     struct ast_node *child = *ast;
+    hlog("status: %d", 1, status, NULL);
     while (status == PARSER_OK
            && (token.type == TOKEN_OR_IF || token.type == TOKEN_AND_IF))
     {
+        hlog("dedans une fois", 1, NULL);
         short *i = hmalloc(sizeof(short));
         if (token.type == TOKEN_OR_IF)
             *i = 1;
@@ -34,5 +36,6 @@ enum parser_status and_or(struct lexer **lexer, struct ast_node **ast)
         if (status != PARSER_OK)
             return status;
     }
+    hlog("sortie de and_or OK", 0, NULL);
     return status;
 }

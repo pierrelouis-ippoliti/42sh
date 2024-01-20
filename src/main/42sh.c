@@ -4,6 +4,7 @@
 #include "../ast/ast.h"
 #include "../err/err.h"
 #include "../exec/exec.h"
+#include "../expand/expand.h"
 #include "../hmap/hmap.h"
 #include "../io_backend/io_backend.h"
 #include "../parser/parser.h"
@@ -11,7 +12,7 @@
 
 struct shell *g_42sh = NULL;
 
-int init_shell()
+int init_shell(void)
 {
     g_42sh = malloc(sizeof(struct shell));
     if (!g_42sh)
@@ -23,12 +24,12 @@ int init_shell()
     return 1;
 }
 
-void free_shell()
+void free_shell(void)
 {
     ast_destroy(&g_42sh->ast);
     lexer_free(g_42sh->lexer);
     io_free(g_42sh->io);
-    hmap_destroy(g_42sh->hmap);
+    hmap_destroy();
     free(g_42sh);
 }
 
@@ -76,6 +77,8 @@ int main(int argc, char **argv)
         return 1;
     }
     hlog("Parsing finished", ERR_LOG, NULL);
+    g_42sh->ast = expand(g_42sh->ast);
+    hlog("Expanding finished", ERR_LOG, NULL);
     if (g_42sh->prettyprinter)
         pretty_print(g_42sh->ast);
     int status = exec(g_42sh->ast);

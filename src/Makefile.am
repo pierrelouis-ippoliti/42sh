@@ -7,6 +7,7 @@ SUBDIRS = ast \
       hmap \
       exec \
       builtins \
+      expand \
       err
 
 bin_PROGRAMS = 42sh
@@ -26,4 +27,5 @@ bin_PROGRAMS = 42sh
        pretty_printer/libprettyprinter.a \
        exec/libexec.a \
        builtins/libbuiltins.a \
+       expand/libexpand.a \
        err/liberr.a

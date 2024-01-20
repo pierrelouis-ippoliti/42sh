@@ -12,7 +12,8 @@ int wait_exec(int *pids, size_t len)
     return (1);
 }
 
-int exec_redirect_pipe(struct ast_node *ast, int previous_fd, int fd[2], int last)
+int exec_redirect_pipe(struct ast_node *ast, int previous_fd, int fd[2],
+                       int last)
 {
     if (previous_fd != 0)
     {
@@ -36,7 +37,8 @@ int exec_pipeline(struct ast_node *ast)
     int ret = 0;
     int previous_fd = 0;
 
-    if (ast->children_count == 1 && ast->type == NODE_SIMPLE_COMMAND && (ast->children[0]->children[0]->value))
+    if (ast->children_count == 1 && ast->type == NODE_SIMPLE_COMMAND
+        && (ast->children[0]->children[0]->value))
         return (exec(ast->children[0]));
     pids[0] = 0;
     pids[ast->children_count - 1] = 1;
@@ -50,7 +52,8 @@ int exec_pipeline(struct ast_node *ast)
         if (ret == -1)
             hlog("Fork failed", 2, NULL);
         if (ret == 0)
-            exec_redirect_pipe(ast->children[i], previous_fd, fd, i == ast->children_count - 1);
+            exec_redirect_pipe(ast->children[i], previous_fd, fd,
+                               i == ast->children_count - 1);
         pids[i] = ret;
         if (i != ast->children_count - 1)
             close(fd[1]);
