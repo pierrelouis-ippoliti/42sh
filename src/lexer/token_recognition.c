@@ -88,10 +88,12 @@ struct lexer *token_recognition(struct lexer *lexer)
         {
             break;
         }
-        else if ((current == '\\' || current == '\'' || current == '\"')
-                 && !is_quoted)
+        else if ((current == '\\' || current == '\'' || current == '\"'))
         {
-            is_quoted = 1;
+            if (is_quoted == 0)
+				is_quoted = 1;
+			else
+				is_quoted = 0;
             current = io_pop(lexer->input);
             g_42sh->buffer[incr++] = current;
             g_42sh->buffer_length++;

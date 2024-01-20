@@ -5,6 +5,9 @@ libexec_a_SOURCES =  \
   builtins.c \
   exec_cmd.c \
   if.c \
+  while.c \
+  until.c \
+  for.c \
   list.c \
   pipeline.c \
   negation.c \
