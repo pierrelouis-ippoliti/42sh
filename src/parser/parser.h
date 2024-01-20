@@ -38,4 +38,8 @@ struct ast_node *parser_exit(enum parser_status parser_status,
 struct ast_node *parse(struct lexer *lexer);
 enum node_type convert_node_type(enum token_type token_type);
 
+enum parser_status rule_while(struct lexer **lexer, struct ast_node **ast);
+enum parser_status rule_until(struct lexer **lexer, struct ast_node **ast);
+enum parser_status rule_for(struct lexer **lexer, struct ast_node **ast);
+
 #endif /* ! PARSER_H */
