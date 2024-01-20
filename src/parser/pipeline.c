@@ -14,7 +14,6 @@ enum parser_status _pipeline(struct lexer **lexer, struct ast_node **ast)
     struct token token = lexer_peek(*lexer);
     /*while (token.type == TOKEN_NEWLINE)
         token = lexer_pop(*lexer);*/
-
     struct ast_node *ast_simple_command = ast_create(NODE_SIMPLE_COMMAND, NULL);
     parser_status = command(lexer, &ast_simple_command);
 

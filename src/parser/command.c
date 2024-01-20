@@ -28,7 +28,6 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
             }
             token = lexer_peek(*lexer);
         }
-        hlog("error from: %s", ERR_LOG, "end redir");
         return redir_status;
     }
     else

@@ -14,20 +14,16 @@ enum parser_status rule_if(struct lexer **lexer, struct ast_node **ast)
     if ((token.type == TOKEN_WORD && strcmp(token.value, "if"))
         || token.type != TOKEN_WORD)
         return PARSER_UNEXPECTED_TOKEN;
-
     token = lexer_pop(*lexer);
     struct ast_node *ast_if = ast_create(NODE_IF, NULL);
     ast_add_node(ast, ast_if);
-
     parser_status = compound_list(lexer, ast);
     if (parser_status != PARSER_OK)
         return parser_status;
-
     token = lexer_peek(*lexer);
     if ((token.type == TOKEN_WORD && strcmp(token.value, "then"))
         || token.type != TOKEN_WORD)
         return PARSER_UNEXPECTED_TOKEN;
-
     token = lexer_pop(*lexer);
     struct ast_node *ast_then = ast_create(NODE_THEN, NULL);
     ast_add_node(ast, ast_then);
