@@ -77,13 +77,13 @@ enum parser_status negation(struct lexer **lexer, struct ast_node **ast)
 
 enum parser_status pipeline(struct lexer **lexer, struct ast_node **ast)
 {
-    hlog("calling PIPELINE", 2, NULL);
     negation(lexer, ast);
-    if ((*ast)->children_count > 0 && (*ast)->children[0]->type != NODE_NEGATION)
+    if ((*ast)->children_count == 0
+        || ((*ast)->children_count > 0
+            && (*ast)->children[0]->type != NODE_NEGATION))
     {
-        hlog("Pipeline d'ici", 1, NULL);
         _pipeline(lexer, ast);
     }
-    
+
     return (PARSER_OK);
 }
