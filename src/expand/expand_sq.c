@@ -1,8 +1,8 @@
 #include <string.h>
 
-#include "expand.h"
 #include "../ast/ast.h"
 #include "../err/err.h"
+#include "expand.h"
 
 size_t expand_single_quotes(char **value, size_t incr)
 {
