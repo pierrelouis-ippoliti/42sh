@@ -1,20 +1,51 @@
+#include <string.h>
+
 #include "expand.h"
+#include "../err/err.h"
 
-void clean_double_quotes(char **value)
+size_t expand_double_quotes(char **value, size_t incr)
 {
-    
-}
-
-void expand_double_quotes(struct ast_node **ast)
-{
-    if (*(ast->type) != NODE_WORD)
-        return;
-
-    size_t incr = 0;
-    while (incr != *(ast->children_count))
+    char *value_copy = *value;
+    size_t dq_counter = 0;
+    size_t length = strlen(value_copy);
+    while ((*(value_copy + incr) != '\0') && (dq_counter != 2))
     {
-        clean_double_quotes(*(ast->value));
-        expand_double_quotes(*(ast->children[incr]));
+        if (*(value_copy + incr) == '"')
+        {
+            if ((incr > 0) && (*(value_copy + incr - 1) == '\\'))
+            {
+                hlog("BEFORE: %s", ERR_LOG, value_copy);
+                apply_double_quote(&value_copy, incr);
+                hlog("AFTER: %s with incr: %d", ERR_LOG, value_copy, incr);
+            }
+            else
+            {
+                dq_counter++;
+                size_t incr_bis = incr;
+                while (incr_bis != (length - 1))
+                {
+                    *(value_copy + incr_bis) = *(value_copy + incr_bis + 1);
+                    incr_bis++;
+                }
+                length--;
+                *(value_copy + length) = '\0';
+                incr--;
+            }
+        }
         incr++;
     }
+    *value = value_copy;
+    return incr;
+}
+
+void apply_double_quote(char **value, size_t incr)
+{
+    char *value_copy = *value;
+    incr--;
+    while (*(value_copy + incr) != '\0')
+    {
+        *(value_copy + incr) = *(value_copy + incr + 1);
+        incr++;
+    }
+    *value = value_copy;
 }

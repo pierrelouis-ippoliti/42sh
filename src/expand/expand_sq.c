@@ -2,35 +2,42 @@
 
 #include "expand.h"
 #include "../ast/ast.h"
+#include "../err/err.h"
 
-void expand_single_quotes(char **value)
+size_t expand_single_quotes(char **value, size_t incr)
 {
-    char *value_bis = *value;
-    size_t incr = 0;
-    size_t length = strlen(value_bis);
-    while ((*value)[incr] != '\0' && (*value)[incr] != '\'')
+    char *value_copy = *value;
+    size_t sq_counter = 0;
+    size_t length = strlen(value_copy);
+    while ((*(value_copy + incr) != '\0') && (sq_counter != 2))
     {
-        if (*(value_bis + incr) == '\'')
+        if (*(value_copy + incr) == '\'')
         {
+            sq_counter++;
             size_t incr_bis = incr;
             while (incr_bis != (length - 1))
             {
-                *(value_bis + incr_bis) = *(value_bis + incr_bis + 1);
+                *(value_copy + incr_bis) = *(value_copy + incr_bis + 1);
                 incr_bis++;
             }
             length--;
-            *(value_bis + length) = '\0';
+            *(value_copy + length) = '\0';
             incr--;
         }
         incr++;
     }
-    if (*(value_bis + incr) == '\'')
+    *value = value_copy;
+    return incr;
+}
+
+void apply_single_quote(char **value, size_t incr)
+{
+    char *value_copy = *value;
+    incr--;
+    while (*(value_copy + incr) != '\0')
     {
-        *(value_bis + incr) = *(value_bis + incr + 1);
+        *(value_copy + incr) = *(value_copy + incr + 1);
         incr++;
-        length--;
-        *(value_bis + length) = '\0';
-        incr--;
     }
-    *value = value_bis;
+    *value = value_copy;
 }
