@@ -135,81 +135,14 @@ static void rule_ten(struct lexer *lexer, int *lp_o, int *lp_w, int *incr)
     *lp_w = 1;
 }
 
-/*struct lexer *token_recognition(struct lexer *lexer)
-{
-    if (!lexer)
-        return NULL;
-
-    clean_current_token(lexer);
-
-    int current = io_peek(lexer->input);
-    int last = 0;
-    int incr = 0;
-    int is_quoted = 0;
-    int lp_o = 0;
-    int lp_w = 0;
-
-    if (current == EOF)
-        return handle_end_of_input(lexer);
-
-    while (1)
-    {
-        if (current == EOF)
-            break;
-        else if (lp_o && !is_quoted
-                 && can_form_operator(last, current))
-            rule_two(lexer, &lp_o, &lp_w, &incr);
-        else if (lp_o && !can_form_operator(last, current))
-            break;
-        else if (current == '\\' || current == '\'' || current == '\"')
-        {
-            if (!is_quoted)
-                is_quoted = 1;
-            else
-                is_quoted = 0;
-            rule_four(lexer, &lp_o, &lp_w, &incr);
-        }
-        else if (!is_quoted && can_form_operator(0, current))
-        {
-            lp_o = 1;
-            lp_w = 0;
-            if (!g_42sh->buffer_length)
-                rule_six(lexer, &incr);
-            else
-                break;
-        }
-        else if (!is_quoted && isblank(current))
-        {
-            if (!last)
-                current = io_pop(lexer->input);
-            else
-                break;
-        }
-        else if (lp_w)
-            rule_eight(lexer, &lp_o, &lp_w,
-                       &incr);
-        else if (current == '#')
-            rule_nine(lexer, &lp_o, &lp_w);
-        else
-            rule_ten(lexer, &lp_o, &lp_w, &incr);
-        last = current;
-        current = io_peek(lexer->input);
-    }
-
-    if (last != 0 && last != ' ')
-        return handle_last(lexer);
-    else
-        return token_recognition(lexer);
-}*/
-
 struct lexer_s
 {
     int current;
     int last;
     int incr;
     int is_quoted;
-    int lp_o; //last_part_of_operator
-    int lp_w; //last_part_of_word
+    int lp_o; // last_part_of_operator
+    int lp_w; // last_part_of_word
 };
 
 struct lexer *token_recognition(struct lexer *lexer)
