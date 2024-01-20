@@ -7,6 +7,7 @@ libexec_a_SOURCES =  \
   if.c \
   while.c \
   until.c \
+  for.c \
   list.c \
   pipeline.c \
   negation.c \

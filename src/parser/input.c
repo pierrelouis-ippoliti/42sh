@@ -11,8 +11,6 @@ struct ast_node *input(struct lexer **lexer, struct ast_node **ast)
 
     enum parser_status parser_status = PARSER_OK;
     struct token token = lexer_peek(*lexer);
-	hlog("%d", ERR_LOG, token.type);
-
     switch (token.type)
     {
     case TOKEN_EOI:

@@ -40,6 +40,10 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
         {
             return rule_until(lexer, ast);
         }
+		else if (!strcmp(token.value, "for"))
+		{
+			return rule_for(lexer, ast);
+		}
         else
         {
             return simple_command(lexer, ast);

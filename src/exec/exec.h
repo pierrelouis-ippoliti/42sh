@@ -34,6 +34,7 @@ int exec_list(struct ast_node *ast);
 int exec_if(struct ast_node *ast);
 int exec_while(struct ast_node *ast);
 int exec_until(struct ast_node *ast);
+int exec_for(struct ast_node *ast);
 int exec_pipeline(struct ast_node *ast);
 int exec_negation(struct ast_node *ast);
 int exec_and_or(struct ast_node *ast, int last_return_code);
