@@ -1,5 +1,5 @@
-#ifndef HERR_H
-#define HERR_H
+#ifndef ERR_H
+#define ERR_H
 
 enum err_degree
 {
@@ -19,4 +19,4 @@ void hlog_func(const char *format, char const *func_name, int line_num,
 #define hlog(format, degree, ...)                                              \
     hlog_func(format, __func__, __LINE__, degree, __VA_ARGS__)
 
-#endif /* ! HERR_H */
+#endif /* ! ERR_H */

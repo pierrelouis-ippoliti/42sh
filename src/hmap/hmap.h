@@ -19,7 +19,7 @@ struct hmap
 ** \brief Initiliaze the hmap struct
 ** \return a pointer to the hmap struct
 */
-struct hmap *hmap_init();
+struct hmap *hmap_init(void);
 
 /**
 ** \brief POSIX malloc but also adds to linked-list
@@ -44,7 +44,7 @@ void hfree(void *adr);
 /**
 ** \brief Free everything allocated by hmalloc() thanks to the linked-list
 */
-void free_hmap();
+void free_hmap(void);
 
 /**
 ** \brief POSIX realloc but also adds to linked-list
@@ -57,7 +57,7 @@ void *hrealloc(void *ptr, size_t size);
 /**
 ** \brief Free everything allocated by hmap (even struct)
 */
-void hmap_destroy();
+void hmap_destroy(void);
 
 #include "../main/shell.h"
 

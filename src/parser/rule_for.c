@@ -25,7 +25,7 @@ enum parser_status rule_for(struct lexer **lexer, struct ast_node **ast)
         return parser_status;
     }
 
-	token = lexer_peek(*lexer);
+    token = lexer_peek(*lexer);
     if (token.type == TOKEN_SEMI)
     {
         lexer_pop(*lexer);

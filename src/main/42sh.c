@@ -12,7 +12,7 @@
 
 struct shell *g_42sh = NULL;
 
-int init_shell()
+int init_shell(void)
 {
     g_42sh = malloc(sizeof(struct shell));
     if (!g_42sh)
@@ -24,12 +24,12 @@ int init_shell()
     return 1;
 }
 
-void free_shell()
+void free_shell(void)
 {
     ast_destroy(&g_42sh->ast);
     lexer_free(g_42sh->lexer);
     io_free(g_42sh->io);
-    hmap_destroy(g_42sh->hmap);
+    hmap_destroy();
     free(g_42sh);
 }
 

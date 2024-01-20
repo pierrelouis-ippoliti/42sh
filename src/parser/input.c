@@ -24,7 +24,7 @@ struct ast_node *input(struct lexer **lexer, struct ast_node **ast)
     default:
         if (token.type == TOKEN_WORD)
         {
-			hlog("%d", ERR_LOG, token.type);
+            hlog("%d", ERR_LOG, token.type);
             parser_status = list(lexer, ast);
             if (parser_status != PARSER_OK)
                 return parser_exit(parser_status, ast, "line input list");

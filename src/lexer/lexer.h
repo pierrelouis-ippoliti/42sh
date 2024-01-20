@@ -41,7 +41,7 @@ enum token_type
     TOKEN_DO,
     TOKEN_DONE,
     TOKEN_FOR,
-	TOKEN_IN,
+    TOKEN_IN,
 
     TOKEN_ERROR,
     TOKEN_UNDEFINED,
@@ -74,12 +74,12 @@ enum token_type
         [TOKEN_UNTIL] = "until",                                               \
         [TOKEN_DO] = "do",                                                     \
         [TOKEN_DONE] = "done",                                                 \
-		[TOKEN_FOR] = "for",												   \
-		[TOKEN_IN] = "in",												   \
-		[TOKEN_ERROR] = "error",											   \
-		[TOKEN_UNDEFINED] = "undefined", 									   \
-		[TOKEN_EOI] = "end_of_input",										   \
-})
+        [TOKEN_FOR] = "for",                                                   \
+        [TOKEN_IN] = "in",                                                     \
+        [TOKEN_ERROR] = "error",                                               \
+        [TOKEN_UNDEFINED] = "undefined",                                       \
+        [TOKEN_EOI] = "end_of_input",                                          \
+    })
 
 struct token
 {
