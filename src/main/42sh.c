@@ -4,6 +4,7 @@
 #include "../ast/ast.h"
 #include "../err/err.h"
 #include "../exec/exec.h"
+#include "../expand/expand.h"
 #include "../hmap/hmap.h"
 #include "../io_backend/io_backend.h"
 #include "../parser/parser.h"
@@ -76,6 +77,8 @@ int main(int argc, char **argv)
         return 1;
     }
     hlog("Parsing finished", ERR_LOG, NULL);
+    g_42sh->ast = expand(g_42sh->ast);
+    hlog("Expanding finished", ERR_LOG, NULL);
     if (g_42sh->prettyprinter)
         pretty_print(g_42sh->ast);
     int status = exec(g_42sh->ast);

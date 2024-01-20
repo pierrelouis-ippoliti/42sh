@@ -32,6 +32,7 @@ AC_CONFIG_FILES([
                     src/lexer/Makefile
                     src/hmap/Makefile
                     src/err/Makefile
+                    src/expand/Makefile
                     src/builtins/Makefile
                     tests/Makefile
                 ])

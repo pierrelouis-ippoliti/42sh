@@ -2,6 +2,7 @@
 
 enum parser_status command(struct lexer **lexer, struct ast_node **ast)
 {
+    hlog("Calling command", 0, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))
@@ -11,7 +12,7 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
     struct token token = lexer_peek(*lexer);
     if (token.type == TOKEN_ERROR || token.type == TOKEN_EOI)
     {
-        hlog("error from: %s", ERR_LOG, "and_or");
+        hlog("Expected command, got %d token", ERR_LOG, token.type, NULL);
         return PARSER_UNEXPECTED_TOKEN;
     }
     else if (token.type == TOKEN_WORD)
