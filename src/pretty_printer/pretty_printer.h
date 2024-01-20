@@ -5,4 +5,4 @@
 
 void pretty_print(struct ast_node *ast);
 
-#endif /* PRETTY_PRINTER */
+#endif /* ! PRETTY_PRINTER_H */

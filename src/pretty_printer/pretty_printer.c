@@ -22,15 +22,15 @@ char *tab[] = { [NODE_PIPELINE] = "pipeline",
                 [NODE_BACKSLASHN] = "\\n",
                 [NODE_SHELL_COMMAND] = "shell_command",
                 [NODE_SIMPLE_COMMAND] = "simple_command",
-    			[NODE_WHILE] = "while",
-    			[NODE_DO] = "do",
-    			[NODE_DONE] = "done",
-    			[NODE_UNTIL] = "until",
-				[NODE_FOR] = "for",
-				[NODE_IN] = "in",
-				[NODE_RULE_WHILE] = "rule_while",
-				[NODE_RULE_FOR] = "rule_for",
-				[NODE_RULE_UNTIL] = "rule_until"};
+                [NODE_WHILE] = "while",
+                [NODE_DO] = "do",
+                [NODE_DONE] = "done",
+                [NODE_UNTIL] = "until",
+                [NODE_FOR] = "for",
+                [NODE_IN] = "in",
+                [NODE_RULE_WHILE] = "rule_while",
+                [NODE_RULE_FOR] = "rule_for",
+                [NODE_RULE_UNTIL] = "rule_until" };
 
 static void _pretty_print(struct ast_node *ast, int level)
 {
