@@ -13,41 +13,37 @@ enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast)
     while (token.type == TOKEN_NEWLINE)
         token = lexer_pop(*lexer);
 
-    struct ast_node *ast_pipeline = ast_create(NODE_PIPELINE, NULL);
-    parser_status = and_or(lexer, &ast_pipeline);
+    parser_status = and_or(lexer, ast);
 
     if (parser_status != PARSER_OK)
         return parser_status;
 
-    ast_add_node(ast, ast_pipeline);
     token = lexer_peek(*lexer);
 
-    while (token.type == TOKEN_SEMI || token.type == TOKEN_NEWLINE)
+    while (token.type == TOKEN_SEMI || token.type == TOKEN_NEWLINE
+           || token.type == TOKEN_AND)
     {
         token = lexer_pop(*lexer);
         token = lexer_peek(*lexer);
-
         while (token.type == TOKEN_NEWLINE)
             token = lexer_pop(*lexer);
 
         token = lexer_peek(*lexer);
         if (token.type == TOKEN_WORD)
         {
-            struct ast_node *ast_pipeline2 =
-                ast_create(NODE_PIPELINE, NULL);
-            parser_status = and_or(lexer, &ast_pipeline2);
+            parser_status = and_or(lexer, ast);
             if (parser_status != PARSER_OK)
                 return parser_status;
-            ast_add_node(ast, ast_pipeline2);
         }
         token = lexer_peek(*lexer);
     }
 
-    if (token.type == TOKEN_SEMI)
-        lexer_pop(*lexer);
+    if (token.type == TOKEN_SEMI || token.type == TOKEN_AND)
+        token = lexer_pop(*lexer);
 
+    token = lexer_peek(*lexer);
     while (token.type == TOKEN_NEWLINE)
-        lexer_pop(*lexer);
+        token = lexer_pop(*lexer);
 
     return PARSER_OK;
 }
