@@ -11,6 +11,8 @@ libparser_a_SOURCES =  \
   list.c \
   simple_command.c \
   rule_if.c \
+  rule_while.c \
+  rule_until.c \
   shell_command.c \
   pipeline.c \
   redirection.c \
