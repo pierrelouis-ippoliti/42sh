@@ -18,6 +18,10 @@ int exec(struct ast_node *ast)
         return (exec_negation(ast));
     else if (ast->type == NODE_ROOT)
         return (exec(ast->children[0]));
+	else if (ast->type == NODE_WHILE)
+        return (exec_while(ast));
+    else if (ast->type == NODE_UNTIL)
+        return (exec_until(ast));
     else
         hlog("Cant handle other node type for the moment\n", 2, NULL);
     return (2);

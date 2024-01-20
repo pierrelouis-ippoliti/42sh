@@ -44,6 +44,14 @@ static int __categorize_token(char *token_content)
         return TOKEN_LESSAND;
     else if (!strcmp(token_content, ">&"))
         return TOKEN_GREATAND;
+	else if (!strcmp(token_content, "while"))
+        return TOKEN_WORD;
+    else if (!strcmp(token_content, "until"))
+        return TOKEN_WORD;
+    else if (!strcmp(token_content, "do"))
+        return TOKEN_WORD;
+    else if (!strcmp(token_content, "done"))
+        return TOKEN_WORD;
     else if (!strcmp(token_content, "<>"))
         return TOKEN_LESSGREAT;
     return -1;

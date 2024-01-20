@@ -35,6 +35,12 @@ enum token_type
     TOKEN_NAME,
     TOKEN_NEWLINE,
     TOKEN_IONUMBER,
+
+    TOKEN_WHILE,
+    TOKEN_UNTIL,
+    TOKEN_DO,
+    TOKEN_DONE,
+
     TOKEN_ERROR,
     TOKEN_UNDEFINED,
     TOKEN_EOI
@@ -62,6 +68,10 @@ enum token_type
         [TOKEN_NAME] = "name",                                                 \
         [TOKEN_NEWLINE] = "newline",                                           \
         [TOKEN_IONUMBER] = "ionumber",                                         \
+        [TOKEN_WHILE] = "while",                                               \
+        [TOKEN_UNTIL] = "until",                                               \
+        [TOKEN_DO] = "do",                                                     \
+        [TOKEN_DONE] = "done",                                                 \
         [TOKEN_ERROR] = "error",                                               \
         [TOKEN_UNDEFINED] = "undefined",                                       \
         [TOKEN_EOI] = "end_of_input",                                          \

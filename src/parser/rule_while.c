@@ -2,60 +2,46 @@
 
 enum parser_status rule_while(struct lexer **lexer, struct ast_node **ast)
 {
-    if (!(*lexer))
+	if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))
         return PARSER_AST_NULL;
-
     (*ast)->type = NODE_RULE_WHILE;
-
     enum parser_status parser_status = PARSER_OK;
-
     struct token token = lexer_peek(*lexer);
-    if ((token.type == TOKEN_WORD && strcmp(token.value, "while")) || token.type != TOKEN_WORD)
+    if ((token.type == TOKEN_WORD && strcmp(token.value, "while"))
+        || token.type != TOKEN_WORD)
+        return PARSER_UNEXPECTED_TOKEN;
+    token = lexer_pop(*lexer);
+	struct ast_node *ast_while = ast_create(NODE_WHILE, NULL);
+    ast_add_node(ast, ast_while);
+    parser_status = compound_list(lexer, ast);
+	if (parser_status != PARSER_OK)
+	{
+        return parser_status;
+	}
+	token = lexer_peek(*lexer);
+	if ((token.type == TOKEN_WORD && strcmp(token.value, "do"))
+        || token.type != TOKEN_WORD)
 	{
         return PARSER_UNEXPECTED_TOKEN;
 	}
-	hlog("a", ERR_LOG, NULL);
-
-    token = lexer_pop(*lexer);
-    struct ast_node *ast_while = ast_create(NODE_WHILE, NULL);
-    ast_add_node(ast, ast_while);
-
-	hlog("a", ERR_LOG, NULL);
-    parser_status = compound_list(lexer, ast);
-    if (parser_status != PARSER_OK)
-	{
-        return parser_status;
-	}
-
-	hlog("a", ERR_LOG, NULL);
-    token = lexer_peek(*lexer);
-    if ((token.type == TOKEN_WORD && strcmp(token.value, "do")) || token.type != TOKEN_WORD)
-	{
-		return PARSER_UNEXPECTED_TOKEN;
-	}
-	hlog("a", ERR_LOG, NULL);
     token = lexer_pop(*lexer);
     struct ast_node *ast_do = ast_create(NODE_DO, NULL);
     ast_add_node(ast, ast_do);
-
     parser_status = compound_list(lexer, ast);
-    if (parser_status != PARSER_OK)
+	if (parser_status != PARSER_OK)
 	{
         return parser_status;
 	}
-
-	hlog("a", ERR_LOG, NULL);
     token = lexer_peek(*lexer);
-    if ((token.type == TOKEN_WORD && strcmp(token.value, "done")) || token.type != TOKEN_WORD)
+    if ((token.type == TOKEN_WORD && strcmp(token.value, "done"))
+        || token.type != TOKEN_WORD)
 	{
-		return PARSER_UNEXPECTED_TOKEN;
+        return PARSER_UNEXPECTED_TOKEN;
 	}
-    token = lexer_pop(*lexer);
+	token = lexer_pop(*lexer);
     struct ast_node *ast_done = ast_create(NODE_DONE, NULL);
     ast_add_node(ast, ast_done);
-	hlog("a", ERR_LOG, NULL);
-
     return PARSER_OK;
 }
