@@ -1,4 +1,3 @@
-while true
-do
-    echo "Hello, world!"
+while true; do
+	echo "Hello, world!"
 done

@@ -6,14 +6,25 @@
 #include "../io_backend/io_backend.h"
 #include "../lexer/lexer.h"
 
+struct assignment
+{
+    char *name;
+    char *value;
+    struct assignment *next;
+};
+
 struct shell
 {
     struct hmap *hmap;
     struct io_backend *io;
     struct lexer *lexer;
     struct ast_node *ast;
-    char *buffer;
-    size_t buffer_length;
+
+    struct vector *vector;
+
+    /*char *buffer;
+    size_t buffer_length;*/
+
     int ionumber;
     int prettyprinter;
 	struct assignment *assignment;

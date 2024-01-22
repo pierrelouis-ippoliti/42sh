@@ -10,6 +10,7 @@
 #include "../err/err.h"
 #include "../hmap/hmap.h"
 #include "../io_backend/io_backend.h"
+#include "../vector/vector.h"
 
 enum token_type
 {
