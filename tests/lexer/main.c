@@ -17,7 +17,7 @@ int main(int argc, char **argv)
     g_42sh->buffer = hcalloc(4096, sizeof(char));
     g_42sh->ionumber = 0;
     g_42sh->buffer_length = 0;
-    io_create(INPUT_STRING, argv[1]);
+    io_create(INPUT_STDIN, argv[1]);
     lexer_init(g_42sh->io);
     if (g_42sh->lexer)
     {

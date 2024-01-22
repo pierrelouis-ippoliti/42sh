@@ -16,6 +16,7 @@ struct shell
     size_t buffer_length;
     int ionumber;
     int prettyprinter;
+	struct assignment *assignment;
 };
 
 extern struct shell *g_42sh;

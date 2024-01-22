@@ -16,6 +16,7 @@ int main(int argc, char **argv)
     g_42sh = malloc(sizeof(struct shell));
     g_42sh->hmap = hmap_init();
     g_42sh->buffer = hcalloc(4096, sizeof(char));
+	g_42sh->assignment = NULL;
     g_42sh->ionumber = 0;
     g_42sh->buffer_length = 0;
     io_create(INPUT_STRING, argv[1]);
@@ -28,6 +29,7 @@ int main(int argc, char **argv)
         pretty_print(g_42sh->ast);
         expand(g_42sh->ast);
         pretty_print(g_42sh->ast);
+		pretty_print_list(g_42sh->assignment);
     }
     hmap_destroy();
     free(g_42sh);
