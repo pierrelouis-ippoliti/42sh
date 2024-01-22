@@ -30,9 +30,9 @@ struct ast_node *expand(struct ast_node *ast)
                 else
                     incr = expand_double_quotes(&value_bis, incr);
             }
-            /*else if (*(value_bis + incr) == '$')
+            else if (*(value_bis + incr) == '$')
             {
-                hlog("on teste %s", ERR_LOG, value_bis);
+                hlog("on teste %s", ERR_ERROR, value_bis);
                 if (*(value_bis + incr + 1) == '{')
                 {
                     char *var_name_start = value_bis + incr + 2;
@@ -65,7 +65,7 @@ struct ast_node *expand(struct ast_node *ast)
                         free(var_name);
                     }
                 }
-            }*/
+            }
             incr++;
         }
         ast->value = value_bis;
