@@ -42,14 +42,12 @@ static struct lexer *handle_end_of_input(struct lexer *lexer)
 {
     char *token_content = NULL;
     size_t length = strlen("END_OF_INPUT");
-	printf("EOI test: %s, %s", g_42sh->assignment->value, g_42sh->assignment->name);
 	token_content = hmalloc(sizeof(char) * (length + 1));
     strcpy(token_content, "END_OF_INPUT");
     *(token_content + length) = '\0';
     lexer->curr_token.value = token_content;
     lexer->curr_token.type = categorize_token(token_content, lexer);
     g_42sh->lexer = lexer;
-	printf("EOI test: %s, %s", g_42sh->assignment->value, g_42sh->assignment->name);
     return lexer;
 }
 

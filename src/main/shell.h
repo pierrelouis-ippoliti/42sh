@@ -6,6 +6,13 @@
 #include "../io_backend/io_backend.h"
 #include "../lexer/lexer.h"
 
+struct assignment
+{
+    char *name;
+    char *value;
+    struct assignment *next;
+};
+
 struct shell
 {
     struct hmap *hmap;

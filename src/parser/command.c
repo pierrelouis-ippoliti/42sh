@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 200809L
 #include "parser.h"
 
 enum parser_status command(struct lexer **lexer, struct ast_node **ast)
@@ -54,11 +55,10 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
             lexer_pop(*lexer);
 
             struct assignment *new_assignment = malloc(sizeof(struct assignment));
-            new_assignment->name = var_name;
-            new_assignment->value = var_value;
+            new_assignment->name = strdup(var_name);
+            new_assignment->value = strdup(var_value);
             new_assignment->next = g_42sh->assignment;
             g_42sh->assignment = new_assignment;
-			hlog("fdp: %s, %s , %s", ERR_LOG, token.value, new_assignment->name, new_assignment->value);
 
             return PARSER_OK;
         }

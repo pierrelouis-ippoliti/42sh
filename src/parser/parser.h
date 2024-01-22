@@ -15,13 +15,6 @@ enum parser_status
     PARSER_AST_NULL
 };
 
-struct assignment
-{
-    char *name;
-    char *value;
-    struct assignment *next;
-};
-
 enum parser_status element(struct lexer **lexer, struct ast_node **ast);
 enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast);
 enum parser_status else_clause(struct lexer **lexer, struct ast_node **ast);
