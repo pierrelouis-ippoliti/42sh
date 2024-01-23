@@ -29,7 +29,6 @@ int main(int argc, char **argv)
 		pretty_print(g_42sh->ast);
         expand(g_42sh->ast);
         pretty_print(g_42sh->ast);
-		pretty_print_list(g_42sh->assignment);
     }
     hmap_destroy();
     free(g_42sh);
