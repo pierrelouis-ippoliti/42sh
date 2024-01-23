@@ -4,18 +4,18 @@ struct vector *vector_remove(struct vector *vector, size_t i)
 {
     if (vector != NULL)
     {
-        if (i >= vector->size || i >= v->capacity)
+        if (i >= vector->size || i >= vector->capacity)
         {
             return NULL;
         }
         size_t incr = i;
-        while ((incr < (vector->size - 1)) || (incr < (v->capacity - 1)))
+        while ((incr < (vector->size - 1)) || (incr < (vector->capacity - 1)))
         {
-            vector->data[incr] = v->data[incr + 1];
+            vector->data[incr] = vector->data[incr + 1];
             incr++;
         }
         vector->size -= 1;
-        if (vector->size < (v->capacity / 2))
+        if (vector->size < (vector->capacity / 2))
         {
             vector->capacity /= 2;
         }

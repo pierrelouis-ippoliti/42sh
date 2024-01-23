@@ -9,6 +9,7 @@
 #include "../io_backend/io_backend.h"
 #include "../parser/parser.h"
 #include "../pretty_printer/pretty_printer.h"
+#include "../vector/vector.h"
 
 struct shell *g_42sh = NULL;
 
@@ -18,8 +19,9 @@ int init_shell(void)
     if (!g_42sh)
         return 0;
     g_42sh->hmap = hmap_init();
-    g_42sh->buffer = hcalloc(4096, sizeof(char));
-    g_42sh->buffer_length = 0;
+    // g_42sh->buffer = hcalloc(4096, sizeof(char));
+    // g_42sh->buffer_length = 0;
+    g_42sh->vector = vector_init(4096);
     g_42sh->ionumber = 0;
     return 1;
 }
@@ -28,6 +30,7 @@ void free_shell(void)
 {
     ast_destroy(&g_42sh->ast);
     lexer_free(g_42sh->lexer);
+    vector_destroy(g_42sh->vector);
     io_free(g_42sh->io);
     hmap_destroy();
     free(g_42sh);

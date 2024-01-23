@@ -1,6 +1,6 @@
 lib_LIBRARIES = libvector.a
 
-libast_a_SOURCES =  \
+libvector_a_SOURCES =  \
   vector_init.c \
   vector_destroy.c \
   vector_remove.c \
@@ -11,8 +11,8 @@ libast_a_SOURCES =  \
   vector_append.c \
   vector.h
 
-libast_a_CPPFLAGS = -I$(top_srcdir)/src
+libvector_a_CPPFLAGS = -I$(top_srcdir)/src
 
-libast_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic
+libvector_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic
 
 noinst_LIBRARIES = libvector.a
