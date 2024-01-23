@@ -4,6 +4,8 @@ libexpand_a_SOURCES =  \
   expand.c \
   expand_sq.c \
   expand_dq.c \
+  expand_dollar.c \
+  expand_dollar_acc.c \
   expand.h
 
 libexpand_a_CPPFLAGS = -I$(top_srcdir)/src
