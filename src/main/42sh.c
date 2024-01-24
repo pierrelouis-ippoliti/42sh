@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 200809L
 #include <stdio.h>
 #include <string.h>
 
@@ -23,6 +24,11 @@ int init_shell(void)
     // g_42sh->buffer_length = 0;
     g_42sh->vector = vector_init(4096);
     g_42sh->ionumber = 0;
+
+	g_42sh->arg = NULL;
+    g_42sh->arg_count = 0;
+	g_42sh->pwd = NULL;
+	g_42sh->ifs = strdup(" \t\n");
     return 1;
 }
 
@@ -33,6 +39,10 @@ void free_shell(void)
     vector_destroy(g_42sh->vector);
     io_free(g_42sh->io);
     hmap_destroy();
+	
+	free(g_42sh->pwd);
+    free(g_42sh->ifs);
+
     free(g_42sh);
 }
 
@@ -41,6 +51,10 @@ int main(int argc, char **argv)
     if (!init_shell())
         return (hlog("Failed allocation of struct shell", ERR_ERROR, NULL), 1);
     g_42sh->prettyprinter = 0;
+
+	g_42sh->arg = argv + 1;
+    g_42sh->arg_count = argc - 1;
+
     if (argc == 4 && strcmp(argv[1], "-c") == 0)
     {
         if (strcmp(argv[3], "--prettyprint") == 0)

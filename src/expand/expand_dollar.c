@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 200809L
 #include <string.h>
 
 #include "../err/err.h"
@@ -17,8 +18,7 @@ size_t expand_dollar(char **value_bis, size_t incr)
     strncpy(var_name, var_name_start, var_name_len);
     var_name[var_name_len] = '\0';
 	
-    //char *special_var = special_variable(var_name);
-    char *special_var = NULL;
+    char *special_var = special_variable(var_name);
 
 	if (special_var != NULL)
     {
@@ -57,51 +57,66 @@ size_t expand_dollar(char **value_bis, size_t incr)
     return incr;
 }
 
-/*static char *special_variable(char *var_name)
+char *special_variable(char *var_name)
 {
     if (strcmp(var_name, "@") == 0)
     {
-        // Handle $@
+        return NULL;
     }
     else if (strcmp(var_name, "*") == 0)
     {
-        // Handle $*
+        return NULL;
     }
     else if (strcmp(var_name, "?") == 0)
     {
-        // Handle $?
+		char *special_var = malloc(20);
+        sprintf(special_var, "%d", g_42sh->last_exit_status);
+        return special_var;
     }
     else if (strcmp(var_name, "$") == 0)
     {
-        // Handle $$
+		char *special_var = malloc(20);
+        sprintf(special_var, "%d", getpid());
+        return special_var;
     }
     else if (isdigit(var_name[0]))
     {
-        // Handle $1 … $n
-    }
+    	int val = atoi(var_name);
+    	if (val >= 1 && val <= g_42sh->arg_count)
+		{
+        	return strdup(g_42sh->arg[val - 1]);
+    	}
+	}
     else if (strcmp(var_name, "#") == 0)
     {
-        // Handle $#
+		char *special_var = malloc(20);
+        sprintf(special_var, "%d", g_42sh->arg_count);
+        return special_var;
     }
     else if (strcmp(var_name, "RANDOM") == 0)
     {
-        // Handle $RANDOM
+        char *special_var = malloc(20);
+        sprintf(special_var, "%d", rand() % 32768);
+        return special_var;
     }
     else if (strcmp(var_name, "UID") == 0)
     {
-        // Handle $UID
+		char *special_var = malloc(20);
+        uid_t uid = getuid();
+        sprintf(special_var, "%d", uid);
+        return special_var;
     }
     else if (strcmp(var_name, "OLDPWD") == 0)
     {
-        // Handle $OLDPWD
+		return strdup(g_42sh->pwd);
     }
     else if (strcmp(var_name, "PWD") == 0)
     {
-        // Handle $PWD
+        return NULL;
     }
     else if (strcmp(var_name, "IFS") == 0)
     {
-        // Handle $IFS
+		return strdup(g_42sh->ifs);
     }
     return NULL;
-}*/
+}
