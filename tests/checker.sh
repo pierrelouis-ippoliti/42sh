@@ -159,7 +159,7 @@ run_tests_string()
 	
 }
 
-execute_tests_scripts_stdio()
+execute_tests_scripts_stdin()
 {
 	start=$(date +'%s.%N')
 
@@ -189,7 +189,7 @@ execute_tests_scripts_stdio()
 	OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
 }
 
-run_scripts_stdio()
+run_scripts_stdin()
 {
 	for folder in $folders; do
 		if [ -d tests/$folder ]; then
@@ -202,7 +202,7 @@ run_scripts_stdio()
 			for file in tests/$folder/* ; do
 				((tests++))
 				name=$file
-				execute_tests_scripts_stdio
+				execute_tests_scripts_stdin
 				print_test_result
 				log_test_result
 			done <"tests/$file"
@@ -232,8 +232,8 @@ run_tests()
 	echo '<?xml version="1.0" encoding="UTF-8"?>' >>$REPORT
 	echo '<testsuites>' >>$REPORT
 
-#	run_tests_string
-	run_scripts_stdio
+	run_tests_string
+	run_scripts_stdin
 
 	echo '</testsuites>' >>$REPORT
 
