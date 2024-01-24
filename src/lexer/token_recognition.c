@@ -42,7 +42,7 @@ static struct lexer *handle_end_of_input(struct lexer *lexer)
 {
     char *token_content = NULL;
     size_t length = strlen("END_OF_INPUT");
-    token_content = hmalloc(sizeof(char) * (length + 1));
+	token_content = hmalloc(sizeof(char) * (length + 1));
     strcpy(token_content, "END_OF_INPUT");
     *(token_content + length) = '\0';
     lexer->curr_token.value = token_content;
@@ -54,10 +54,9 @@ static struct lexer *handle_end_of_input(struct lexer *lexer)
 static struct lexer *handle_last(struct lexer *lexer)
 {
     char *token_content = NULL;
-    g_42sh->buffer_length = strlen(g_42sh->buffer);
-    token_content = hmalloc(sizeof(char) * (g_42sh->buffer_length + 1));
-    strcpy(token_content, g_42sh->buffer);
-    *(token_content + g_42sh->buffer_length) = '\0';
+    token_content = hmalloc(sizeof(char) * (g_42sh->vector->size + 1));
+    strcpy(token_content, (char *)g_42sh->vector->data);
+    *(token_content + g_42sh->vector->size) = '\0';
     lexer->curr_token.value = token_content;
     lexer->curr_token.type = categorize_token(token_content, lexer);
     g_42sh->lexer = lexer;
@@ -78,9 +77,8 @@ static void clean_current_token(struct lexer *lexer)
 static void rule_two(struct lexer *lexer, int *lp_o, int *lp_w, int *incr)
 {
     int current = io_pop(lexer->input);
-    g_42sh->buffer[*incr] = current;
+    g_42sh->vector = vector_append(g_42sh->vector, current);
     *incr += 1;
-    g_42sh->buffer_length++;
     *lp_o = 1;
     *lp_w = 0;
 }
@@ -88,9 +86,8 @@ static void rule_two(struct lexer *lexer, int *lp_o, int *lp_w, int *incr)
 static void rule_four(struct lexer *lexer, int *lp_o, int *lp_w, int *incr)
 {
     int current = io_pop(lexer->input);
-    g_42sh->buffer[*incr] = current;
+    g_42sh->vector = vector_append(g_42sh->vector, current);
     *incr += 1;
-    g_42sh->buffer_length++;
     *lp_o = 0;
     *lp_w = 1;
 }
@@ -98,17 +95,15 @@ static void rule_four(struct lexer *lexer, int *lp_o, int *lp_w, int *incr)
 static void rule_six(struct lexer *lexer, int *incr)
 {
     int current = io_pop(lexer->input);
-    g_42sh->buffer[*incr] = current;
+    g_42sh->vector = vector_append(g_42sh->vector, current);
     *incr += 1;
-    g_42sh->buffer_length++;
 }
 
 static void rule_eight(struct lexer *lexer, int *lp_o, int *lp_w, int *incr)
 {
     int current = io_pop(lexer->input);
-    g_42sh->buffer[*incr] = current;
+    g_42sh->vector = vector_append(g_42sh->vector, current);
     *incr += 1;
-    g_42sh->buffer_length++;
     *lp_o = 0;
     *lp_w = 1;
 }
@@ -128,9 +123,8 @@ static void rule_nine(struct lexer *lexer, int *lp_o, int *lp_w)
 static void rule_ten(struct lexer *lexer, int *lp_o, int *lp_w, int *incr)
 {
     int current = io_pop(lexer->input);
-    g_42sh->buffer[*incr] = current;
+    g_42sh->vector = vector_append(g_42sh->vector, current);
     *incr += 1;
-    g_42sh->buffer_length++;
     *lp_o = 0;
     *lp_w = 1;
 }
@@ -151,6 +145,7 @@ struct lexer *token_recognition(struct lexer *lexer)
         return NULL;
 
     clean_current_token(lexer);
+
 
     struct lexer_s s = { io_peek(lexer->input), 0, 0, 0, 0, 0 };
 
@@ -174,7 +169,7 @@ struct lexer *token_recognition(struct lexer *lexer)
         {
             s.lp_o = 1;
             s.lp_w = 0;
-            if (!g_42sh->buffer_length)
+            if (!g_42sh->vector->size)
                 rule_six(lexer, &s.incr);
             else
                 break;

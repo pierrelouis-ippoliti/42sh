@@ -8,7 +8,8 @@ SUBDIRS = ast \
       exec \
       builtins \
       expand \
-      err
+      err \
+	  vector
 
 bin_PROGRAMS = 42sh
 
@@ -28,4 +29,5 @@ bin_PROGRAMS = 42sh
        exec/libexec.a \
        builtins/libbuiltins.a \
        expand/libexpand.a \
-       err/liberr.a
+       err/liberr.a \
+	   vector/libvector.a

@@ -29,6 +29,7 @@ int io_peek(struct io_backend *io)
         int c = fgetc(io->file);
         io->curr_char = c;
     }
+    hlog("CHAR: %d", ERR_WARN, io->curr_char);
     return io->curr_char;
 }
 

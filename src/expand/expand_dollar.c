@@ -1,0 +1,122 @@
+#define _POSIX_C_SOURCE 200809L
+#include <string.h>
+
+#include "../err/err.h"
+#include "expand.h"
+
+size_t expand_dollar(char **value_bis, size_t incr)
+{
+    char *var_name_start = *value_bis + incr + 1;
+    char *var_name_end = var_name_start;
+    while (isalnum(*var_name_end) || *var_name_end == '_')
+    {
+        var_name_end++;
+    }
+
+    size_t var_name_len = var_name_end - var_name_start;
+    char *var_name = malloc(var_name_len + 1);
+    strncpy(var_name, var_name_start, var_name_len);
+    var_name[var_name_len] = '\0';
+	
+    char *special_var = special_variable(var_name);
+
+	if (special_var != NULL)
+    {
+        char *new_value = malloc(strlen(*value_bis) - strlen(var_name) - 1
+                                 + strlen(special_var) + 1);
+        strncpy(new_value, *value_bis, incr);
+        strcpy(new_value + incr, special_var);
+        strcpy(new_value + incr + strlen(special_var),
+               *value_bis + incr + strlen(var_name) + 1);
+        *value_bis = new_value;
+        incr += strlen(special_var) - strlen(var_name) - 1;
+        free(special_var);
+    }
+    else
+    {
+        struct assignment *val = g_42sh->assignment;
+        while (val != NULL)
+        {
+            if (strcmp(val->name, var_name) == 0)
+            {
+                char *new_value = malloc(strlen(*value_bis) - strlen(var_name)
+                                         - 1 + strlen(val->value) + 1);
+                strncpy(new_value, *value_bis, incr);
+                strcpy(new_value + incr, val->value);
+                strcpy(new_value + incr + strlen(val->value),
+                       *value_bis + incr + strlen(var_name) + 1);
+                *value_bis = new_value;
+                incr += strlen(val->value) - strlen(var_name) - 1;
+                break;
+            }
+            val = val->next;
+        }
+    }
+
+    free(var_name);
+    return incr;
+}
+
+char *special_variable(char *var_name)
+{
+    if (strcmp(var_name, "@") == 0)
+    {
+        return NULL;
+    }
+    else if (strcmp(var_name, "*") == 0)
+    {
+        return NULL;
+    }
+    else if (strcmp(var_name, "?") == 0)
+    {
+		char *special_var = malloc(20);
+        sprintf(special_var, "%d", g_42sh->last_exit_status);
+        return special_var;
+    }
+    else if (strcmp(var_name, "$") == 0)
+    {
+		char *special_var = malloc(20);
+        sprintf(special_var, "%d", getpid());
+        return special_var;
+    }
+    else if (isdigit(var_name[0]))
+    {
+    	int val = atoi(var_name);
+    	if (val >= 1 && val <= g_42sh->arg_count)
+		{
+        	return strdup(g_42sh->arg[val - 1]);
+    	}
+	}
+    else if (strcmp(var_name, "#") == 0)
+    {
+		char *special_var = malloc(20);
+        sprintf(special_var, "%d", g_42sh->arg_count);
+        return special_var;
+    }
+    else if (strcmp(var_name, "RANDOM") == 0)
+    {
+        char *special_var = malloc(20);
+        sprintf(special_var, "%d", rand() % 32768);
+        return special_var;
+    }
+    else if (strcmp(var_name, "UID") == 0)
+    {
+		char *special_var = malloc(20);
+        uid_t uid = getuid();
+        sprintf(special_var, "%d", uid);
+        return special_var;
+    }
+    else if (strcmp(var_name, "OLDPWD") == 0)
+    {
+		return strdup(g_42sh->pwd);
+    }
+    else if (strcmp(var_name, "PWD") == 0)
+    {
+        return NULL;
+    }
+    else if (strcmp(var_name, "IFS") == 0)
+    {
+		return strdup(g_42sh->ifs);
+    }
+    return NULL;
+}

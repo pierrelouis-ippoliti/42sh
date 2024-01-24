@@ -6,13 +6,13 @@ struct token lexer_pop(struct lexer *lexer)
     if (!lexer)
         return token;
 
-    char *value = hmalloc(sizeof(char) * (g_42sh->buffer_length + 1));
-    strcpy(value, g_42sh->buffer);
-    *(value + g_42sh->buffer_length) = '\0';
+    char *value = hmalloc(sizeof(char) * (g_42sh->vector->size + 1));
+    strcpy(value, g_42sh->vector->data);
+    *(value + g_42sh->vector->size) = '\0';
     token.value = value;
     token.type = categorize_token(value, lexer);
 
-    memset(g_42sh->buffer, 0, 4096);
-    g_42sh->buffer_length = 0;
+    g_42sh->vector = vector_reset(g_42sh->vector, 4096);
+
     return token;
 }

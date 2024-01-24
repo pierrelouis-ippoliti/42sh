@@ -5,6 +5,7 @@
 #include "../../src/lexer/lexer.h"
 #include "../../src/parser/parser.h"
 #include "../../src/pretty_printer/pretty_printer.h"
+#include "../../src/vector/vector.h"
 
 struct shell *g_42sh = NULL;
 
@@ -14,9 +15,10 @@ int main(int argc, char **argv)
         return 1;
     g_42sh = malloc(sizeof(struct shell));
     g_42sh->hmap = hmap_init();
-    g_42sh->buffer = hcalloc(4096, sizeof(char));
+    // g_42sh->buffer = hcalloc(4096, sizeof(char));
+    // g_42sh->buffer_length = 0;
     g_42sh->ionumber = 0;
-    g_42sh->buffer_length = 0;
+    g_42sh->vector = vector_init(4096);
     io_create(INPUT_STRING, argv[1]);
     lexer_init(g_42sh->io);
     if (g_42sh->lexer)

@@ -9,11 +9,11 @@ struct token lexer_peek(struct lexer *lexer)
     if (!lexer->input)
         return token;
 
-    if (g_42sh->buffer_length)
+    if (g_42sh->vector->size)
     {
-        char *value = hmalloc(sizeof(char) * (g_42sh->buffer_length + 1));
-        strcpy(value, g_42sh->buffer);
-        *(value + g_42sh->buffer_length) = '\0';
+        char *value = hmalloc(sizeof(char) * (g_42sh->vector->size + 1));
+        strcpy(value, g_42sh->vector->data);
+        *(value + g_42sh->vector->size) = '\0';
         token.value = value;
         if (g_42sh->ionumber == 0)
             token.type = categorize_token(value, lexer);
@@ -30,5 +30,6 @@ struct token lexer_peek(struct lexer *lexer)
         token = lexer->curr_token;
         return token;
     }
+
     return lexer->curr_token;
 }

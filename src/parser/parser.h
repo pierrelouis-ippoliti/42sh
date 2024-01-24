@@ -3,9 +3,9 @@
 
 #include "../ast/ast.h"
 #include "../lexer/lexer.h"
-
+#include "../main/shell.h"
 #include "../pretty_printer/pretty_printer.h"
-
+#include <string.h>
 enum parser_status
 {
     PARSER_OK,
@@ -42,4 +42,5 @@ enum parser_status rule_while(struct lexer **lexer, struct ast_node **ast);
 enum parser_status rule_until(struct lexer **lexer, struct ast_node **ast);
 enum parser_status rule_for(struct lexer **lexer, struct ast_node **ast);
 
+void pretty_print_list(struct assignment *assignments);
 #endif /* ! PARSER_H */
