@@ -1,0 +1,11 @@
+if false; then
+    if true; then
+        echo 'bonjour';
+    else
+        echo bonsoir;
+    fi
+else if true; then
+    echo 'bondour';
+else
+    echo 'bondoir';
+fi
