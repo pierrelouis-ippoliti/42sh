@@ -8,14 +8,39 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
     if (!(*ast))
         return PARSER_AST_NULL;
 
+    enum parser_status parser_status = PARSER_OK;
+
     (*ast)->type = NODE_COMMAND;
     struct token token = lexer_peek(*lexer);
     if (token.type == TOKEN_ERROR || token.type == TOKEN_EOI)
-    {
-        hlog("Expected command, got %d token", ERR_LOG, token.type, NULL);
         return PARSER_UNEXPECTED_TOKEN;
+
+    if (token.type == TOKEN_WORD
+        && (!strcmp(token.value, "{")
+            || !strcmp(token.value, "if")
+            || !strcmp(token.value, "for")
+            || !strcmp(token.value, "while")
+            || !strcmp(token.value, "until")))
+    {
+        parser_status = shell_command(lexer, ast);
+        if (parser_status != PARSER_OK)
+            return parser_status;
+
+        token = lexer_peek(*lexer);
+        while (token.type == TOKEN_IONUMBER || token.type == TOKEN_GREAT || token.type == TOKEN_LESS
+            || token.type == TOKEN_DGREAT || token.type == TOKEN_GREATAND || token.type == TOKEN_LESSAND
+            || token.type == TOKEN_CLOBBER || token.type == TOKEN_LESSGREAT)
+        {
+            parser_status = redirection(lexer, ast);
+            if (parser_status != PARSER_OK)
+                return parser_status;
+        }
+        return parser_status;
     }
-    else if (token.type == TOKEN_WORD)
+    else
+        return simple_command(lexer, ast);
+
+    /*else if (token.type == TOKEN_WORD)
     {
         if (!strcmp(token.value, "if"))
         {
@@ -25,10 +50,7 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
             {
                 redir_status = redirection(lexer, ast);
                 if (redir_status != PARSER_OK)
-                {
-                    hlog("error from: %s", ERR_LOG, "while redir");
                     return PARSER_UNEXPECTED_TOKEN;
-                }
                 token = lexer_peek(*lexer);
             }
             return redir_status;
@@ -51,5 +73,5 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
         }
     }
     else
-        return simple_command(lexer, ast);
+        return simple_command(lexer, ast);*/
 }

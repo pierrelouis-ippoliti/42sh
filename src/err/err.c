@@ -10,7 +10,7 @@
     0 = NO SHOW
 */
 
-#define LOG_MODE 1
+#define LOG_MODE 3
 
 void hlog_func(const char *format, char const *func_name, int line_num,
                enum err_degree degree, ...)
