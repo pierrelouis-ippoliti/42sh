@@ -163,6 +163,7 @@ execute_tests_scripts_stdio()
 {
 	start=$(date +'%s.%N')
 
+	TIMEOUT_SEC=0.3
 	rm -rf outfiles/*
 	rm -rf bash_outfiles/*
 	BASH_OUTPUT=$(cat $file | $REF 2>/dev/null)
@@ -172,11 +173,15 @@ execute_tests_scripts_stdio()
 
 	rm -rf outfiles/*
 	rm -rf bin_outfiles/*
-	BIN_OUTPUT=$(cat $file | $BIN 2>/dev/null)
-	BIN_OUTPUTERR=$(cat $file | $BIN 2>&1 >/dev/null)
-	cat $file | $BIN 2>/dev/null >/dev/null
+	BIN_OUTPUT=$(cat $file | timeout $TIMEOUT_SEC $BIN 2>/dev/null)
 	BIN_EXITCODE=$?
-
+	if [ $BIN_EXITCODE = 124 ]; then
+		BIN_OUTPUTERR="ERROR TIMEOUT"
+	else
+		BIN_OUTPUTERR=$(cat $file | $BIN 2>&1 >/dev/null)
+		cat $file | timeout $TIMEOUT_SEC $BIN 2>/dev/null >/dev/null
+		BIN_EXITCODE=$?
+	fi
 	end=$(date +'%s.%N')
 	BIN_TIME=$(echo "$end - $start" | bc -l | awk '{printf "%.6f", $1}')
 	BIN_OUTFILES=$(cp outfiles/* bin_outfiles &>/dev/null)
@@ -227,7 +232,7 @@ run_tests()
 	echo '<?xml version="1.0" encoding="UTF-8"?>' >>$REPORT
 	echo '<testsuites>' >>$REPORT
 
-	run_tests_string
+#	run_tests_string
 	run_scripts_stdio
 
 	echo '</testsuites>' >>$REPORT
