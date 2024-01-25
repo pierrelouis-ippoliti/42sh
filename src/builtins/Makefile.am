@@ -2,6 +2,7 @@ lib_LIBRARIES = libbuiltins.a
 
 libbuiltins_a_SOURCES =  \
   echo.c \
+  exit_builtin.c \
   builtins.h
 
 libbuiltins_a_CPPFLAGS = -I$(top_srcdir)/src
