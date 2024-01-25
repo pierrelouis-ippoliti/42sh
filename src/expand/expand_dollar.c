@@ -108,11 +108,11 @@ char *special_variable(char *var_name)
     }
     else if (strcmp(var_name, "OLDPWD") == 0)
     {
-		return strdup(g_42sh->pwd);
+		return getenv("OLDPWD");
     }
     else if (strcmp(var_name, "PWD") == 0)
     {
-        return NULL;
+		return getenv("PWD");
     }
     else if (strcmp(var_name, "IFS") == 0)
     {

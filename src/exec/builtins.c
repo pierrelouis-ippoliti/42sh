@@ -12,6 +12,8 @@ int exec_builtin(struct ast_node *ast)
         ret = 1;
     else if (strcmp(args[0], "exit") == 0)
         exit_builtin(args);
+    else if (strcmp(args[0], "cd") == 0)
+        return (cd(args));
     else
         hlog("Unkown Builtin", 2, NULL);
     return (ret);
@@ -28,6 +30,8 @@ int is_builtin(char *cmd)
     else if (strcmp(cmd, "true") == 0)
         return (1);
     else if (strcmp(cmd, "false") == 0)
+        return (1);
+    else if (strcmp(cmd, "cd") == 0)
         return (1);
     return (0);
 }

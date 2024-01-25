@@ -47,7 +47,7 @@ int	exit_builtin(char **args)
 		{
 			if (nb_arg(args) > 1)
 			{
-				fprintf(stderr, "exit: too many arugments\n");
+				fprintf(stderr, "exit: too many arguments\n");
 				return (1);
 			}
 			_exit(atoi(args[1]));
