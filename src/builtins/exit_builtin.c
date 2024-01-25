@@ -37,7 +37,6 @@ int	nb_arg(char **args)
 
 int	exit_builtin(char **args)
 {
-	printf("exit\n");
 	if (nb_arg(args) == 0)
 	{
 		_exit(0);
