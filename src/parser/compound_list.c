@@ -78,7 +78,11 @@ enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast)
 
     token = lexer_peek(*lexer);
     while (token.type == TOKEN_NEWLINE)
+    {
+        hlog("INFINITE LOOP HERE", ERR_ERROR, NULL);
         token = lexer_pop(*lexer);
+        token = lexer_peek(*lexer);
+    }
 
     return PARSER_OK;
 }
