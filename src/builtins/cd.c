@@ -3,8 +3,9 @@
 #include <stdlib.h>
 #include <errno.h>
 #include <unistd.h>
+#include <string.h>
 
-char *get_cwd()
+void get_cwd()
 {
     char buffer[4096]; // Assuming a reasonable buffer size
 
@@ -17,16 +18,22 @@ char *get_cwd()
 
 int change_dir(const char *dest)
 {
-    int ret = chdir(dest);
+    int ret;
+    if (strcmp(dest, "-") == 0)
+        ret = chdir(getenv("OLDPWD")); 
+    else
+        ret = chdir(dest);
     if (ret == -1)
     {
         perror("chdir");
-        fprintf(stderr, "dest: %s\n", dest);
         return (1);
     }
     char buffer[4096];
     if (getcwd(buffer, sizeof(buffer)) != NULL)
+    {
+        ret = setenv("OLDPWD", getenv("PWD"), 1);
         ret = setenv("PWD", buffer, 1);
+    }
     return (ret);
 }
 
