@@ -1,0 +1,2 @@
+if true; then echo bonjour; else echo bonsoir;
+ls -la

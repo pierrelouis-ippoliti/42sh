@@ -1,0 +1,6 @@
+echo a;
+echo b; echo edf#fdf pas commentaire
+echo c; # comments ?
+ls;
+echo ' # ' truc # vrai
+# nul

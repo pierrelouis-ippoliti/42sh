@@ -55,7 +55,11 @@ enum parser_status _pipeline(struct lexer **lexer, struct ast_node **ast)
     }
 
     while (token.type == TOKEN_NEWLINE)
-        lexer_pop(*lexer);
+    {
+        hlog("INFINITE LOOP HERE", ERR_ERROR, NULL);
+        token = lexer_pop(*lexer);
+        token = lexer_peek(*lexer);
+    }
     ast_add_node(ast, pipel);
     return PARSER_OK;
 }
