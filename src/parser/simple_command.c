@@ -30,6 +30,7 @@ static enum parser_status __simple_command(struct lexer **lexer,
            || convert_redir_type(token.type) != REDIR_ERROR)
     {
         // hlog("token in while loop: %s", ERR_LOG, TOKENS[token.type]);
+        hlog("CALL ELEMENT", ERR_LOG, NULL);
         parser_status = element(lexer, ast);
         if (parser_status != PARSER_OK)
         {
@@ -38,6 +39,7 @@ static enum parser_status __simple_command(struct lexer **lexer,
         }
         token = lexer_peek(*lexer);
     }
+    // pretty_print(*ast);
 
     if (token.type == TOKEN_ERROR)
     {

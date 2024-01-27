@@ -3,7 +3,6 @@
 
 enum parser_status command(struct lexer **lexer, struct ast_node **ast)
 {
-    hlog("Calling command", 0, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))
@@ -23,6 +22,7 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
             || !strcmp(token.value, "while")
             || !strcmp(token.value, "until")))
     {
+        // hlog("PASS SHELL COMMAND, %s", ERR_ERROR, token.value);
         parser_status = shell_command(lexer, ast);
         if (parser_status != PARSER_OK)
             return parser_status;
@@ -39,7 +39,12 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
         return parser_status;
     }
     else
-        return simple_command(lexer, ast);
+    {
+        // hlog("PASS SIMPLE COMMAND: %s", ERR_ERROR, token.value);
+        parser_status = simple_command(lexer, ast);
+        // pretty_print(*ast);
+        return parser_status;
+    }
 
     /*else if (token.type == TOKEN_WORD)
     {
