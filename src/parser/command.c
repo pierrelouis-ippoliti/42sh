@@ -17,10 +17,8 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
         return PARSER_UNEXPECTED_TOKEN;
 
     if (token.type == TOKEN_WORD
-        && (!strcmp(token.value, "{")
-            || !strcmp(token.value, "if")
-            || !strcmp(token.value, "for")
-            || !strcmp(token.value, "while")
+        && (!strcmp(token.value, "{") || !strcmp(token.value, "if")
+            || !strcmp(token.value, "for") || !strcmp(token.value, "while")
             || !strcmp(token.value, "until")))
     {
         parser_status = shell_command(lexer, ast);
@@ -28,9 +26,10 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
             return parser_status;
 
         token = lexer_peek(*lexer);
-        while (token.type == TOKEN_IONUMBER || token.type == TOKEN_GREAT || token.type == TOKEN_LESS
-            || token.type == TOKEN_DGREAT || token.type == TOKEN_GREATAND || token.type == TOKEN_LESSAND
-            || token.type == TOKEN_CLOBBER || token.type == TOKEN_LESSGREAT)
+        while (token.type == TOKEN_IONUMBER || token.type == TOKEN_GREAT
+               || token.type == TOKEN_LESS || token.type == TOKEN_DGREAT
+               || token.type == TOKEN_GREATAND || token.type == TOKEN_LESSAND
+               || token.type == TOKEN_CLOBBER || token.type == TOKEN_LESSGREAT)
         {
             parser_status = redirection(lexer, ast);
             if (parser_status != PARSER_OK)
@@ -68,18 +67,17 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
         {
             return rule_for(lexer, ast);
         }
-		else if (strchr(token.value, '=') != NULL)
-		{
+        else if (strchr(token.value, '=') != NULL)
+        {
             char *var_name = strtok(token.value, "=");
             char *var_value = strtok(NULL, "=");
             if (!var_name || !var_value)
                 return PARSER_UNEXPECTED_TOKEN;
             lexer_pop(*lexer);
 
-            struct assignment *new_assignment = malloc(sizeof(struct assignment));
-            new_assignment->name = strdup(var_name);
-            new_assignment->value = strdup(var_value);
-            new_assignment->next = g_42sh->assignment;
+            struct assignment *new_assignment = malloc(sizeof(struct
+    assignment)); new_assignment->name = strdup(var_name); new_assignment->value
+    = strdup(var_value); new_assignment->next = g_42sh->assignment;
             g_42sh->assignment = new_assignment;
 
             return PARSER_OK;
@@ -93,12 +91,11 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
         return simple_command(lexer, ast);*/
 }
 
-
 void pretty_print_list(struct assignment *assignments)
 {
     struct assignment *current = assignments;
     while (current != NULL)
-	{
+    {
         printf("Variable: %s, Value: %s\n", current->name, current->value);
         current = current->next;
     }

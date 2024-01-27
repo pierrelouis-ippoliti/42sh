@@ -1,15 +1,10 @@
 #include "builtins.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <errno.h>
-#include <unistd.h>
-#include <string.h>
 
 int change_dir(const char *dest)
 {
     int ret;
     if (strcmp(dest, "-") == 0)
-        ret = chdir(getenv("OLDPWD")); 
+        ret = chdir(getenv("OLDPWD"));
     else
         ret = chdir(dest);
     if (ret == -1)

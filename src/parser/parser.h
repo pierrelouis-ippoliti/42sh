@@ -1,11 +1,12 @@
 #ifndef PARSER_H
 #define PARSER_H
 
+#include <string.h>
+
 #include "../ast/ast.h"
 #include "../lexer/lexer.h"
 #include "../main/shell.h"
 #include "../pretty_printer/pretty_printer.h"
-#include <string.h>
 enum parser_status
 {
     PARSER_OK,

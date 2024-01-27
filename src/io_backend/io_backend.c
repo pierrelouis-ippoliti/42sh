@@ -29,7 +29,6 @@ int io_peek(struct io_backend *io)
         int c = fgetc(io->file);
         io->curr_char = c;
     }
-    hlog("CHAR: %d", ERR_WARN, io->curr_char);
     return io->curr_char;
 }
 
@@ -52,7 +51,8 @@ struct io_backend *io_create(enum input_source input_source, const char *data)
         io->file = fopen(data, "r");
         if (!io->file)
         {
-            hlog("Cannot fopen '%s', changing to STDIN input", ERR_WARN, data, NULL);
+            hlog("Cannot fopen '%s', changing to STDIN input", ERR_WARN, data,
+                 NULL);
             io->source = INPUT_STDIN;
         }
         break;

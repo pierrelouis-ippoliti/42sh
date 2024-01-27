@@ -17,7 +17,7 @@ int main(int argc, char **argv)
     g_42sh = malloc(sizeof(struct shell));
     g_42sh->hmap = hmap_init();
     g_42sh->vector = vector_init(4096);
-	g_42sh->assignment = NULL;
+    g_42sh->assignment = NULL;
     g_42sh->ionumber = 0;
     io_create(INPUT_STRING, argv[1]);
     lexer_init(g_42sh->io);
@@ -26,7 +26,7 @@ int main(int argc, char **argv)
         hlog("AST NULL", ERR_ERROR, NULL);
     else
     {
-		pretty_print(g_42sh->ast);
+        pretty_print(g_42sh->ast);
         expand(g_42sh->ast);
         pretty_print(g_42sh->ast);
     }
