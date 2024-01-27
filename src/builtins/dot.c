@@ -17,8 +17,8 @@
 int _dot(char *file)
 {
     char *file_copy = strdup(file);
-    free_shell();
-    init_shell();
+//    free_shell();
+//    init_shell();
     io_create(INPUT_FILE, file_copy);
     free(file_copy);
     lexer_init(g_42sh->io);
@@ -41,7 +41,6 @@ int dot(char **args)
         return (1);
     else if (pid == 0)
         _dot(args[1]);
-
     int status;
     waitpid(pid, &status, 0);
     int code = WEXITSTATUS(status);
