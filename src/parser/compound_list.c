@@ -39,6 +39,7 @@ int is_reserved_word(const char *value)
 
 enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast)
 {
+    hlog("PASS COMPOUND LIST", ERR_LOG, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))
@@ -79,7 +80,6 @@ enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast)
     token = lexer_peek(*lexer);
     while (token.type == TOKEN_NEWLINE)
     {
-        hlog("INFINITE LOOP HERE", ERR_ERROR, NULL);
         token = lexer_pop(*lexer);
         token = lexer_peek(*lexer);
     }

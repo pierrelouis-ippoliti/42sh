@@ -2,6 +2,7 @@
 
 struct ast_node *input(struct lexer **lexer, struct ast_node **ast)
 {
+    hlog("PASS INPUT", ERR_LOG, NULL);
     if (!lexer || !(*lexer))
         return parser_exit(PARSER_LEXER_NULL, ast, "line !lexer");
     if (!(*ast))
@@ -31,7 +32,6 @@ struct ast_node *input(struct lexer **lexer, struct ast_node **ast)
             hlog("TOKEN VALUE: %s", ERR_LOG, TOKENS[token.type]);
             if (token.type != TOKEN_NEWLINE && token.type != TOKEN_EOI)
                 return parser_exit(PARSER_UNEXPECTED_TOKEN, ast, "line other");
-            // token = lexer_pop(*lexer);
         }
         else
             return parser_exit(PARSER_UNEXPECTED_TOKEN, ast, "line else");

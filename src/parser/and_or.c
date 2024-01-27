@@ -2,6 +2,7 @@
 
 enum parser_status and_or(struct lexer **lexer, struct ast_node **ast)
 {
+    hlog("PASS AND OR", ERR_LOG, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))

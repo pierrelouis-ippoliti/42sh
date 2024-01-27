@@ -37,7 +37,7 @@ void free_shell(void)
     vector_destroy(g_42sh->vector);
     io_free(g_42sh->io);
     hmap_destroy();
-	
+
 	free(g_42sh->pwd);
     free(g_42sh->ifs);
 
@@ -97,6 +97,7 @@ int main(int argc, char **argv)
             return 1;
         }
         g_42sh->ast = expand(g_42sh->ast);
+        pretty_print(g_42sh->ast);
         if (g_42sh->prettyprinter)
             pretty_print(g_42sh->ast);
         status = exec(g_42sh->ast);

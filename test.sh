@@ -1,1 +1,1 @@
-echo toto; echo tata;
+if ! true; then echo bonsoir; else echo bonjour; fi
