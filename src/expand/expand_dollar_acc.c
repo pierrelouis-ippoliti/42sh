@@ -26,12 +26,12 @@ size_t expand_dollar_acc(char **value_bis, size_t incr)
                 strcpy(new_value + incr + strlen(val->value),
                        *value_bis + incr + strlen(var_name) + 3);
                 *value_bis = new_value;
-				incr += strlen(val->value) - strlen(var_name) - 3;
+                incr += strlen(val->value) - strlen(var_name) - 3;
                 break;
             }
             val = val->next;
         }
-		free(var_name);
+        free(var_name);
     }
-	return incr;
+    return incr;
 }

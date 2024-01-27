@@ -1,11 +1,11 @@
 #include "builtins.h"
 
-int	nb_arg(char **args)
+int nb_arg(char **args)
 {
-	int	i;
+    int i;
 
-	i = 0;
-	while (args[i])
-		i++;
-	return (i - 1);
+    i = 0;
+    while (args[i])
+        i++;
+    return (i - 1);
 }

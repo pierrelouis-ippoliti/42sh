@@ -27,14 +27,14 @@ struct shell
 
     int ionumber;
     int prettyprinter;
-	struct assignment *assignment;
+    struct assignment *assignment;
 
-	int last_exit_status;
-	char **arg;
-	int arg_count;
+    int last_exit_status;
+    char **arg;
+    int arg_count;
 
-	char *pwd;
-	char *ifs;
+    char *pwd;
+    char *ifs;
 };
 
 extern struct shell *g_42sh;

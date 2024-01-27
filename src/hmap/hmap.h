@@ -61,8 +61,8 @@ void hmap_destroy(void);
 
 /**
  ** \brief POSIX strdup but also adds to linked-list
-** \param ptr ddress of the pointer to realloc
-** \return a pointer to the duplicated string
+ ** \param ptr ddress of the pointer to realloc
+ ** \return a pointer to the duplicated string
  */
 char *hstrdup(const char *str);
 

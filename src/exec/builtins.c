@@ -27,7 +27,8 @@ int exec_builtin(struct ast_node *ast)
 
 int is_builtin(char *cmd)
 {
-    const char* bcmd[] = {"echo", "exit", "true", "false", "cd", "export", "unset", ".", NULL};
+    const char *bcmd[] = { "echo",   "exit",  "true", "false", "cd",
+                           "export", "unset", ".",    NULL };
 
     if (cmd == NULL)
         hlog("Error cmd is NULL", 2, NULL);
