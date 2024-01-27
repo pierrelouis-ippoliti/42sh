@@ -7,6 +7,7 @@ libbuiltins_a_SOURCES =  \
   export.c \
   unset.c \
   utils.c \
+  dot.c \
   builtins.h
 
 libbuiltins_a_CPPFLAGS = -I$(top_srcdir)/src
