@@ -97,7 +97,6 @@ int main(int argc, char **argv)
             return 1;
         }
         g_42sh->ast = expand(g_42sh->ast);
-//        pretty_print(g_42sh->ast);
         if (g_42sh->prettyprinter)
             pretty_print(g_42sh->ast);
         status = exec(g_42sh->ast);
