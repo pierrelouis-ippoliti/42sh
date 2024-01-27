@@ -246,7 +246,6 @@ run_tests()
 
 if [ $# -eq 0 ]; then
 	sfiles="1-simple_command 2-if 3-command_lists 4-single_quotes 5-true_false 6-echo 7-comments 21-redirections 22-pipes 23-negation"
-	sfiles=""
 	folders="step1"
 elif [ $# -eq 1 ] && [ "$1" == "help" ]; then
 	echo "run all tests: ./checker"
