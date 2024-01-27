@@ -1,2 +1,2 @@
-if false; then echo bonjour; else echo bonsoir;
+if false; then echo bonjour; else echo bonsoir; fi
 ls -la

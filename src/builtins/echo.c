@@ -107,5 +107,6 @@ int echo(char **args)
     _echo(args + j, interpretation);
     if (have_endline)
         printf("\n");
+    fflush(stdout);
     return (0);
 }

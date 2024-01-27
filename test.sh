@@ -1,1 +1,4 @@
-if ! true; then echo bonsoir; else echo bonjour; fi
+echo a;
+echo b;
+echo c;
+ls;
