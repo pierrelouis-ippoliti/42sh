@@ -39,4 +39,7 @@ struct shell
 
 extern struct shell *g_42sh;
 
+void free_shell(void);
+int init_shell(void);
+
 #endif /* SHELL_H */

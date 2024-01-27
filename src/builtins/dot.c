@@ -1,11 +1,26 @@
 #include "builtins.h"
+#include "../main/shell.h"
+#include "../ast/ast.h"
+#include "../err/err.h"
+#include "../exec/exec.h"
+#include "../expand/expand.h"
+#include "../hmap/hmap.h"
+#include "../io_backend/io_backend.h"
+#include "../parser/parser.h"
+#include "../pretty_printer/pretty_printer.h"
+#include "../vector/vector.h"
 #include <stdio.h>
 #include <unistd.h>
+#include <sys/types.h>
+#include <sys/wait.h>
 
 int _dot(char *file)
 {
+    char *file_copy = strdup(file);
     free_shell();
-    io_create(INPUT_FILE, file);
+    init_shell();
+    io_create(INPUT_FILE, file_copy);
+    free(file_copy);
     lexer_init(g_42sh->io);
     g_42sh->ast = parse(g_42sh->lexer);
     if (!g_42sh->ast)
@@ -20,12 +35,12 @@ int dot(char **args)
 {
     if (nb_arg(args) != 1)
         return (fprintf(stderr, "42sh: dot: wrong argument number\n"));
-        
+
     int pid = fork();
     if (pid == -1)
         return (1);
     else if (pid == 0)
-        _dot(file);
+        _dot(args[1]);
 
     int status;
     waitpid(pid, &status, 0);
