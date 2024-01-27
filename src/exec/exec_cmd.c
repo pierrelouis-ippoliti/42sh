@@ -21,9 +21,9 @@ int exec_extern_command(struct ast_node *ast)
         int st = execvp(args[0], args);
         if (st == -1 && (errno == EACCES || errno == ENOENT))
         {
-            exit(127);
+            _exit(127);
         }
-        exit(1);
+        _exit(1);
     }
     else if (pid == -1)
         hlog("Fork failed\n", 2, NULL);

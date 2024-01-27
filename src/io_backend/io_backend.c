@@ -52,7 +52,7 @@ struct io_backend *io_create(enum input_source input_source, const char *data)
         io->file = fopen(data, "r");
         if (!io->file)
         {
-            hlog("Cannot fopen, changing to STDIN input", ERR_WARN, NULL);
+            hlog("Cannot fopen '%s', changing to STDIN input", ERR_WARN, data, NULL);
             io->source = INPUT_STDIN;
         }
         break;

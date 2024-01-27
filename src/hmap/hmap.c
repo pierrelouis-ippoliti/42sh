@@ -118,3 +118,10 @@ void hmap_destroy(void)
     free_hmap();
     free(g_42sh->hmap);
 }
+
+char *hstrdup(const char *str)
+{
+    char *res = hmalloc(sizeof(char) * (strlen(str)));
+    strcpy(res, str);
+    return (res);
+}
