@@ -32,7 +32,6 @@ int exec_redirect_pipe(struct ast_node *ast, int previous_fd, int fd[2],
 
 int exec_pipeline(struct ast_node *ast)
 {
-//    hlog("exec pipeline", 0, NULL);
     int *pids = hmalloc(sizeof(int) * ast->children_count);
     int fd[2];
     int ret = 0;
