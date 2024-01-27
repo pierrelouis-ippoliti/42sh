@@ -6,6 +6,8 @@
 int echo(char **args);
 int exit_builtin(char **args);
 int cd(char **args);
-void print_cwd();
+int export_builtin(char **args);
+int unset_builtin(char **args);
+int	nb_arg(char **args);
 
 #endif /* BUILTINS_H */

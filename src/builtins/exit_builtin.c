@@ -25,16 +25,6 @@ int	is_str_numeric(const char *str)
 	return (1);
 }
 
-int	nb_arg(char **args)
-{
-	int	i;
-
-	i = 0;
-	while (args[i])
-		i++;
-	return (i - 1);
-}
-
 int	exit_builtin(char **args)
 {
 	if (nb_arg(args) == 0)

@@ -5,17 +5,6 @@
 #include <unistd.h>
 #include <string.h>
 
-void get_cwd()
-{
-    char buffer[4096]; // Assuming a reasonable buffer size
-
-    if (getcwd(buffer, sizeof(buffer)) != NULL) {
-        printf("Current working directory: %s\n", buffer);
-    } else {
-        perror("getcwd() error");
-    }
-}
-
 int change_dir(const char *dest)
 {
     int ret;
