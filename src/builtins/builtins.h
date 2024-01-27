@@ -3,16 +3,11 @@
 
 #define _POSIX_C_SOURCE 200809L
 
+#include <errno.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <errno.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
-#include <stdio.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -34,6 +29,6 @@ int cd(char **args);
 int export_builtin(char **args);
 int unset_builtin(char **args);
 int dot(char **args);
-int	nb_arg(char **args);
+int nb_arg(char **args);
 
 #endif /* BUILTINS_H */
