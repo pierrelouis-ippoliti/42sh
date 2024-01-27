@@ -1,18 +1,3 @@
-#include <stdio.h>
-#include <sys/types.h>
-#include <sys/wait.h>
-#include <unistd.h>
-
-#include "../ast/ast.h"
-#include "../err/err.h"
-#include "../exec/exec.h"
-#include "../expand/expand.h"
-#include "../hmap/hmap.h"
-#include "../io_backend/io_backend.h"
-#include "../main/shell.h"
-#include "../parser/parser.h"
-#include "../pretty_printer/pretty_printer.h"
-#include "../vector/vector.h"
 #include "builtins.h"
 
 int _dot(char *file)
