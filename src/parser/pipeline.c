@@ -64,7 +64,7 @@ enum parser_status negation(struct lexer **lexer, struct ast_node **ast)
 
 enum parser_status pipeline(struct lexer **lexer, struct ast_node **ast)
 {
-    hlog("PASS PIPELINE", ERR_ERROR, NULL);
+    // hlog("PASS PIPELINE", ERR_ERROR, NULL);
     negation(lexer, ast);
     if ((*ast)->children_count == 0
         || ((*ast)->children_count > 0

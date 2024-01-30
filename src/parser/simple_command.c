@@ -59,7 +59,7 @@ enum parser_status simple_command_list(struct lexer **lexer,
 
 enum parser_status simple_command(struct lexer **lexer, struct ast_node **ast)
 {
-    hlog("PASS SIMPLE COMMAND", ERR_ERROR, NULL);
+    // hlog("PASS SIMPLE COMMAND", ERR_ERROR, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))
