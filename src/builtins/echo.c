@@ -41,9 +41,12 @@ size_t check_options(char **args, int *have_endline, int *interpretation)
 
 void print_interpreted(const char *str)
 {
-    for (size_t i = 0; i < strlen(str); i++)
+    if (!str)
+        return;
+    size_t size = strlen(str);
+    for (size_t i = 0; i < size; i++)
     {
-        if (str[i] == '\\' && i + 1 < strlen(str))
+        if (str[i] == '\\' && i + 1 < size)
         {
             i++;
             switch (str[i])

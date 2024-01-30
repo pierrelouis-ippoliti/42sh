@@ -84,12 +84,12 @@ int main(int argc, char **argv)
     else
         io_create(INPUT_STDIN, NULL);
 
+    lexer_init(g_42sh->io);
     struct token token = lexer_peek(g_42sh->lexer);
     int status = 0;
 
     while (token.type != TOKEN_EOI)
     {
-        lexer_init(g_42sh->io);
         g_42sh->ast = parse(g_42sh->lexer);
         if (!(g_42sh->ast))
         {
@@ -104,7 +104,6 @@ int main(int argc, char **argv)
         token = lexer_peek(g_42sh->lexer);
     }
     free_shell();
-
 
     /*lexer_init(g_42sh->io);
     g_42sh->ast = parse(g_42sh->lexer);
