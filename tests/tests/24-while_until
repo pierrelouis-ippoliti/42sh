@@ -1,0 +1,24 @@
+while false; do echo a; false; done
+while false; do echo a false; done
+while false; echo a; false;
+while false do echo a false done
+while false do echo a; false; done
+while false; do echo a; false done
+while false; do echo a false; done
+while false; echo a; false; done
+while false; do echo a; false;
+while ; do echo a; false; done
+while ; do; done
+while
+until true; do echo a; false; done
+until true; do echo a false; done
+until true; echo a; false;
+until true do echo a false done
+until true do echo a; false; done
+until true; do echo a; false done
+until true; do echo a false; done
+until true; echo a; false; done
+until true; do echo a; false;
+until ; do echo a; false; done
+until ; do; done
+until

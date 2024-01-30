@@ -1,0 +1,5 @@
+echo $A
+export A=bonjour
+echo $A
+unset A
+echo $A

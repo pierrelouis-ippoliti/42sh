@@ -39,3 +39,5 @@ echo $DONTEXIST Hola
 echo "$DONTEXIST"Makefile
 echo "$DONTEXIST""Makefile"
 echo "$DONTEXIST" "Makefile"
+ABC=hello
+4ABC=hello

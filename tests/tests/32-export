@@ -1,0 +1,32 @@
+export ""
+export ''
+export a b c
+export =
+export ==
+export $?
+export ?=2
+export bon=jour=salut ; echo $bon
+export C/C=a ; echo $C/C
+export a=& ; echo $a
+export a=$ ; echo $a
+export a=> ;  echo $a
+export a=< ; echo $a
+export a<=c ; echo $a
+export a$=c ; echo $a
+export 'a>=c' ; echo $a
+export a&=c ; echo $a
+export a1=c ; echo $a
+export a2=c ; echo $a
+export a3=c ; echo $a
+export a8=c ; echo $a
+export a&=c ; echo $a
+export a)=c ; echo $a
+export a(=c ; echo $a
+export a()=c ; echo $a
+export a{}=c ; echo $a
+export a[]=c ; echo $a
+export efdsafda ; echo efdsafda
+export a=b f  ; echo a
+export a=c; echo $a
+export HOLA="  bonjour  hey  "  ; echo $HOLA | cat -e
+#export HOLA="s -la" $> l"$HOLA"

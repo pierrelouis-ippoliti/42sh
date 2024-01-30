@@ -1,0 +1,29 @@
+cat Makefile.am | grep pr | head -n 5 | cd file_not_exist
+cd .. ; ls
+cd ../.. ; ls
+cd . ;ls
+cd ././. ;ls
+cd ../../. ;ls
+cd ../../.. ;ls
+cd / ; ls
+cd srcs ; ls
+cd tests ; ls
+cd fasfaf && ls
+cd tests && echo a
+cd tests && truc
+cd Makefile
+cd '/' ; ls
+cd '///' ; ls
+cd '//////////' ; ls
+cd /// ; ls
+cd tests/ && echo a
+cd tests/ && ls
+cd tests/ && machin
+cd a a b
+cd a b
+cd ; ls
+cd
+cd cd ; cd cd
+ls ; cd .. ; ls ; cd -; ls
+cd --
+cd - ; ls

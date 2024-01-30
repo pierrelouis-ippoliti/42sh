@@ -19,4 +19,8 @@ echo hola""bonjour
 ""e"'c'ho 'b'"o"nj"o"'u'r"
 echo "''h'o'la''"
 echo "'"h'o'la"'"
-echo echo | |
+cd .. | echo "hola"
+cd / | echo "hola"
+ifconfig | grep ":"
+ls -la | grep "."
+ls -la | grep "'.'"

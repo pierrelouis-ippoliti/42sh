@@ -122,6 +122,8 @@ void hmap_destroy(void)
 char *hstrdup(const char *str)
 {
     char *res = hmalloc(sizeof(char) * (strlen(str) + 1));
+    if (!res)
+        return (NULL);
     strcpy(res, str);
     return (res);
 }

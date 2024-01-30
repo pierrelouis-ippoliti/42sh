@@ -1,0 +1,20 @@
+unset OLDPWD; echo $OLDPWD
+echo $OLDPWD; unset OLDPWD; echo $OLDPWD
+unset fdsafdsafsd fdsafdsfa fasdfas
+unset a a a a a a a
+unset
+unset HO=
+unset HO/
+unset HO///
+unset HO??
+unset HO(
+unset HO)
+unset HO.
+unset HO;
+unset HO-
+unset HO_
+unset HO1
+unset HO9
+unset export
+unset echo
+export a=b ; echo $a; unset a; echo $a

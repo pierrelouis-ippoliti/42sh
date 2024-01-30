@@ -18,7 +18,7 @@ size_t check_options(char **args, int *have_endline, int *interpretation)
 
     i = 1;
     *have_endline = 1;
-    *interpretation = 1;
+    *interpretation = 0;
     while (args && args[i] && args[i][0] == '-')
     {
         j = 1;

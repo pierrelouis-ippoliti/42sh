@@ -1,0 +1,4 @@
+#  Lecture d'un fichier ligne par ligne
+while read -r line; do
+    echo "Ligne lue : $line"
+done < infiles/text
