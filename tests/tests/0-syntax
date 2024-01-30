@@ -50,8 +50,6 @@
 -
 --
 ~
-ABC=hello
-4ABC=hello
 hello
 hello are you
 Makefile

@@ -1,5 +1,5 @@
 ls >outfiles/a
-date >outfiles/a; ls >>outfiles>a
+date >outfiles/a; ls >>outfiles>outfiles/a
 cat <outfiles/Makefile.am >outfiles/a
 cat <outfiles/Makefile.am
 cat <outfiles/pasla

@@ -1,0 +1,56 @@
+true && echo a
+echo a && echo b
+true && false && echo a
+true && true && echo a
+false && false && echo a
+faise && false && false && false && echo a
+ls && grep ffdsafdjfdsafafd && echo a
+ls -l && grep a && echo a
+true && &&
+true && true &&
+&& &&
+ls -l | grep a && echo a
+true || echo a
+echo a || echo b
+true || false || echo a
+true || true || echo a
+false || false || echo a
+faise || false || false || false || echo a
+ls || grep ffdsafdjfdsafafd || echo a
+ls -l || grep a || echo a
+true || ||
+true || true ||
+|| ||
+ls -l | grep a || echo a
+false || true && echo a
+true || true && echo a
+false || false && echo a
+true || false && echo a
+false || false || true && echo a || true && false || echo b
+pwd && ls
+pwd || ls
+echo hola || echo bonjour
+echo hola && echo bonjour
+echo bonjour || echo hola
+echo bonjour && echo hola
+echo -n bonjour && echo -n hola
+pwd && ls && echo hola
+pwd || ls && echo hola
+pwd && ls || echo hola
+pwd || ls || echo hola
+ls || export ""
+export "" || ls
+ls && export ""
+export "" && ls
+ls || ;
+; || ls
+ls && ;
+; && ls
+ls || <
+ls && <
+cat | echo || ls
+cat | echo && ls
+ls || cat | echo
+ls && cat | echo
+echo hola || cat
+echo hola ||| cat

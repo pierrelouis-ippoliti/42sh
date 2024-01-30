@@ -1,0 +1,18 @@
+for day in Monday Tuesday Wednesday Thursday Friday; do; echo "Jour de la semaine : $day"; done
+for day in Monday Tuesday Wednesday Thursday Friday; do; ; done
+for day in Monday Tuesday Wednesday Thursday Friday; ; echo "Jour de la semaine : $day"; done
+for day in Monday Tuesday Wednesday Thursday Friday; echo "Jour de la semaine : $day"; done
+for day in Monday Tuesday Wednesday Thursday Friday; do; echo "Jour de la semaine : $day";
+for day in Monday Tuesday Wednesday Thursday Friday; do echo "Jour de la semaine : $day"; done
+for day in Monday Tuesday Wednesday Thursday Friday do; echo "Jour de la semaine : $day"; done
+for day in Monday Tuesday Wednesday Thursday Friday; do; echo "Jour de la semaine : $day" done
+for day Monday Tuesday Wednesday Thursday Friday; do; echo "Jour de la semaine : $day"; done
+for day ! Monday Tuesday Wednesday Thursday Friday; do; echo "Jour de la semaine : $day"; done
+for day inc Monday Tuesday Wednesday Thursday Friday; do; echo "Jour de la semaine : $day"; done
+for day 'in' Monday Tuesday Wednesday Thursday Friday; do; echo "Jour de la semaine : $day"; done
+for day Monday Tuesday Wednesday Thursday Friday; ; echo "Jour de la semaine : $day"; done
+for in; do; done
+for in; ; done
+for ; done
+for done
+for
