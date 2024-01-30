@@ -55,7 +55,7 @@ static struct lexer *handle_last(struct lexer *lexer)
 {
     char *token_content = NULL;
     token_content = hmalloc(sizeof(char) * (g_42sh->vector->size + 1));
-    strcpy(token_content, (char *)g_42sh->vector->data);
+    strncpy(token_content, (char *)g_42sh->vector->data, g_42sh->vector->size);
     *(token_content + g_42sh->vector->size) = '\0';
     lexer->curr_token.value = token_content;
     lexer->curr_token.type = categorize_token(token_content, lexer);
