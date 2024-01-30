@@ -1,7 +1,4 @@
 #include "builtins.h"
-#include <stdlib.h>
-#include <stdio.h>
-#include <errno.h>
 
 int unset_builtin(char **args)
 {

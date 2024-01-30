@@ -42,7 +42,7 @@ static struct lexer *handle_end_of_input(struct lexer *lexer)
 {
     char *token_content = NULL;
     size_t length = strlen("END_OF_INPUT");
-	token_content = hmalloc(sizeof(char) * (length + 1));
+    token_content = hmalloc(sizeof(char) * (length + 1));
     strcpy(token_content, "END_OF_INPUT");
     *(token_content + length) = '\0';
     lexer->curr_token.value = token_content;
@@ -145,7 +145,6 @@ struct lexer *token_recognition(struct lexer *lexer)
         return NULL;
 
     clean_current_token(lexer);
-
 
     struct lexer_s s = { io_peek(lexer->input), 0, 0, 0, 0, 0 };
 

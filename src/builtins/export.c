@@ -1,8 +1,4 @@
 #include "builtins.h"
-#include <stddef.h>
-#include <string.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 int valid_char(char c)
 {
@@ -21,7 +17,7 @@ int write_ret_export_error(char *var)
     return (0);
 }
 
-int	is_valid_id(char *var)
+int is_valid_id(char *var)
 {
     int i = 0;
     while (var[i])
@@ -68,7 +64,7 @@ int set_env(char *arg)
 {
     if (strchr(arg, '=') == NULL)
         return (set_empty(arg));
-    return(set_var_env(arg));
+    return (set_var_env(arg));
 }
 
 int export_builtin(char **args)

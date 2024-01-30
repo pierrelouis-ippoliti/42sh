@@ -17,10 +17,10 @@ size_t expand_dollar(char **value_bis, size_t incr)
     char *var_name = malloc(var_name_len + 1);
     strncpy(var_name, var_name_start, var_name_len);
     var_name[var_name_len] = '\0';
-	
+
     char *special_var = special_variable(var_name);
 
-	if (special_var != NULL)
+    if (special_var != NULL)
     {
         char *new_value = malloc(strlen(*value_bis) - strlen(var_name) - 1
                                  + strlen(special_var) + 1);
@@ -57,39 +57,38 @@ size_t expand_dollar(char **value_bis, size_t incr)
     return incr;
 }
 
+char *exclamation(void)
+{
+    char *special_var = malloc(20);
+    sprintf(special_var, "%d", g_42sh->last_exit_status);
+    return special_var;
+}
+
 char *special_variable(char *var_name)
 {
     if (strcmp(var_name, "@") == 0)
-    {
         return NULL;
-    }
     else if (strcmp(var_name, "*") == 0)
-    {
         return NULL;
-    }
     else if (strcmp(var_name, "?") == 0)
-    {
-		char *special_var = malloc(20);
-        sprintf(special_var, "%d", g_42sh->last_exit_status);
-        return special_var;
-    }
+        exclamation();
     else if (strcmp(var_name, "$") == 0)
     {
-		char *special_var = malloc(20);
+        char *special_var = malloc(20);
         sprintf(special_var, "%d", getpid());
         return special_var;
     }
     else if (isdigit(var_name[0]))
     {
-    	int val = atoi(var_name);
-    	if (val >= 1 && val <= g_42sh->arg_count)
-		{
-        	return strdup(g_42sh->arg[val - 1]);
-    	}
-	}
+        int val = atoi(var_name);
+        if (val >= 1 && val <= g_42sh->arg_count)
+        {
+            return strdup(g_42sh->arg[val - 1]);
+        }
+    }
     else if (strcmp(var_name, "#") == 0)
     {
-		char *special_var = malloc(20);
+        char *special_var = malloc(20);
         sprintf(special_var, "%d", g_42sh->arg_count);
         return special_var;
     }
@@ -101,22 +100,22 @@ char *special_variable(char *var_name)
     }
     else if (strcmp(var_name, "UID") == 0)
     {
-		char *special_var = malloc(20);
+        char *special_var = malloc(20);
         uid_t uid = getuid();
         sprintf(special_var, "%d", uid);
         return special_var;
     }
     else if (strcmp(var_name, "OLDPWD") == 0)
     {
-		return getenv("OLDPWD");
+        return getenv("OLDPWD");
     }
     else if (strcmp(var_name, "PWD") == 0)
     {
-		return getenv("PWD");
+        return getenv("PWD");
     }
     else if (strcmp(var_name, "IFS") == 0)
     {
-		return strdup(g_42sh->ifs);
+        return strdup(g_42sh->ifs);
     }
     return NULL;
 }
