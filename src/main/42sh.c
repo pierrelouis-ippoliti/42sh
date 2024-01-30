@@ -94,7 +94,7 @@ int main(int argc, char **argv)
         if (!(g_42sh->ast))
         {
             hlog("AST NULL", ERR_ERROR, NULL);
-            return 1;
+            return 2;
         }
         g_42sh->ast = expand(g_42sh->ast);
         if (g_42sh->prettyprinter)

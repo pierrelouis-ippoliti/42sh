@@ -12,7 +12,7 @@ struct token lexer_peek(struct lexer *lexer)
     if (g_42sh->vector->size)
     {
         char *value = hmalloc(sizeof(char) * (g_42sh->vector->size + 1));
-        strcpy(value, g_42sh->vector->data);
+        strncpy(value, g_42sh->vector->data, g_42sh->vector->size);
         *(value + g_42sh->vector->size) = '\0';
         token.value = value;
         if (g_42sh->ionumber == 0)

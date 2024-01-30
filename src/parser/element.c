@@ -2,6 +2,7 @@
 
 enum parser_status element(struct lexer **lexer, struct ast_node **ast)
 {
+    hlog("PASS ELEMENT", ERR_ERROR, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))
@@ -23,9 +24,6 @@ enum parser_status element(struct lexer **lexer, struct ast_node **ast)
         token = lexer_pop(*lexer);
     }
     else
-    {
-        hlog("error from end element %s", ERR_WARN, TOKENS[token.type]);
         return PARSER_UNEXPECTED_TOKEN;
-    }
     return status;
 }

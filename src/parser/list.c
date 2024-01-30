@@ -2,7 +2,7 @@
 
 enum parser_status list(struct lexer **lexer, struct ast_node **ast)
 {
-    hlog("PASS LIST", ERR_LOG, NULL);
+    hlog("PASS LIST", ERR_ERROR, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))
@@ -14,17 +14,15 @@ enum parser_status list(struct lexer **lexer, struct ast_node **ast)
 
     parser_status = and_or(lexer, ast);
     if (parser_status != PARSER_OK)
-    {
-        hlog("error from: %s", ERR_LOG, "first and_or");
         return parser_status;
-    }
     struct token token = lexer_peek(*lexer);
 
-    while (token.type == TOKEN_SEMI)
+    while ((token.type == TOKEN_SEMI) || (token.type == TOKEN_AND))
     {
         token = lexer_pop(*lexer);
         token = lexer_peek(*lexer);
-        if (token.type == TOKEN_WORD)
+        hlog("TOKEN VALUE: %s, %s", ERR_ERROR, TOKENS[token.type], token.value);
+        if (token.type == TOKEN_WORD && (strcmp(token.value, "if") && strcmp(token.value, "then") && strcmp(token.value, "else") && strcmp(token.value, "elif")))
         {
             if ((*ast)->type == NODE_PIPELINE || (*ast)->type == NODE_NEGATION)
             {
@@ -35,17 +33,11 @@ enum parser_status list(struct lexer **lexer, struct ast_node **ast)
 
             parser_status = and_or(lexer, ast);
             if (parser_status != PARSER_OK)
-            {
-                hlog("error from: %s", ERR_LOG, "second and_or");
                 return parser_status;
-            }
         }
         token = lexer_peek(*lexer);
     }
     if (token.type == TOKEN_ERROR)
-    {
-        hlog("error from: %s", ERR_LOG, "token_error");
         return PARSER_UNEXPECTED_TOKEN;
-    }
     return PARSER_OK;
 }

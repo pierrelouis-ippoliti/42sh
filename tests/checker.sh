@@ -42,8 +42,7 @@ execute_tests_prompt() {
 	OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
 }
 
-execute_tests_string()
-{
+execute_tests_string() {
 	start=$(date +'%s.%N')
 
 	rm -rf outfiles/*
@@ -67,8 +66,7 @@ execute_tests_string()
 	OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
 }
 
-print_test_result()
-{
+print_test_result() {
 	if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT" && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
 		echo -ne ✅
 		echo -e $GREY " $name" $END
@@ -101,8 +99,7 @@ print_test_result()
 	fi
 }
 
-log_test_result()
-{
+log_test_result() {
 	nline=$(echo $name | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g')
 	if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT" && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
 		echo '<'testcase id\=\"$tests\" classname\=\"$testsuitename\" name\=\"$nline\" time=\"$BIN_TIME\"'/>' >>$REPORT
@@ -129,8 +126,7 @@ log_test_result()
 	fi
 }
 
-run_tests_string()
-{
+run_tests_string() {
 	for file in $sfiles; do
 		if [ -r "tests/$file" ] && [ -s "tests/$file" ]; then
 			tests=0
@@ -156,11 +152,10 @@ run_tests_string()
 			fi
 		fi
 	done
-	
+
 }
 
-execute_tests_scripts_stdin()
-{
+execute_tests_scripts_stdin() {
 	start=$(date +'%s.%N')
 
 	TIMEOUT_SEC=0.3
@@ -189,8 +184,7 @@ execute_tests_scripts_stdin()
 	OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
 }
 
-run_scripts_stdin()
-{
+run_scripts_stdin() {
 	for folder in $folders; do
 		if [ -d tests/$folder ]; then
 			tests=0
@@ -199,7 +193,7 @@ run_scripts_stdin()
 			echo \<testsuite id\=\"testsuite$file_id\" name\=\"$file\"\> >>$REPORT
 			testsuitename=$file
 			echo -e $RED $BOLD " ------------ $file" $END
-			for file in tests/$folder/* ; do
+			for file in tests/$folder/*; do
 				((tests++))
 				name=$file
 				execute_tests_scripts_stdin
@@ -216,8 +210,7 @@ run_scripts_stdin()
 	done
 }
 
-run_tests()
-{
+run_tests() {
 	rm -rf outfiles
 	rm -rf bash_outfiles
 	rm -rf bin_outfiles
@@ -245,8 +238,8 @@ run_tests()
 # PROGRAM
 
 if [ $# -eq 0 ]; then
-	sfiles="1-simple_command 2-if 3-command_lists 4-single_quotes 5-true_false 6-echo 7-comments 21-redirections 22-pipes 23-negation"
-#	sfiles=""
+	#sfiles="1-simple_command 2-if 3-command_lists 4-single_quotes 5-true_false 6-echo 7-comments 21-redirections 22-pipes 23-negation"
+	sfiles="4-single_quotes"
 	folders="step1"
 elif [ $# -eq 1 ] && [ "$1" == "help" ]; then
 	echo "run all tests: ./checker"

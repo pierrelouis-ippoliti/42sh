@@ -6,6 +6,7 @@
 
 size_t expand_single_quotes(char **value, size_t incr)
 {
+    hlog("PASS EXPAND SINGLE QUOTES", ERR_ERROR, NULL);
     char *value_copy = *value;
     size_t sq_counter = 0;
     size_t length = strlen(value_copy);
@@ -32,6 +33,7 @@ size_t expand_single_quotes(char **value, size_t incr)
 
 void apply_single_quote(char **value, size_t incr)
 {
+    hlog("PASS APPLY SINGLE QUOTE", ERR_ERROR, NULL);
     char *value_copy = *value;
     incr--;
     while (*(value_copy + incr) != '\0')
