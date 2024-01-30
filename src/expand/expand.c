@@ -9,6 +9,8 @@ struct ast_node *expand(struct ast_node *ast)
 
         while (*(value_bis + incr) != '\0')
         {
+            if (*(value_bis + incr - 1) == '\'')
+                incr--;
             if (*(value_bis + incr) == '\'')
             {
                 if ((incr > 0) && (*(value_bis + incr - 1) == '\\'))
@@ -31,7 +33,6 @@ struct ast_node *expand(struct ast_node *ast)
                  	incr = expand_dollar(&value_bis, incr);
             }
             incr++;
-            hlog("CONTENT AFTER: %s", ERR_ERROR, )
         }
         ast->value = value_bis;
     }
