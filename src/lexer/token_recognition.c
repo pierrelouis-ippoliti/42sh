@@ -162,6 +162,17 @@ struct lexer *token_recognition(struct lexer *lexer)
             break;
         else if (s.current == '\\' || s.current == '\'' || s.current == '\"')
         {
+            /*if (s.current == '\\' && s.is_quoted)
+            {
+                int next = io_peek(lexer->input);
+                if (next == 't')
+                {
+                    s.current = '\t';
+                    io_pop(lexer->input);
+                }
+                else
+                    s.is_quoted = !s.is_quoted;
+            }*/
             s.is_quoted = !s.is_quoted;
             rule_four(lexer, &s.lp_o, &s.lp_w, &s.incr);
         }
