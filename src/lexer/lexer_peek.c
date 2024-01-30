@@ -6,7 +6,10 @@ struct token lexer_peek(struct lexer *lexer)
     if (!lexer)
         return token;
 
-    if (!lexer->input)
+    if (!(lexer->input))
+        return token;
+
+    if (!g_42sh->vector)
         return token;
 
     if (g_42sh->vector->size)
@@ -20,7 +23,8 @@ struct token lexer_peek(struct lexer *lexer)
         else
             token.type = TOKEN_IONUMBER;
         lexer->curr_token = token;
-        // hlog("LEXER PEEK: %s, %s", ERR_WARN, TOKENS[token.type], token.value);
+        // hlog("LEXER PEEK: %s, %s", ERR_WARN, TOKENS[token.type],
+        // token.value);
         return token;
     }
     else
@@ -29,10 +33,12 @@ struct token lexer_peek(struct lexer *lexer)
         if (!lexer)
             return token;
         token = lexer->curr_token;
-        // hlog("LEXER PEEK: %s, %s", ERR_WARN, TOKENS[token.type], token.value);
+        // hlog("LEXER PEEK: %s, %s", ERR_WARN, TOKENS[token.type],
+        // token.value);
         return token;
     }
 
-    // hlog("LEXER PEEK: %s, %s", ERR_WARN, TOKENS[lexer->curr_token.type], lexer->curr_token.value);
+    // hlog("LEXER PEEK: %s, %s", ERR_WARN, TOKENS[lexer->curr_token.type],
+    // lexer->curr_token.value);
     return lexer->curr_token;
 }

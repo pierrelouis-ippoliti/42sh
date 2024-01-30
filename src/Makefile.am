@@ -9,7 +9,7 @@ SUBDIRS = ast \
       builtins \
       expand \
       err \
-	  vector
+	vector
 
 bin_PROGRAMS = 42sh
 
@@ -17,7 +17,7 @@ bin_PROGRAMS = 42sh
 
 42sh_CPPFLAGS = -I%D%
 
-42sh_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic -fsanitize=address
+42sh_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic
 
 42sh_LDADD =  \
        ast/libast.a \
@@ -30,4 +30,4 @@ bin_PROGRAMS = 42sh
        builtins/libbuiltins.a \
        expand/libexpand.a \
        err/liberr.a \
-	   vector/libvector.a
+	 vector/libvector.a
