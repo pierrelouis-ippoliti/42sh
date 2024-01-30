@@ -14,29 +14,31 @@ enum parser_status _pipeline(struct lexer **lexer, struct ast_node **ast)
         return parser_status;
     struct token token = lexer_peek(*lexer);
 
-    while (token.type == TOKEN_OR)
+    if (token.type == TOKEN_OR)
     {
-        token = lexer_pop(*lexer);
-
         struct ast_node *ast_pipeline = ast_create(NODE_PIPELINE, NULL);
-
-        struct ast_node *ast_simple_command = ast_create(NODE_SIMPLE_COMMAND, NULL);
         ast_add_node(&ast_pipeline, *ast);
-        ast_add_node(&ast_pipeline, ast_simple_command);
+        *ast = ast_pipeline;
 
-        token = lexer_peek(*lexer);
-
-        while (token.type == TOKEN_NEWLINE)
+        while (token.type == TOKEN_OR)
         {
             token = lexer_pop(*lexer);
             token = lexer_peek(*lexer);
+
+            while (token.type == TOKEN_NEWLINE)
+            {
+                token = lexer_pop(*lexer);
+                token = lexer_peek(*lexer);
+            }
+
+            struct ast_node *ast_simple_command = ast_create(NODE_SIMPLE_COMMAND, NULL);
+            parser_status = command(lexer, &ast_simple_command);
+            if (parser_status != PARSER_OK)
+                return parser_status;
+            ast_add_node(ast, ast_simple_command);
+
+            token = lexer_peek(*lexer);
         }
-
-        parser_status = command(lexer, &ast_simple_command);
-        if (parser_status != PARSER_OK)
-            return parser_status;
-
-        token = lexer_peek(*lexer);
     }
 
     return PARSER_OK;
@@ -64,7 +66,7 @@ enum parser_status negation(struct lexer **lexer, struct ast_node **ast)
 
 enum parser_status pipeline(struct lexer **lexer, struct ast_node **ast)
 {
-    // hlog("PASS PIPELINE", ERR_ERROR, NULL);
+    hlog("PASS PIPELINE", ERR_ERROR, NULL);
     negation(lexer, ast);
     if ((*ast)->children_count == 0
         || ((*ast)->children_count > 0
