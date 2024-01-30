@@ -83,20 +83,40 @@ int main(int argc, char **argv)
     }
     else
         io_create(INPUT_STDIN, NULL);
-    hlog("Reading input from %s", ERR_LOG, INPUT_SOURCES[g_42sh->io->source]);
-    lexer_init(g_42sh->io);
+
+    struct token token = lexer_peek(g_42sh->lexer);
+    int status = 0;
+
+    while (token.type != TOKEN_EOI)
+    {
+        lexer_init(g_42sh->io);
+        g_42sh->ast = parse(g_42sh->lexer);
+        if (!(g_42sh->ast))
+        {
+            hlog("AST NULL", ERR_ERROR, NULL);
+            return 2;
+        }
+        g_42sh->ast = expand(g_42sh->ast);
+        if (g_42sh->prettyprinter)
+            pretty_print(g_42sh->ast);
+        status = exec(g_42sh->ast);
+        token = lexer_pop(g_42sh->lexer);
+        token = lexer_peek(g_42sh->lexer);
+    }
+    free_shell();
+
+
+    /*lexer_init(g_42sh->io);
     g_42sh->ast = parse(g_42sh->lexer);
     if (!(g_42sh->ast))
     {
         hlog("AST NULL", ERR_ERROR, NULL);
         return 1;
     }
-    hlog("Parsing finished", ERR_LOG, NULL);
     g_42sh->ast = expand(g_42sh->ast);
-    hlog("Expanding finished", ERR_LOG, NULL);
     if (g_42sh->prettyprinter)
         pretty_print(g_42sh->ast);
     int status = exec(g_42sh->ast);
-    free_shell();
+    free_shell();*/
     return status;
 }
