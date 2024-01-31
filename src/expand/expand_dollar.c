@@ -22,15 +22,15 @@ size_t expand_dollar(char **value_bis, size_t incr)
 
     if (special_var != NULL)
     {
-        char *new_value = malloc(strlen(*value_bis) - strlen(var_name) - 1
-                                 + strlen(special_var) + 1);
+        char *new_value = hmalloc(strlen(*value_bis) - strlen(var_name) - 1
+                                  + strlen(special_var) + 1);
         strncpy(new_value, *value_bis, incr);
         strcpy(new_value + incr, special_var);
         strcpy(new_value + incr + strlen(special_var),
                *value_bis + incr + strlen(var_name) + 1);
         *value_bis = new_value;
         incr += strlen(special_var) - strlen(var_name) - 1;
-        free(special_var);
+        hfree(special_var);
     }
     else
     {
@@ -39,8 +39,8 @@ size_t expand_dollar(char **value_bis, size_t incr)
         {
             if (strcmp(val->name, var_name) == 0)
             {
-                char *new_value = malloc(strlen(*value_bis) - strlen(var_name)
-                                         - 1 + strlen(val->value) + 1);
+                char *new_value = hmalloc(strlen(*value_bis) - strlen(var_name)
+                                          - 1 + strlen(val->value) + 1);
                 strncpy(new_value, *value_bis, incr);
                 strcpy(new_value + incr, val->value);
                 strcpy(new_value + incr + strlen(val->value),
@@ -53,13 +53,13 @@ size_t expand_dollar(char **value_bis, size_t incr)
         }
     }
 
-    free(var_name);
+    hfree(var_name);
     return incr;
 }
 
 char *exclamation(void)
 {
-    char *special_var = malloc(20);
+    char *special_var = hmalloc(20);
     sprintf(special_var, "%d", g_42sh->last_exit_status);
     return special_var;
 }
@@ -74,7 +74,7 @@ char *special_variable(char *var_name)
         exclamation();
     else if (strcmp(var_name, "$") == 0)
     {
-        char *special_var = malloc(20);
+        char *special_var = hmalloc(20);
         sprintf(special_var, "%d", getpid());
         return special_var;
     }
@@ -88,19 +88,19 @@ char *special_variable(char *var_name)
     }
     else if (strcmp(var_name, "#") == 0)
     {
-        char *special_var = malloc(20);
+        char *special_var = hmalloc(20);
         sprintf(special_var, "%d", g_42sh->arg_count);
         return special_var;
     }
     else if (strcmp(var_name, "RANDOM") == 0)
     {
-        char *special_var = malloc(20);
+        char *special_var = hmalloc(20);
         sprintf(special_var, "%d", rand() % 32768);
         return special_var;
     }
     else if (strcmp(var_name, "UID") == 0)
     {
-        char *special_var = malloc(20);
+        char *special_var = hmalloc(20);
         uid_t uid = getuid();
         sprintf(special_var, "%d", uid);
         return special_var;

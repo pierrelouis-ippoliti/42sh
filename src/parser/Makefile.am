@@ -14,6 +14,7 @@ libparser_a_SOURCES =  \
   rule_while.c \
   rule_until.c \
   rule_for.c \
+  funcdec.c \
   shell_command.c \
   pipeline.c \
   redirection.c \
