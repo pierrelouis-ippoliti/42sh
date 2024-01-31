@@ -6,6 +6,6 @@ libiobackend_a_SOURCES =  \
 
 libiobackend_a_CPPFLAGS = -I$(top_srcdir)/src
 
-libiobackend_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic
+libiobackend_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic -g -fsanitize=address
 
 noinst_LIBRARIES = libiobackend.a

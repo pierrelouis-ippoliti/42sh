@@ -10,6 +10,6 @@ liblexer_a_SOURCES =  \
 
 liblexer_a_CPPFLAGS = -I$(top_srcdir)/src
 
-liblexer_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic
+liblexer_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic -g -fsanitize=address
 
 noinst_LIBRARIES = liblexer.a
