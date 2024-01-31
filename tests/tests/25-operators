@@ -3,7 +3,7 @@ echo a && echo b
 true && false && echo a
 true && true && echo a
 false && false && echo a
-faise && false && false && false && echo a
+false && false && false && false && echo a
 ls && grep ffdsafdjfdsafafd && echo a
 ls -l && grep a && echo a
 true && &&
