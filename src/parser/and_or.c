@@ -2,7 +2,7 @@
 
 enum parser_status and_or(struct lexer **lexer, struct ast_node **ast)
 {
-    hlog("PASS AND_OR", ERR_ERROR, NULL);
+    hlog("PASS AND_OR", ERR_LOG, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))
@@ -17,7 +17,7 @@ enum parser_status and_or(struct lexer **lexer, struct ast_node **ast)
     while (parser_status == PARSER_OK
            && (token.type == TOKEN_OR_IF || token.type == TOKEN_AND_IF))
     {
-        hlog("PASS HERE", ERR_ERROR, NULL);
+        hlog("PASS HERE", ERR_LOG, NULL);
         short *i = hmalloc(sizeof(short));
         if (token.type == TOKEN_OR_IF)
             *i = 1;

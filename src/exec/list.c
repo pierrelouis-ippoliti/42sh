@@ -2,12 +2,12 @@
 
 int exec_list(struct ast_node *ast)
 {
-    hlog("PASS EXEC LIST", ERR_ERROR, NULL);
+    hlog("PASS EXEC LIST", ERR_LOG, NULL);
     int ret = 1;
     for (size_t i = 0; i < ast->children_count; i++)
     {
         if (ast->children[i]->type == NODE_SIMPLE_COMMAND)
-            hlog("IS A SIMPLE_COMMAND", ERR_ERROR, NULL);
+            hlog("IS A SIMPLE_COMMAND", ERR_LOG, NULL);
         if (ast->children[i] == 0)
             return ret;
         else if (ast->children[i]->type == NODE_SIMPLE_COMMAND)

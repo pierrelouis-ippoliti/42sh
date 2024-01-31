@@ -65,7 +65,6 @@ enum parser_status simple_command(struct lexer **lexer, struct ast_node **ast)
     if (!(*ast))
         return PARSER_AST_NULL;
 
-
     if ((*ast)->type == NODE_COMMAND)
     {
         (*ast)->type = NODE_SIMPLE_COMMAND;
