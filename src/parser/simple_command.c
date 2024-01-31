@@ -26,7 +26,8 @@ static enum parser_status __simple_command(struct lexer **lexer,
             return PARSER_OK;
         return PARSER_UNEXPECTED_TOKEN;
     }
-    token = lexer_pop(*lexer);
+    if (!first_word)
+        token = lexer_pop(*lexer);
     struct ast_node *ast_word = ast_create(NODE_WORD, token.value);
     ast_add_node(ast, ast_word);
     token = lexer_peek(*lexer);
