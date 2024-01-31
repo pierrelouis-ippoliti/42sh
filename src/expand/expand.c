@@ -9,7 +9,7 @@ struct ast_node *expand(struct ast_node *ast)
 
         while (*(value_bis + incr) != '\0')
         {
-            if (*(value_bis + incr - 1) == '\'')
+            if ((incr > 0) && (*(value_bis + incr - 1) == '\''))
                 incr--;
             if (*(value_bis + incr) == '\'')
             {

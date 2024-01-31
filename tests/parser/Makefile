@@ -1,5 +1,5 @@
 CC ?= gcc
-CFLAGS = -std=c99 -Wall -Wextra -Wvla -Werror -pedantic -g
+CFLAGS = -std=c99 -Wall -Wextra -Wvla -Werror -pedantic -fsanitize=address -g
 
 PREFIX = ../../src/parser
 BIN = test
