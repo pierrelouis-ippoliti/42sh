@@ -27,6 +27,6 @@ int exec(struct ast_node *ast)
     else if (ast->type == NODE_AND_OR)
         return (exec_and_or(ast));
     else
-        hlog("Cant handle other node type for the moment\n", 2, NULL);
+        hlog("Cant handle other node type for the moment: %d\n", 2, ast->type);
     return (2);
 }

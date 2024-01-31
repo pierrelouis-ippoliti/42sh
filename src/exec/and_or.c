@@ -19,9 +19,9 @@
     return ret;
 }*/
 
+// QUAND C'EST ZERO C'EST BON
 int exec_and_or(struct ast_node *ast)
 {
-    hlog("PASS IN EXEC AND OR", ERR_ERROR, NULL);
     if (ast->type != NODE_AND_OR)
         return 0;
 
@@ -32,19 +32,23 @@ int exec_and_or(struct ast_node *ast)
     {
         if (ast->children[incr]->type == NODE_AND_IF)
             operation_type = 1;
-        else if (ast->children[incr]->type == NODE_AND_OR)
+        else if (ast->children[incr]->type == NODE_OR_IF)
             operation_type = 2;
         else
         {
+            hlog("PASS HERE", ERR_ERROR, NULL);
             if (operation_type == 0)
                 last_return_code = exec(ast->children[incr]);
             else if (operation_type == 1 && !last_return_code)
                 last_return_code = exec(ast->children[incr]);
             else if (operation_type == 2 && last_return_code > 0)
                 last_return_code = exec(ast->children[incr]);
+            else if (operation_type == 2 && !last_return_code)
+                return 0;
             else
                 return 1;
         }
+        hlog("LAST RETURN CODE: %d", ERR_ERROR, last_return_code);
         incr++;
     }
     return last_return_code;
