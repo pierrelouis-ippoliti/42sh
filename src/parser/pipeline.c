@@ -66,11 +66,11 @@ enum parser_status negation(struct lexer **lexer, struct ast_node **ast)
 
 enum parser_status pipeline(struct lexer **lexer, struct ast_node **ast)
 {
-//    hlog("PASS PIPELINE", ERR_LOG, NULL);
+    //    hlog("PASS PIPELINE", ERR_LOG, NULL);
     negation(lexer, ast);
     if ((*ast)->type != NODE_NEGATION)
     {
-//        pretty_print(*ast);
+        //        pretty_print(*ast);
         enum parser_status parser_status = PARSER_OK;
         parser_status = _pipeline(lexer, ast);
         if (parser_status != PARSER_OK)

@@ -2,7 +2,7 @@
 
 struct ast_node *input(struct lexer **lexer, struct ast_node **ast)
 {
-//    hlog("PASS INPUT", ERR_LOG, NULL);
+    //    hlog("PASS INPUT", ERR_LOG, NULL);
     if (!lexer || !(*lexer))
         return parser_exit(PARSER_LEXER_NULL, ast, "line !lexer");
     if (!(*ast))
