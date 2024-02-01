@@ -7,7 +7,7 @@ build-job:
   image: ubuntu:bionic
   stage: build
   script: apt update && apt upgrade -y;
-    apt install -y autoconf automake make gcc g++;
+    apt install -y autoconf automake make gcc g++ libasan;
     autoreconf --install;
     CFLAGS="-fsanitize=address -g" ./configure;
     make
@@ -22,7 +22,7 @@ clang-format:
   before_script:
     - apt-get update && apt-get install -y clang-format-6.0 git-core
   script:
-    - echo `which clang-format-6.0`
+    - echo `which clang-format-6.0`non
     - ln -s `which clang-format-6.0` /usr/bin/clang-format
     - export CLANG_FORMAT_DIRS="src/ tests/"
     - linter_errors=$(git-clang-format-6.0 -q --diff --style file --extensions c,cc,cpp,cxx,h  $CLANG_FORMAT_DIRS| grep -v --color=never "no modified files to format" || true)
