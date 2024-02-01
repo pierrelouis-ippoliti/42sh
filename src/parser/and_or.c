@@ -12,7 +12,7 @@ enum parser_status and_or(struct lexer **lexer, struct ast_node **ast)
     if (parser_status != PARSER_OK)
         return parser_status;
     struct token token = lexer_peek(*lexer);
-    if (parser_status == PARSER_OK 
+    if (parser_status == PARSER_OK
         && (token.type == TOKEN_OR_IF || token.type == TOKEN_AND_IF))
     {
         struct ast_node *ast_and_or = ast_create(NODE_AND_OR, NULL);
@@ -21,7 +21,7 @@ enum parser_status and_or(struct lexer **lexer, struct ast_node **ast)
         *ast = ast_and_or;
 
         while (parser_status == PARSER_OK
-           && (token.type == TOKEN_OR_IF || token.type == TOKEN_AND_IF))
+               && (token.type == TOKEN_OR_IF || token.type == TOKEN_AND_IF))
         {
             token = lexer_pop(*lexer);
 
@@ -56,4 +56,3 @@ enum parser_status and_or(struct lexer **lexer, struct ast_node **ast)
     }
     return parser_status;
 }
-

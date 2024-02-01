@@ -17,9 +17,15 @@ static int can_form_operator(char last, char current, int *operators_counter)
     {
         if (*operators_counter >= 2)
             return 0;
-        else if ((last == '&' && current == '&') || (last == '|' && current == '|') || (last == ';' && current == ';')
-                 || (last == '<' && current == '<') || (last == '>' && current == '>') || (last == '<' && current == '>')
-                 || (last == '<' && current == '&') || (last == '>' && current == '&') || (last == '<' && current == '-')
+        else if ((last == '&' && current == '&')
+                 || (last == '|' && current == '|')
+                 || (last == ';' && current == ';')
+                 || (last == '<' && current == '<')
+                 || (last == '>' && current == '>')
+                 || (last == '<' && current == '>')
+                 || (last == '<' && current == '&')
+                 || (last == '>' && current == '&')
+                 || (last == '<' && current == '-')
                  || (last == '>' && current == '|'))
         {
             (*operators_counter)++;
@@ -149,9 +155,11 @@ struct lexer *token_recognition(struct lexer *lexer)
     {
         if (s.current == EOF)
             break;
-        else if (s.lp_o && !s.is_quoted && can_form_operator(s.last, s.current, &operators_counter))
+        else if (s.lp_o && !s.is_quoted
+                 && can_form_operator(s.last, s.current, &operators_counter))
             rule_two(lexer, &s.lp_o, &s.lp_w, &s.incr);
-        else if (s.lp_o && !can_form_operator(s.last, s.current, &operators_counter))
+        else if (s.lp_o
+                 && !can_form_operator(s.last, s.current, &operators_counter))
             break;
         else if (s.current == '\\' || s.current == '\'' || s.current == '\"')
         {
@@ -168,7 +176,8 @@ struct lexer *token_recognition(struct lexer *lexer)
                 s.is_quoted = !s.is_quoted;
             rule_four(lexer, &s.lp_o, &s.lp_w, &s.incr);
         }
-        else if (!s.is_quoted && can_form_operator(0, s.current, &operators_counter))
+        else if (!s.is_quoted
+                 && can_form_operator(0, s.current, &operators_counter))
         {
             s.lp_o = 1;
             s.lp_w = 0;
