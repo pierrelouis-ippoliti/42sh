@@ -30,14 +30,14 @@ size_t expand_dollar(char **value_bis, size_t incr)
                *value_bis + incr + strlen(var_name) + 1);
         *value_bis = new_value;
         incr += strlen(special_var) - strlen(var_name) - 1;
-        free(special_var);
+        // free(special_var);
     }
     else
     {
         struct assignment *val = g_42sh->assignment;
         while (val != NULL)
         {
-            if (strcmp(val->name, var_name) == 0)
+            if (!strcmp(val->name, var_name))
             {
                 char *new_value = malloc(strlen(*value_bis) - strlen(var_name)
                                          - 1 + strlen(val->value) + 1);
