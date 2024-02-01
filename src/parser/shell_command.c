@@ -2,7 +2,7 @@
 
 enum parser_status shell_command(struct lexer **lexer, struct ast_node **ast)
 {
-    hlog("PASS SHELL_COMMAND", ERR_LOG, NULL);
+//    hlog("PASS SHELL_COMMAND", ERR_LOG, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))

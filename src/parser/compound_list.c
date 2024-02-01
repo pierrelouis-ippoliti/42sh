@@ -39,7 +39,7 @@ int is_reserved_word(const char *value)
 
 enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast)
 {
-    hlog("PASS COMPOUND LIST", ERR_LOG, NULL);
+//    hlog("PASS COMPOUND LIST", ERR_LOG, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))
