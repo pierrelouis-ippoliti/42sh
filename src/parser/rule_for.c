@@ -20,7 +20,8 @@ enum parser_status rule_for(struct lexer **lexer, struct ast_node **ast)
     struct ast_node *ast_for = ast_create(NODE_FOR, NULL);
     ast_add_node(ast, ast_for);
 
-    struct ast_node *ast_compound_list_first = ast_create(NODE_COMPOUND_LIST, NULL);
+    struct ast_node *ast_compound_list_first =
+        ast_create(NODE_COMPOUND_LIST, NULL);
     parser_status = compound_list(lexer, &ast_compound_list_first);
     if (parser_status != PARSER_OK)
     {
@@ -65,7 +66,8 @@ enum parser_status rule_for(struct lexer **lexer, struct ast_node **ast)
     struct ast_node *ast_do = ast_create(NODE_DO, NULL);
     ast_add_node(ast, ast_do);
 
-    struct ast_node *ast_compound_list_second = ast_create(NODE_COMPOUND_LIST, NULL);
+    struct ast_node *ast_compound_list_second =
+        ast_create(NODE_COMPOUND_LIST, NULL);
     parser_status = compound_list(lexer, &ast_compound_list_second);
     if (parser_status != PARSER_OK)
     {

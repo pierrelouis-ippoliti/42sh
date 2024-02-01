@@ -88,34 +88,34 @@ _Pour plus d'informations, voir la [Documentation]()_
 
 ## Roadmap
 
-- [ ] STEP 1
+- [x] STEP 1
     - [x] [Simple Commands](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/1)
     - [x] Testsuite
     - [x] Gitlab CI
-    - [ ] [Single Quotes](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/4)
+    - [x] [Single Quotes](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/4)
     - [x] [Commandes IF](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/2)
-    - [ ] [Compound Lists](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/3)
-    - [ ] Command Lists
+    - [x] [Compound Lists](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/3)
+    - [x] Command Lists
     - [x] [Builtin true/false](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/5)
     - [x] [Builtin echo](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/6)
-    - [ ] [Commentaires](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/7)
-- [ ] STEP 2
-    - [ ] Redirections
-    - [ ] Pipelines
-    - [ ] Negation
-    - [ ] While/until
-    - [ ] Operators
-    - [ ] Double quotes
-    - [ ] Variables
-    - [ ] For
-- [ ] STEP 3
-    - [ ] Builtin exit
-    - [ ] Builtin cd
-    - [ ] Builtin export
+    - [x] [Commentaires](https://gitlab.cri.epita.fr/louis.romain/42sh/-/issues/7)
+- [x] STEP 2
+    - [x] Redirections
+    - [x] Pipelines
+    - [x] Negation
+    - [x] While/until
+    - [x] Operators
+    - [x] Double quotes
+    - [x] Variables
+    - [x] For
+- [x] STEP 3
+    - [x] Builtin exit
+    - [x] Builtin cd
+    - [x] Builtin export
     - [ ] Builtin continue/break
-    - [ ] Builtin dot
-    - [ ] Builtin unset
-    - [ ] Command Blocks
+    - [x] Builtin dot
+    - [x] Builtin unset
+    - [x] Command Blocks
     - [ ] Functions
     - [ ] Command substitution
     - [ ] Subshells

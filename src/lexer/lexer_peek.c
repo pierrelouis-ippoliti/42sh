@@ -7,7 +7,7 @@ struct token lexer_peek(struct lexer *lexer)
         return token;
 
     if (!(lexer->input))
-         return token;
+        return token;
 
     if (!g_42sh->vector)
         return token;

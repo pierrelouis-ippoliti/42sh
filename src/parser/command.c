@@ -49,13 +49,13 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
 
             struct assignment *new_assignment =
                 hmalloc(sizeof(struct assignment));
-            
-			new_assignment->name = name;
+
+            new_assignment->name = name;
             new_assignment->value = value;
-           	new_assignment->next = g_42sh->assignment;
+            new_assignment->next = g_42sh->assignment;
             g_42sh->assignment = new_assignment;
-            
-			lexer_pop(*lexer);
+
+            lexer_pop(*lexer);
             token = lexer_peek(*lexer);
 
             return PARSER_OK;

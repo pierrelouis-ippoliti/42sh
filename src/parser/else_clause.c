@@ -16,7 +16,8 @@ enum parser_status else_clause(struct lexer **lexer, struct ast_node **ast)
         struct ast_node *ast_else = ast_create(NODE_ELSE, NULL);
         ast_add_node(ast, ast_else);
 
-        struct ast_node *ast_compound_list = ast_create(NODE_COMPOUND_LIST, NULL);
+        struct ast_node *ast_compound_list =
+            ast_create(NODE_COMPOUND_LIST, NULL);
         parser_status = compound_list(lexer, &ast_compound_list);
         if (parser_status != PARSER_OK)
             return parser_status;
@@ -30,7 +31,8 @@ enum parser_status else_clause(struct lexer **lexer, struct ast_node **ast)
         struct ast_node *ast_elif = ast_create(NODE_ELIF, NULL);
         ast_add_node(ast, ast_elif);
 
-        struct ast_node *ast_compound_list_first = ast_create(NODE_COMPOUND_LIST, NULL);
+        struct ast_node *ast_compound_list_first =
+            ast_create(NODE_COMPOUND_LIST, NULL);
         parser_status = compound_list(lexer, &ast_compound_list_first);
         if (parser_status != PARSER_OK)
             return parser_status;
@@ -44,7 +46,8 @@ enum parser_status else_clause(struct lexer **lexer, struct ast_node **ast)
         struct ast_node *ast_then = ast_create(NODE_THEN, NULL);
         ast_add_node(ast, ast_then);
 
-        struct ast_node *ast_compound_list_second = ast_create(NODE_COMPOUND_LIST, NULL);
+        struct ast_node *ast_compound_list_second =
+            ast_create(NODE_COMPOUND_LIST, NULL);
         parser_status = compound_list(lexer, &ast_compound_list_second);
         if (parser_status != PARSER_OK)
             return parser_status;
