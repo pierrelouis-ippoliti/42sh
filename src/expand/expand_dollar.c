@@ -5,6 +5,27 @@
 #include "../parser/parser.h"
 #include "expand.h"
 
+static void inside_exp_two(char **var_name_end)
+{
+    while (isalnum(**var_name_end) || **var_name_end == '_')
+    {
+        (*var_name_end)++;
+    }
+}
+
+static void inside_exp_three(char **value_bis, size_t *incr, char *special_var,
+                             char *var_name)
+{
+    char *new_value = hmalloc(strlen(*value_bis) - strlen(var_name) - 1
+                              + strlen(special_var) + 1);
+    strncpy(new_value, *value_bis, *incr);
+    strcpy(new_value + *incr, special_var);
+    strcpy(new_value + *incr + strlen(special_var),
+           *value_bis + *incr + strlen(var_name) + 1);
+    *value_bis = new_value;
+    *incr += strlen(special_var) - strlen(var_name) - 1;
+}
+
 size_t expand_dollar(char **value_bis, size_t incr)
 {
     char *var_name_start = *value_bis + incr + 1;
@@ -15,10 +36,7 @@ size_t expand_dollar(char **value_bis, size_t incr)
     }
 
     char *var_name_end = var_name_start;
-    while (isalnum(*var_name_end) || *var_name_end == '_')
-    {
-        var_name_end++;
-    }
+    inside_exp_two(&var_name_end);
 
     size_t var_name_len = var_name_end - var_name_start;
     char *var_name = malloc(var_name_len + 1);
@@ -28,17 +46,7 @@ size_t expand_dollar(char **value_bis, size_t incr)
     char *special_var = special_variable(var_name);
 
     if (special_var != NULL)
-    {
-        char *new_value = hmalloc(strlen(*value_bis) - strlen(var_name) - 1
-                                  + strlen(special_var) + 1);
-        strncpy(new_value, *value_bis, incr);
-        strcpy(new_value + incr, special_var);
-        strcpy(new_value + incr + strlen(special_var),
-               *value_bis + incr + strlen(var_name) + 1);
-        *value_bis = new_value;
-        incr += strlen(special_var) - strlen(var_name) - 1;
-        // free(special_var);
-    }
+        inside_exp_three(value_bis, &incr, special_var, var_name);
     else
     {
         struct assignment *val = g_42sh->assignment;
