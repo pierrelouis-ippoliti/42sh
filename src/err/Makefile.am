@@ -6,6 +6,6 @@ liberr_a_SOURCES =  \
 
 liberr_a_CPPFLAGS = -I$(top_srcdir)/src
 
-liberr_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic -fsanitize=address -g
+liberr_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic
 
 noinst_LIBRARIES = liberr.a

@@ -17,6 +17,6 @@ libexec_a_SOURCES =  \
 
 libexec_a_CPPFLAGS = -I$(top_srcdir)/src
 
-libexec_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic -fsanitize=address -g
+libexec_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic
 
 noinst_LIBRARIES = libexec.a
