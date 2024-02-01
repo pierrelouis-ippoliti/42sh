@@ -37,6 +37,36 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
         }
         return parser_status;
     }
+
+    else if (token.type == TOKEN_WORD)
+    {
+        char *name = strtok(token.value, "=");
+        char *value = strtok(NULL, "=");
+        if (value)
+        {
+            name = strdup(name);
+            value = strdup(value);
+
+            struct assignment *new_assignment =
+                hmalloc(sizeof(struct assignment));
+            
+			new_assignment->name = name;
+            new_assignment->value = value;
+           	new_assignment->next = g_42sh->assignment;
+            g_42sh->assignment = new_assignment;
+            
+			lexer_pop(*lexer);
+            token = lexer_peek(*lexer);
+
+            return PARSER_OK;
+        }
+        else
+        {
+            parser_status = simple_command(lexer, ast);
+            return parser_status;
+        }
+    }
+
     else
     {
         parser_status = simple_command(lexer, ast);
