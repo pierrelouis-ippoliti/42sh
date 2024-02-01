@@ -9,7 +9,7 @@ build-job:
   script: apt update && apt upgrade -y;
     apt install -y autoconf automake make gcc g++;
     autoreconf --install;
-    CFLAGS="-fsanitze=address" ./configure;
+    CFLAGS="-fsanitze=address -g" ./configure;
     make
   artifacts:
     when: always
