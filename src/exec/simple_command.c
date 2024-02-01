@@ -115,7 +115,7 @@ int exec_simple_command(struct ast_node *ast)
     {
         status[c] = init_redir(red[c]);
         if (status[c] == 0)
-            hlog("Error with redirect", ERR_LOG, NULL);
+            hlog("Error with redirect", ERR_ERROR, NULL);
         c++;
     }
     if (is_builtin(ast->children[0]->value))
@@ -125,7 +125,9 @@ int exec_simple_command(struct ast_node *ast)
     for (size_t i = c; i > 0; i--)
     {
         if (status[c])
+        {
             clear_redir(red[c]);
+        }
     }
     hfree(red);
     hfree(status);
