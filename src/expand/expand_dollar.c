@@ -7,6 +7,11 @@
 size_t expand_dollar(char **value_bis, size_t incr)
 {
     char *var_name_start = *value_bis + incr + 1;
+    if (!isalnum(*var_name_start) && *var_name_start != '_' && *var_name_start != '\'' && *var_name_start != '\"')
+    {
+        return incr;
+    }
+
     char *var_name_end = var_name_start;
     while (isalnum(*var_name_end) || *var_name_end == '_')
     {

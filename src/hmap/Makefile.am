@@ -6,6 +6,6 @@ libhmap_a_SOURCES =  \
 
 libhmap_a_CPPFLAGS = -I$(top_srcdir)/src
 
-libhmap_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic -g -fsanitize=address
+libhmap_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic
 
 noinst_LIBRARIES = libhmap.a

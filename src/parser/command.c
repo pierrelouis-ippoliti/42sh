@@ -62,7 +62,7 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
         }
         else
         {
-            parser_status = simple_command(lexer, ast);
+            parser_status = simple_command(lexer, ast, NULL);
             return parser_status;
         }
     }
