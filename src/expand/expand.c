@@ -7,7 +7,7 @@ struct ast_node *expand(struct ast_node *ast)
         char *value_bis = ast->value;
         size_t incr = 0;
 
-        while (*(value_bis + incr) != '\0')
+        while (incr < strlen(value_bis) && *(value_bis + incr) != '\0')
         {
             if ((incr > 0) && (*(value_bis + incr - 1) == '\''))
                 incr--;

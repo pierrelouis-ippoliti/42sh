@@ -31,10 +31,16 @@ int is_builtin(char *cmd)
                            "export", "unset", ".",    NULL };
 
     if (cmd == NULL)
+	{
+		return (0);
         hlog("Error cmd is NULL", 2, NULL);
+	}
 
     for (int i = 0; bcmd[i]; i++)
         if (strcmp(cmd, bcmd[i]) == 0)
+		{
+			//printf("cmd vaut %s", cmd);
             return (1);
+		}
     return (0);
 }

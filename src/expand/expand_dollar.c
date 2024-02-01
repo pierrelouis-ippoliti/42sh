@@ -2,12 +2,14 @@
 #include <string.h>
 
 #include "../err/err.h"
+#include "../parser/parser.h"
 #include "expand.h"
 
 size_t expand_dollar(char **value_bis, size_t incr)
 {
     char *var_name_start = *value_bis + incr + 1;
-    if (!isalnum(*var_name_start) && *var_name_start != '_' && *var_name_start != '\'' && *var_name_start != '\"')
+    if (!isalnum(*var_name_start) && *var_name_start != '_'
+        && *var_name_start != '\'' && *var_name_start != '\"')
     {
         return incr;
     }
@@ -42,7 +44,8 @@ size_t expand_dollar(char **value_bis, size_t incr)
         struct assignment *val = g_42sh->assignment;
         while (val != NULL)
         {
-            if (!strcmp(val->name, var_name))
+            if (val->name != NULL && var_name != NULL
+                && !strcmp(val->name, var_name))
             {
                 char *new_value = hmalloc(strlen(*value_bis) - strlen(var_name)
                                           - 1 + strlen(val->value) + 1);
@@ -55,6 +58,14 @@ size_t expand_dollar(char **value_bis, size_t incr)
                 break;
             }
             val = val->next;
+        }
+        if (val == NULL)
+        {
+            char *new_value =
+                hmalloc(strlen(*value_bis) - strlen(var_name) - 1 + 1);
+            strncpy(new_value, *value_bis, incr);
+            strcpy(new_value + incr, *value_bis + incr + strlen(var_name) + 1);
+            *value_bis = new_value;
         }
     }
 
