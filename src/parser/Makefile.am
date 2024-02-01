@@ -16,6 +16,7 @@ libparser_a_SOURCES =  \
   rule_for.c \
   funcdec.c \
   shell_command.c \
+  funcdec.c \
   pipeline.c \
   redirection.c \
   prefix.c \

@@ -6,6 +6,10 @@
 size_t expand_dollar_acc(char **value_bis, size_t incr)
 {
     char *var_name_start = *value_bis + incr + 2;
+    if (!isalnum(*var_name_start) && *var_name_start != '_' && *var_name_start != '\'' && *var_name_start != '\"')
+    {
+        return incr;
+    }
     char *var_name_end = strchr(var_name_start, '}');
     if (var_name_end != NULL)
     {

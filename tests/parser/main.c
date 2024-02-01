@@ -26,7 +26,8 @@ int main(int argc, char **argv)
         hlog("AST NULL", ERR_ERROR, NULL);
     else
     {
-		// pretty_print(g_42sh->ast);
+		pretty_print_list(g_42sh->assignment);
+		pretty_print(g_42sh->ast);
         expand(g_42sh->ast);
         pretty_print(g_42sh->ast);
     }

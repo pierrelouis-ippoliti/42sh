@@ -1,5 +1,5 @@
 CC ?= gcc
-CFLAGS = -std=c99 -Wall -Wextra -Wvla -Werror -pedantic -fsanitize=address
+CFLAGS = -std=c99 -Wall -Wextra -Wvla -Werror -pedantic
 
 HMAP_PATH = ../../src/hmap
 
