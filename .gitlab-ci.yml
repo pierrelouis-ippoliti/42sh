@@ -7,7 +7,7 @@ build-job:
   image: ubuntu:bionic
   stage: build
   script: apt update && apt upgrade -y;
-    apt install -y autoconf automake make gcc g++ libasan;
+    apt install -y autoconf automake make gcc g++ libasan6;
     autoreconf --install;
     CFLAGS="-fsanitize=address -g" ./configure;
     make
