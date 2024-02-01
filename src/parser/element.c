@@ -2,7 +2,7 @@
 
 enum parser_status element(struct lexer **lexer, struct ast_node **ast)
 {
-    hlog("PASS ELEMENT", ERR_LOG, NULL);
+    // hlog("PASS ELEMENT", ERR_LOG, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))

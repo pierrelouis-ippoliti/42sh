@@ -15,7 +15,7 @@ int exec_list(struct ast_node *ast)
         if (ast->children[i]->type == NODE_PIPELINE)
             ret = exec(ast->children[i]);
         else if (ast->children[i]->type == NODE_AND_OR)
-            ret = exec_and_or(ast->children[i], ret);
+            ret = exec_and_or(ast->children[i]);
     }
     return (ret);
 }

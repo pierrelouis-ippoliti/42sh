@@ -1,37 +1,30 @@
 #include "lexer.h"
 
-static int can_form_operator(char last, char current)
+static int can_form_operator(char last, char current, int *operators_counter)
 {
     if (last == 0)
     {
         if (current == '&' || current == '|' || current == ';' || current == '<'
             || current == '>' || current == '\n')
+        {
+            (*operators_counter)++;
             return 1;
+        }
         else
             return 0;
     }
     else
     {
-        if (last == '&' && current == '&')
+        if (*operators_counter >= 2)
+            return 0;
+        else if ((last == '&' && current == '&') || (last == '|' && current == '|') || (last == ';' && current == ';')
+                 || (last == '<' && current == '<') || (last == '>' && current == '>') || (last == '<' && current == '>')
+                 || (last == '<' && current == '&') || (last == '>' && current == '&') || (last == '<' && current == '-')
+                 || (last == '>' && current == '|'))
+        {
+            (*operators_counter)++;
             return 1;
-        else if (last == '|' && current == '|')
-            return 1;
-        else if (last == ';' && current == ';')
-            return 1;
-        else if (last == '<' && current == '<')
-            return 1;
-        else if (last == '>' && current == '>')
-            return 1;
-        else if (last == '<' && current == '>')
-            return 1;
-        else if (last == '<' && current == '&')
-            return 1;
-        else if (last == '>' && current == '&')
-            return 1;
-        else if (last == '<' && current == '-')
-            return 1;
-        else if (last == '>' && current == '|')
-            return 1;
+        }
         else
             return 0;
     }
@@ -147,6 +140,7 @@ struct lexer *token_recognition(struct lexer *lexer)
     clean_current_token(lexer);
 
     struct lexer_s s = { io_peek(lexer->input), 0, 0, 0, 0, 0 };
+    int operators_counter = 0;
 
     if (s.current == EOF)
         return handle_end_of_input(lexer);
@@ -155,9 +149,9 @@ struct lexer *token_recognition(struct lexer *lexer)
     {
         if (s.current == EOF)
             break;
-        else if (s.lp_o && !s.is_quoted && can_form_operator(s.last, s.current))
+        else if (s.lp_o && !s.is_quoted && can_form_operator(s.last, s.current, &operators_counter))
             rule_two(lexer, &s.lp_o, &s.lp_w, &s.incr);
-        else if (s.lp_o && !can_form_operator(s.last, s.current))
+        else if (s.lp_o && !can_form_operator(s.last, s.current, &operators_counter))
             break;
         else if (s.current == '\\' || s.current == '\'' || s.current == '\"')
         {
@@ -174,7 +168,7 @@ struct lexer *token_recognition(struct lexer *lexer)
                 s.is_quoted = !s.is_quoted;
             rule_four(lexer, &s.lp_o, &s.lp_w, &s.incr);
         }
-        else if (!s.is_quoted && can_form_operator(0, s.current))
+        else if (!s.is_quoted && can_form_operator(0, s.current, &operators_counter))
         {
             s.lp_o = 1;
             s.lp_w = 0;
