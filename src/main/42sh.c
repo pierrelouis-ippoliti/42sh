@@ -22,7 +22,7 @@ int init_shell(void)
     g_42sh->hmap = hmap_init();
     g_42sh->vector = vector_init(4096);
     g_42sh->ionumber = 0;
-
+	g_42sh->assignment = NULL;
     g_42sh->arg = NULL;
     g_42sh->arg_count = 0;
     g_42sh->pwd = NULL;
@@ -32,6 +32,17 @@ int init_shell(void)
 
 void free_shell(void)
 {
+	struct assignment *current = g_42sh->assignment;
+	while (current != NULL)
+	{
+    	struct assignment *next = current->next;
+    	free(current->name);
+    	free(current->value);
+    	//free(current);
+    	current = next;
+	}
+	g_42sh->assignment = NULL;
+
     ast_destroy(&g_42sh->ast);
     lexer_free(g_42sh->lexer);
     vector_destroy(g_42sh->vector);

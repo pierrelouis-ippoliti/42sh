@@ -3,9 +3,13 @@
 enum parser_status rule_until(struct lexer **lexer, struct ast_node **ast)
 {
     if (!(*lexer))
+    {
         return PARSER_LEXER_NULL;
+    }
     if (!(*ast))
+    {
         return PARSER_AST_NULL;
+    }
 
     (*ast)->type = NODE_RULE_UNTIL;
 
@@ -14,7 +18,9 @@ enum parser_status rule_until(struct lexer **lexer, struct ast_node **ast)
     struct token token = lexer_peek(*lexer);
     if ((token.type == TOKEN_WORD && strcmp(token.value, "until"))
         || token.type != TOKEN_WORD)
+    {
         return PARSER_UNEXPECTED_TOKEN;
+    }
     token = lexer_pop(*lexer);
 
     struct ast_node *ast_until = ast_create(NODE_UNTIL, NULL);
@@ -42,7 +48,7 @@ enum parser_status rule_until(struct lexer **lexer, struct ast_node **ast)
 
     struct ast_node *ast_compound_list_second =
         ast_create(NODE_COMPOUND_LIST, NULL);
-    parser_status = compound_list(lexer, ast);
+    parser_status = compound_list(lexer, &ast_compound_list_second);
     if (parser_status != PARSER_OK)
     {
         return parser_status;
