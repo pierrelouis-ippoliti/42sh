@@ -28,9 +28,9 @@ struct ast_node *expand(struct ast_node *ast)
             else if (*(value_bis + incr) == '$')
             {
                 if (*(value_bis + incr + 1) == '{')
-                	incr = expand_dollar_acc(&value_bis, incr);
+                    incr = expand_dollar_acc(&value_bis, incr);
                 else
-                 	incr = expand_dollar(&value_bis, incr);
+                    incr = expand_dollar(&value_bis, incr);
             }
             incr++;
         }

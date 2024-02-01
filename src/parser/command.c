@@ -39,7 +39,22 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
     }
     else
     {
-        parser_status = simple_command(lexer, ast);
+        if (token.type == TOKEN_WORD)
+        {
+            struct token *first_word = hmalloc(sizeof(struct token));
+            first_word->type = token.type;
+            char *valtoken = hmalloc(sizeof(char) * (strlen(token.value) + 1));
+            strcpy(valtoken, token.value);
+            first_word->value = valtoken;
+            token = lexer_pop(*lexer);
+            token = lexer_peek(*lexer);
+            if (token.type == TOKEN_WORD && !strcmp(token.value, "()"))
+                parser_status = funcdec(lexer, ast, first_word);
+            else
+                parser_status = simple_command(lexer, ast, first_word);
+        }
+        else
+            parser_status = simple_command(lexer, ast, NULL);
         return parser_status;
     }
 }

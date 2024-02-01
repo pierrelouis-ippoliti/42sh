@@ -6,6 +6,6 @@ libprettyprinter_a_SOURCES =  \
 
 libprettyprinter_a_CPPFLAGS = -I$(top_srcdir)/src
 
-libprettyprinter_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic
+libprettyprinter_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic -g -fsanitize=address
 
 noinst_LIBRARIES = libprettyprinter.a

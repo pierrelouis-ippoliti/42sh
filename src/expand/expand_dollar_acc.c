@@ -10,7 +10,7 @@ size_t expand_dollar_acc(char **value_bis, size_t incr)
     if (var_name_end != NULL)
     {
         size_t var_name_len = var_name_end - var_name_start;
-        char *var_name = malloc(var_name_len + 1);
+        char *var_name = hmalloc(var_name_len + 1);
         strncpy(var_name, var_name_start, var_name_len);
         var_name[var_name_len] = '\0';
 
@@ -19,8 +19,8 @@ size_t expand_dollar_acc(char **value_bis, size_t incr)
         {
             if (strcmp(val->name, var_name) == 0)
             {
-                char *new_value = malloc(strlen(*value_bis) - strlen(var_name)
-                                         - 3 + strlen(val->value) + 1);
+                char *new_value = hmalloc(strlen(*value_bis) - strlen(var_name)
+                                          - 3 + strlen(val->value) + 1);
                 strncpy(new_value, *value_bis, incr);
                 strcpy(new_value + incr, val->value);
                 strcpy(new_value + incr + strlen(val->value),
@@ -31,7 +31,7 @@ size_t expand_dollar_acc(char **value_bis, size_t incr)
             }
             val = val->next;
         }
-        free(var_name);
+        hfree(var_name);
     }
     return incr;
 }

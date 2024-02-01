@@ -14,6 +14,7 @@ libparser_a_SOURCES =  \
   rule_while.c \
   rule_until.c \
   rule_for.c \
+  funcdec.c \
   shell_command.c \
   pipeline.c \
   redirection.c \
@@ -22,6 +23,6 @@ libparser_a_SOURCES =  \
 
 libparser_a_CPPFLAGS = -I$(top_srcdir)/src
 
-libparser_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic
+libparser_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic -g -fsanitize=address
 
 noinst_LIBRARIES = libparser.a

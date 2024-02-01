@@ -56,3 +56,4 @@ enum parser_status and_or(struct lexer **lexer, struct ast_node **ast)
     }
     return parser_status;
 }
+
