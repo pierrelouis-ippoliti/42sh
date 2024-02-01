@@ -13,6 +13,6 @@ libvector_a_SOURCES =  \
 
 libvector_a_CPPFLAGS = -I$(top_srcdir)/src
 
-libvector_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic
+libvector_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic -g -fsanitize=address
 
 noinst_LIBRARIES = libvector.a

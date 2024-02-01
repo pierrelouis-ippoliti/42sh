@@ -6,6 +6,8 @@
 #include "../err/err.h"
 
 char *tab[] = { [NODE_PIPELINE] = "pipeline",
+                [NODE_AND_IF] = "&&",
+                [NODE_OR_IF] = "||",
                 [NODE_IF] = "if",
                 [NODE_ELIF] = "elif",
                 [NODE_ELSE] = "else",
@@ -47,7 +49,7 @@ static void _pretty_print(struct ast_node *ast, int level)
         int ionumber = *((int *)ast->value);
         printf("\033[1;34m[ionumber = \033[0m%d\033[1;34m]\n\033[0m", ionumber);
     }
-    else if (ast->type == NODE_AND_OR)
+    /*else if (ast->type == NODE_AND_OR)
     {
         short type = *((int *)ast->value);
         if (type == 0)
@@ -59,7 +61,7 @@ static void _pretty_print(struct ast_node *ast, int level)
             if (ast->children[i])
                 _pretty_print(ast->children[i], level + 2);
         }
-    }
+    }*/
     else if (ast->type == NODE_REDIRECTION)
     {
         enum redirection_type redir = *((enum redirection_type *)ast->value);

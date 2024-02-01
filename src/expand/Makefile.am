@@ -10,6 +10,6 @@ libexpand_a_SOURCES =  \
 
 libexpand_a_CPPFLAGS = -I$(top_srcdir)/src
 
-libexpand_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic
+libexpand_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic -fsanitize=address -g
 
 noinst_LIBRARIES = libexpand.a
