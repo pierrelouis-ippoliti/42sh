@@ -6,6 +6,7 @@ struct ast_node *expand(struct ast_node *ast)
     {
         char *value_bis = ast->value;
         size_t incr = 0;
+        size_t counter = 0;
 
         while (incr < strlen(value_bis) && *(value_bis + incr) != '\0')
         {
@@ -17,10 +18,9 @@ struct ast_node *expand(struct ast_node *ast)
                     apply_single_quote(&value_bis, incr);
                 else
                 {
-                    incr = expand_single_quotes(&value_bis, incr);
+                    incr = expand_single_quotes(&value_bis, incr, &counter);
                     if (incr < (strlen(value_bis) - 1) && (*(value_bis + incr) == '\'' || *(value_bis + incr) == '"'))
                         incr--;
-                    hlog("VALUE BIS: %s, %d", ERR_WARN, value_bis, incr);
                 }
             }
             else if (*(value_bis + incr) == '"')
@@ -29,10 +29,9 @@ struct ast_node *expand(struct ast_node *ast)
                     apply_double_quote(&value_bis, incr);
                 else
                 {
-                    incr = expand_double_quotes(&value_bis, incr);
+                    incr = expand_double_quotes(&value_bis, incr, &counter);
                     if (incr < (strlen(value_bis) - 1) && (*(value_bis + incr) == '"' || *(value_bis + incr) == '\''))
                         incr--;
-                    hlog("VALUE BIS: %s, %d", ERR_WARN, value_bis, incr);
                 }
             }
             else if (*(value_bis + incr) == '$')
@@ -42,6 +41,7 @@ struct ast_node *expand(struct ast_node *ast)
                 else
                     incr = expand_dollar(&value_bis, incr);
             }
+
             incr++;
         }
         ast->value = value_bis;
