@@ -190,8 +190,7 @@ execute_tests_scripts_stdin() {
 	OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
 }
 
-run_scripts_stdin()
-{
+run_scripts_stdin() {
 	for folder in $folders; do
 		if [ -d tests/$folder ]; then
 			tests=0

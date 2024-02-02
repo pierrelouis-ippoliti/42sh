@@ -8,6 +8,8 @@ int exec(struct ast_node *ast)
         return (hlog("AST is NULL\n", 2, NULL), 2);
     if (ast->type == NODE_SIMPLE_COMMAND)
         return (exec_simple_command(ast));
+    else if (ast->type == NODE_COMPOUND_LIST)
+        return (exec_compound_list(ast));
     else if (ast->type == NODE_LIST)
         return (exec_list(ast));
     else if (ast->type == NODE_PIPELINE)

@@ -29,6 +29,7 @@ char **get_args(struct ast_node *ast);
 int is_builtin(char *cmd);
 int exec_extern_command(struct ast_node *ast);
 int exec_builtin(struct ast_node *ast);
+int exec_compound_list(struct ast_node *ast);
 int exec_simple_command(struct ast_node *ast);
 int exec_list(struct ast_node *ast);
 int exec_if(struct ast_node *ast);

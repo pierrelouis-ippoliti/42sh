@@ -12,6 +12,7 @@ libexec_a_SOURCES =  \
   pipeline.c \
   negation.c \
   simple_command.c \
+  compound_list.c \
   and_or.c \
   exec.h
 

@@ -19,3 +19,5 @@ if false; then echo 'bonjour'; else echo bonsoir; #fi
 if true; then echo 'bonjour'; else echo bonsoir;
 if true; then echo 'bonjour'; else echo bonsoir
 if true; then echo bonjour else echo bonsoir;
+if true; then echo Test; echo 'lorsque'; echo la; echo 'condition du if est passee'; else echo Pas; echo 'passee'; fi;
+if false; then echo Test; echo 'lorsque'; echo la; echo 'condition du if est passee'; else echo Pas; echo 'passee'; fi;

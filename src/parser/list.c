@@ -27,7 +27,9 @@ enum parser_status list(struct lexer **lexer, struct ast_node **ast)
         {
             token = lexer_pop(*lexer);
             token = lexer_peek(*lexer);
-            if (token.type == TOKEN_WORD
+            if (token.type == TOKEN_SEMI)
+                return PARSER_UNEXPECTED_TOKEN;
+            else if (token.type == TOKEN_WORD
                 && (strcmp(token.value, "if") && strcmp(token.value, "then")
                     && strcmp(token.value, "else")
                     && strcmp(token.value, "elif")))
