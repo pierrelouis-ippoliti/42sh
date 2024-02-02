@@ -30,7 +30,7 @@ struct ast_node *expand(struct ast_node *ast)
                 else
                 {
                     incr = expand_double_quotes(&value_bis, incr);
-                    if (incr < (strlen(value_bis) - 1) && *(value_bis + incr) == '"')
+                    if (incr < (strlen(value_bis) - 1) && (*(value_bis + incr) == '"' || *(value_bis + incr) == '\''))
                         incr--;
                     hlog("VALUE BIS: %s, %d", ERR_WARN, value_bis, incr);
                 }
