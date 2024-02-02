@@ -39,7 +39,6 @@ int is_reserved_word(const char *value)
 
 enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast)
 {
-    //    hlog("PASS COMPOUND LIST", ERR_LOG, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))
@@ -56,22 +55,32 @@ enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast)
         return parser_status;
 
     token = lexer_peek(*lexer);
-    while (token.type == TOKEN_SEMI || token.type == TOKEN_NEWLINE
-           || token.type == TOKEN_AND)
-    {
-        token = lexer_pop(*lexer);
-        token = lexer_peek(*lexer);
-        while (token.type == TOKEN_NEWLINE)
-            token = lexer_pop(*lexer);
 
-        token = lexer_peek(*lexer);
-        if (token.type == TOKEN_WORD && is_reserved_word(token.value) == 0)
+    if (token.type == TOKEN_SEMI || token.type == TOKEN_NEWLINE || token.type == TOKEN_AND)
+    {
+        struct ast_node *ast_compound_list = ast_create(NODE_COMPOUND_LIST, NULL);
+        ast_add_node(&ast_compound_list, *ast);
+        *ast = ast_compound_list;
+
+        while (token.type == TOKEN_SEMI || token.type == TOKEN_NEWLINE
+            || token.type == TOKEN_AND)
         {
-            parser_status = and_or(lexer, ast);
-            if (parser_status != PARSER_OK)
-                return parser_status;
+            token = lexer_pop(*lexer);
+            token = lexer_peek(*lexer);
+            while (token.type == TOKEN_NEWLINE)
+                token = lexer_pop(*lexer);
+
+            token = lexer_peek(*lexer);
+            if (token.type == TOKEN_WORD && is_reserved_word(token.value) == 0)
+            {
+                struct ast_node *ast_and_or = ast_create(NODE_AND_OR, NULL);
+                parser_status = and_or(lexer, &ast_and_or);
+                if (parser_status != PARSER_OK)
+                    return parser_status;
+                ast_add_node(ast, ast_and_or);
+            }
+            token = lexer_peek(*lexer);
         }
-        token = lexer_peek(*lexer);
     }
 
     if (token.type == TOKEN_SEMI || token.type == TOKEN_AND)

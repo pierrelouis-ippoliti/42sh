@@ -16,6 +16,8 @@ int exec_list(struct ast_node *ast)
             ret = exec(ast->children[i]);
         else if (ast->children[i]->type == NODE_AND_OR)
             ret = exec_and_or(ast->children[i]);
+        else
+            ret = exec(ast->children[i]);
     }
     return (ret);
 }
