@@ -1,10 +1,13 @@
 ls >outfiles/a
 date >outfiles/a; ls >>outfiles>outfiles/a
-cat <outfiles/Makefile.am >outfiles/a
-cat <outfiles/Makefile.am
-cat <outfiles/pasla
 ls >cheminfaux/truc/non
 echo test >outfiles/a
+echo test > tests/a
+echo "Hello world !" > tests/a
+echo "Hello world again !" >> tests/a
+cat tests/a | grep "again"
+ls -l /repertoire_inexistant 2>&1 > tests/erreurs.txt
+ls /repertoire_inexistant > tests/sortie.txt 2> tests/erreurs_bis.txt
 echo test >outfiles/b
 echo test 2>outfiles/c
 echo lol 1>outfiles/d
