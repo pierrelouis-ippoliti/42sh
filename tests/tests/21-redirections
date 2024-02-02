@@ -8,6 +8,8 @@ echo "Hello world again !" >> tests/a
 cat tests/a | grep "again"
 ls -l /repertoire_inexistant 2>&1 > tests/erreurs.txt
 ls /repertoire_inexistant > tests/sortie.txt 2> tests/erreurs_bis.txt
+ls > tests/sortie_et_erreurs.txt 2>&1 || echo "La commande a échoué avec le code $?"
+echo 'Bonj'our' > tests/sortie_et_erreurs.txt 2>&1 || echo "La commande a échoué avec le code $?"
 echo test >outfiles/b
 echo test 2>outfiles/c
 echo lol 1>outfiles/d
