@@ -1,0 +1,2 @@
+echo "Hello world !" > outfiles/a 
+echo "Hello world again !" >> outfiles/a

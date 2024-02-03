@@ -3,12 +3,12 @@
 #include "../err/err.h"
 #include "expand.h"
 
-size_t expand_double_quotes(char **value, size_t incr)
+size_t expand_double_quotes(char **value, size_t incr, size_t *dq_counter)
 {
     char *value_copy = *value;
-    size_t dq_counter = 0;
+    *dq_counter = 0;
     size_t length = strlen(value_copy);
-    while ((*(value_copy + incr) != '\0') && (dq_counter != 2))
+    while ((*(value_copy + incr) != '\0') && (*dq_counter != 2))
     {
         if (*(value_copy + incr) == '"')
         {
@@ -20,7 +20,7 @@ size_t expand_double_quotes(char **value, size_t incr)
             }
             else
             {
-                dq_counter++;
+                (*dq_counter)++;
                 size_t incr_bis = incr;
                 while (incr_bis != (length - 1))
                 {
