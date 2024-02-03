@@ -67,7 +67,10 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
 
             return PARSER_OK;
         }
-        else if (token.type == TOKEN_WORD && !strcmp(token.value, "()"))
+        else if (token.type == TOKEN_WORD
+                 && (strstr(first_word->value, "()")
+                     || !strcmp(token.value, "()")
+                     || !strcmp(token.value, "(")))
             parser_status = funcdec(lexer, ast, first_word);
         else
             parser_status = simple_command(lexer, ast, first_word);

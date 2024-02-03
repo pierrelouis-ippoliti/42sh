@@ -3,7 +3,6 @@
 enum parser_status funcdec(struct lexer **lexer, struct ast_node **ast,
                            struct token *first_word)
 {
-    hlog("PASS HERE", ERR_ERROR, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))
@@ -17,7 +16,11 @@ enum parser_status funcdec(struct lexer **lexer, struct ast_node **ast,
     if (token.type != TOKEN_WORD)
         return PARSER_UNEXPECTED_TOKEN;
 
-    if (!strcmp(token.value, "()"))
+    if (strstr(first_word->value, "()"))
+    {
+        token = lexer_peek(*lexer);
+    }
+    else if (!strcmp(token.value, "()"))
     {
         token = lexer_pop(*lexer);
         token = lexer_peek(*lexer);
