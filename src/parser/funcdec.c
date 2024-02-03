@@ -3,6 +3,7 @@
 enum parser_status funcdec(struct lexer **lexer, struct ast_node **ast,
                            struct token *first_word)
 {
+    hlog("PASS HERE", ERR_ERROR, NULL);
     if (!(*lexer))
         return PARSER_LEXER_NULL;
     if (!(*ast))
@@ -11,9 +12,6 @@ enum parser_status funcdec(struct lexer **lexer, struct ast_node **ast,
     struct token token = *first_word;
     if (token.type != TOKEN_WORD)
         return PARSER_UNEXPECTED_TOKEN;
-
-    struct ast_node *ast_word = ast_create(NODE_WORD, token.value);
-    ast_add_node(ast, ast_word);
 
     token = lexer_peek(*lexer);
     if (token.type != TOKEN_WORD
@@ -36,5 +34,12 @@ enum parser_status funcdec(struct lexer **lexer, struct ast_node **ast,
         token = lexer_peek(*lexer);
     }
 
-    return shell_command(lexer, ast);
+    struct ast_node *ast_function = ast_create(NODE_FUNDEF, first_word);
+    enum parser_status parser_status = shell_command(lexer, &ast_function);
+    if (parser_status != PARSER_OK)
+        return parser_status;
+
+    ast_add_node(&g_42sh->func_ast, ast_function);
+
+    return PARSER_OK;
 }
