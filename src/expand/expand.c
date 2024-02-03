@@ -1,5 +1,19 @@
 #include "expand.h"
 
+static int is_valid_var_name(const char *name)
+{
+    if (!isalpha((unsigned char)*name) && *name != '_')
+        return 0;
+
+    while (*++name)
+    {
+        if (!isalnum((unsigned char)*name) && *name != '_')
+            return 0;
+    }
+
+    return 1;
+}
+
 static struct ast_node *expand_exit(struct ast_node **ast, int exit_code)
 {
     if (!exit_code)
@@ -47,10 +61,32 @@ static int __expand(struct ast_node **ast)
                 else
                 {
                     incr = expand_double_quotes(&value_bis, incr, &counter);
-                    if (incr < (strlen(value_bis) - 1) && (*(value_bis + incr) == '"' || *(value_bis + incr) == '\''))
+                    if (incr < (strlen(value_bis) - 1)
+                        && (*(value_bis + incr) == '"'
+                            || *(value_bis + incr) == '\''))
                         incr--;
                     if (*(value_bis + incr) == '"')
                         incr--;
+                }
+            }
+            else if (*(value_bis + incr) == '=')
+            {
+                char *name = strtok(value_bis, "=");
+                char *value = strtok(NULL, "=");
+                if (value && is_valid_var_name(name))
+                {
+                    name = hstrdup(name);
+                    value = hstrdup(value);
+
+                    struct assignment *new_assignment =
+                        hmalloc(sizeof(struct assignment));
+
+                    new_assignment->name = name;
+                    new_assignment->value = value;
+                    new_assignment->next = g_42sh->assignment;
+                    g_42sh->assignment = new_assignment;
+
+                    break;
                 }
             }
             else if (*(value_bis + incr) == '$')
@@ -59,6 +95,7 @@ static int __expand(struct ast_node **ast)
                     incr = expand_dollar_acc(&value_bis, incr);
                 else
                     incr = expand_dollar(&value_bis, incr);
+                incr--;
             }
 
             if (counter != 0 && counter != 2)
