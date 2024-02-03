@@ -47,8 +47,8 @@ enum parser_status funcdec(struct lexer **lexer, struct ast_node **ast,
         token = lexer_pop(*lexer);
         token = lexer_peek(*lexer);
     }
-    // if (strstr(first_word->value, "()"))
-    //     first_word->value[strlen(first_word->value) - 2] = 0;
+    if (strstr(first_word->value, "()"))
+        first_word->value[strlen(first_word->value) - 2] = 0;
     struct ast_node *ast_function = ast_create(NODE_FUNDEF, first_word->value);
     struct ast_node *ast_fct = ast_create(NODE_ROOT, NULL);
     enum parser_status parser_status = shell_command(lexer, &ast_fct);
