@@ -40,7 +40,6 @@ enum node_type
     NODE_SHELL_COMMAND,
 
     NODE_FUNDEF,
-    NODE_FUNREF,
 
     NODE_AND_IF,
     NODE_OR_IF,
