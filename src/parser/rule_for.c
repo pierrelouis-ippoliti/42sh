@@ -1,14 +1,7 @@
 #include "parser.h"
 
-enum parser_status rule_for(struct lexer **lexer, struct ast_node **ast)
+enum parser_status __rule_for(struct lexer **lexer, struct ast_node **ast)
 {
-    if (!(*lexer))
-        return PARSER_LEXER_NULL;
-    if (!(*ast))
-        return PARSER_AST_NULL;
-
-    (*ast)->type = NODE_RULE_FOR;
-
     enum parser_status parser_status = PARSER_OK;
     struct token token = lexer_peek(*lexer);
     if ((token.type == TOKEN_WORD && strcmp(token.value, "for"))
@@ -34,7 +27,6 @@ enum parser_status rule_for(struct lexer **lexer, struct ast_node **ast)
     {
         lexer_pop(*lexer);
     }
-
     token = lexer_peek(*lexer);
     if (token.type == TOKEN_WORD && strcmp(token.value, "in") == 0)
     {
@@ -55,8 +47,23 @@ enum parser_status rule_for(struct lexer **lexer, struct ast_node **ast)
         }
         lexer_pop(*lexer);
     }
+    return PARSER_OK;
+}
 
-    token = lexer_peek(*lexer);
+enum parser_status rule_for(struct lexer **lexer, struct ast_node **ast)
+{
+    if (!(*lexer))
+        return PARSER_LEXER_NULL;
+    if (!(*ast))
+        return PARSER_AST_NULL;
+
+    (*ast)->type = NODE_RULE_FOR;
+
+    enum parser_status parser_status = __rule_for(lexer, ast);
+    if (parser_status != PARSER_OK)
+        return parser_status;
+
+    struct token token = lexer_peek(*lexer);
     if ((token.type == TOKEN_WORD && strcmp(token.value, "do"))
         || token.type != TOKEN_WORD)
     {

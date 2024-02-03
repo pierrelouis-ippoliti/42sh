@@ -45,13 +45,6 @@ enum parser_status and_or(struct lexer **lexer, struct ast_node **ast)
                 return parser_status;
             ast_add_node(ast, ast_pipeline);
             token = lexer_peek(*lexer);
-
-            /*ast_add_node(&child, ch);
-            parser_status = pipeline(lexer, &ch);
-            child = ch;
-            token = lexer_peek(*lexer);
-            if (parser_status != PARSER_OK)
-                return parser_status;*/
         }
     }
     return parser_status;

@@ -1,5 +1,22 @@
 #include "parser.h"
 
+enum parser_status __rule_until(struct lexer **lexer, struct ast_node **ast)
+{
+    enum parser_status parser_status = PARSER_OK;
+    struct ast_node *ast_until = ast_create(NODE_UNTIL, NULL);
+    ast_add_node(ast, ast_until);
+
+    struct ast_node *ast_compound_list_first =
+        ast_create(NODE_COMPOUND_LIST, NULL);
+    parser_status = compound_list(lexer, &ast_compound_list_first);
+    if (parser_status != PARSER_OK)
+    {
+        return parser_status;
+    }
+    ast_add_node(ast, ast_compound_list_first);
+    return parser_status;
+}
+
 enum parser_status rule_until(struct lexer **lexer, struct ast_node **ast)
 {
     if (!(*lexer))
@@ -23,17 +40,9 @@ enum parser_status rule_until(struct lexer **lexer, struct ast_node **ast)
     }
     token = lexer_pop(*lexer);
 
-    struct ast_node *ast_until = ast_create(NODE_UNTIL, NULL);
-    ast_add_node(ast, ast_until);
-
-    struct ast_node *ast_compound_list_first =
-        ast_create(NODE_COMPOUND_LIST, NULL);
-    parser_status = compound_list(lexer, &ast_compound_list_first);
+    parser_status = __rule_until(lexer, ast);
     if (parser_status != PARSER_OK)
-    {
         return parser_status;
-    }
-    ast_add_node(ast, ast_compound_list_first);
 
     token = lexer_peek(*lexer);
     if ((token.type == TOKEN_WORD && strcmp(token.value, "do"))

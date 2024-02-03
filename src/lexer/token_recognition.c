@@ -138,6 +138,60 @@ struct lexer_s
     int lp_w; // last_part_of_word
 };
 
+int __token_recognition(struct lexer *lexer, struct lexer_s *s,
+                        int *operators_counter)
+{
+    if ((*s).current == EOF)
+        return 1;
+    else if ((*s).lp_o && !(*s).is_quoted
+             && can_form_operator((*s).last, (*s).current, operators_counter))
+        rule_two(lexer, &(*s).lp_o, &(*s).lp_w, &(*s).incr);
+    else if ((*s).lp_o
+             && !can_form_operator((*s).last, (*s).current, operators_counter))
+        return 1;
+    else if ((*s).current == '\\' || (*s).current == '\''
+             || (*s).current == '\"')
+    {
+        if ((*s).current == '\\' && (*s).is_quoted)
+        {
+            if (io_peek(lexer->input) == 't')
+            {
+                (*s).current = '\t';
+                io_pop(lexer->input);
+            }
+        }
+        else
+            (*s).is_quoted = !(*s).is_quoted;
+        rule_four(lexer, &(*s).lp_o, &(*s).lp_w, &(*s).incr);
+    }
+    else if (!(*s).is_quoted
+             && can_form_operator(0, (*s).current, operators_counter))
+    {
+        (*s).lp_o = 1;
+        (*s).lp_w = 0;
+        if (!g_42sh->vector->size)
+            rule_six(lexer, &(*s).incr);
+        else
+            return 1;
+    }
+    else if (!(*s).is_quoted && isblank((*s).current))
+    {
+        if (!(*s).last)
+            (*s).current = io_pop(lexer->input);
+        else
+            return 1;
+    }
+    else if ((*s).lp_w)
+        rule_eight(lexer, &(*s).lp_o, &(*s).lp_w, &(*s).incr);
+    else if ((*s).current == '#')
+        rule_nine(lexer, &(*s).lp_o, &(*s).lp_w);
+    else
+        rule_ten(lexer, &(*s).lp_o, &(*s).lp_w, &(*s).incr);
+    (*s).last = (*s).current;
+    (*s).current = io_peek(lexer->input);
+    return 0;
+}
+
 struct lexer *token_recognition(struct lexer *lexer)
 {
     if (!lexer)
@@ -150,57 +204,10 @@ struct lexer *token_recognition(struct lexer *lexer)
 
     if (s.current == EOF)
         return handle_end_of_input(lexer);
-
     while (1)
     {
-        if (s.current == EOF)
+        if (__token_recognition(lexer, &s, &operators_counter) == 1)
             break;
-        else if (s.lp_o && !s.is_quoted
-                 && can_form_operator(s.last, s.current, &operators_counter))
-            rule_two(lexer, &s.lp_o, &s.lp_w, &s.incr);
-        else if (s.lp_o
-                 && !can_form_operator(s.last, s.current, &operators_counter))
-            break;
-        else if (s.current == '\\' || s.current == '\'' || s.current == '\"')
-        {
-            if (s.current == '\\' && s.is_quoted)
-            {
-                int next = io_peek(lexer->input);
-                if (next == 't')
-                {
-                    s.current = '\t';
-                    io_pop(lexer->input);
-                }
-            }
-            else
-                s.is_quoted = !s.is_quoted;
-            rule_four(lexer, &s.lp_o, &s.lp_w, &s.incr);
-        }
-        else if (!s.is_quoted
-                 && can_form_operator(0, s.current, &operators_counter))
-        {
-            s.lp_o = 1;
-            s.lp_w = 0;
-            if (!g_42sh->vector->size)
-                rule_six(lexer, &s.incr);
-            else
-                break;
-        }
-        else if (!s.is_quoted && isblank(s.current))
-        {
-            if (!s.last)
-                s.current = io_pop(lexer->input);
-            else
-                break;
-        }
-        else if (s.lp_w)
-            rule_eight(lexer, &s.lp_o, &s.lp_w, &s.incr);
-        else if (s.current == '#')
-            rule_nine(lexer, &s.lp_o, &s.lp_w);
-        else
-            rule_ten(lexer, &s.lp_o, &s.lp_w, &s.incr);
-        s.last = s.current;
-        s.current = io_peek(lexer->input);
     }
     return (s.last != 0 && s.last != ' ') ? handle_last(lexer)
                                           : token_recognition(lexer);

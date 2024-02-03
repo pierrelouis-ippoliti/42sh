@@ -14,15 +14,13 @@ size_t expand_double_quotes(char **value, size_t incr, size_t *dq_counter)
         {
             if ((incr > 0) && (*(value_copy + incr - 1) == '\\'))
             {
-                hlog("BEFORE: %s", ERR_LOG, value_copy);
                 apply_double_quote(&value_copy, incr);
-                hlog("AFTER: %s with incr: %d", ERR_LOG, value_copy, incr);
             }
             else
             {
                 (*dq_counter)++;
                 size_t incr_bis = incr;
-                while (incr_bis != (length - 1))
+                while (incr_bis < (length - 1))
                 {
                     *(value_copy + incr_bis) = *(value_copy + incr_bis + 1);
                     incr_bis++;
@@ -31,6 +29,11 @@ size_t expand_double_quotes(char **value, size_t incr, size_t *dq_counter)
                 *(value_copy + length) = '\0';
                 incr--;
             }
+        }
+        else if (*(value_copy + incr) == '$')
+        {
+            incr = expand_dollar(&value_copy, incr);
+            length = strlen(value_copy);
         }
         incr++;
     }
