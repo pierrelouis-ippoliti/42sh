@@ -117,18 +117,5 @@ int main(int argc, char **argv)
         token = lexer_peek(g_42sh->lexer);
     }
     free_shell();
-
-    /*lexer_init(g_42sh->io);
-    g_42sh->ast = parse(g_42sh->lexer);
-    if (!(g_42sh->ast))
-    {
-        hlog("AST NULL", ERR_ERROR, NULL);
-        return 1;
-    }
-    g_42sh->ast = expand(g_42sh->ast);
-    if (g_42sh->prettyprinter)
-        pretty_print(g_42sh->ast);
-    int status = exec(g_42sh->ast);
-    free_shell();*/
     return status;
 }
