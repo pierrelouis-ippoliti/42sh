@@ -1,8 +1,8 @@
 #include "parser.h"
 
+#include "../ast/ast.h"
 #include "../main/shell.h"
 #include "../pretty_printer/pretty_printer.h"
-#include "../ast/ast.h"
 
 enum redirection_type convert_redir_type(enum token_type token)
 {
@@ -43,8 +43,31 @@ struct ast_node *parse(struct lexer *lexer)
         hlog("lexer null in parse() in parser.c", ERR_ERROR, NULL);
         return NULL;
     }
+
+    int current = io_peek(lexer->input);
+    while (current == '#')
+    {
+        while (current != '\n' && current != EOF)
+        {
+            current = io_pop(lexer->input);
+        }
+        current = io_peek(lexer->input);
+    }
+
     struct ast_node *ast_root = ast_create(NODE_ROOT, NULL);
     g_42sh->ast = ast_root;
-    g_42sh->ast = input(&lexer, &g_42sh->ast);
+
+    struct token next_token = lexer_peek(lexer);
+    if (next_token.type == TOKEN_EOI || next_token.type == TOKEN_NEWLINE)
+    {
+        struct ast_node *input_node = ast_create(NODE_INPUT, NULL);
+        ast_add_node(&ast_root, input_node);
+        g_42sh->ast = input_node;
+    }
+    else
+    {
+        g_42sh->ast = input(&lexer, &g_42sh->ast);
+    }
+
     return g_42sh->ast;
 }
