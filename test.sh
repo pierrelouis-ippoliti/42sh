@@ -1,1 +1,0 @@
-var=TOTO; echo "'$var'"
