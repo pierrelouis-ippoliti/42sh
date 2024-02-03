@@ -13,6 +13,8 @@ int exec_compound_list(struct ast_node *ast)
             ret = exec_simple_command(ast->children[i]);
         if (ast->children[i]->type == NODE_PIPELINE)
             ret = exec(ast->children[i]);
+        else if (ast->children[i]->type == NODE_NEGATION)
+            ret = exec(ast->children[i]);
         else if (ast->children[i]->type == NODE_AND_OR)
             ret = exec_and_or(ast->children[i]);
     }
