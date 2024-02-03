@@ -17,7 +17,7 @@ build-job:
       - src/42sh
 
 clang-format:
-  image: ubuntu:jammy
+  image: ubuntu:bionic
   stage: build
   before_script:
     - apt-get update && apt-get install -y clang-format-6.0 git-core
