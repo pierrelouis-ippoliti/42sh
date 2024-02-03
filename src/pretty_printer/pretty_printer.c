@@ -31,6 +31,7 @@ char *tab[] = { [NODE_PIPELINE] = "pipeline",
                 [NODE_UNTIL] = "until",
                 [NODE_FOR] = "for",
                 [NODE_IN] = "in",
+				[NODE_INPUT] = "input",
                 [NODE_RULE_WHILE] = "rule_while",
                 [NODE_RULE_FOR] = "rule_for",
                 [NODE_RULE_UNTIL] = "rule_until" };
