@@ -10,11 +10,11 @@ int is_func(char *cmd)
         hlog("Error func is NULL", 2, NULL);
     }
 
-    for (size_t i = 0; i < g_42sh->func_ast->children_count; i++)
-        if (g_42sh->func_ast->children[i])
+    for (size_t i = g_42sh->func_ast->children_count; i != 0; i--)
+        if (g_42sh->func_ast->children[i - 1])
         {
-            if (strcmp(cmd, g_42sh->func_ast->children[i]->value) == 0)
-                return i + 1;
+            if (strcmp(cmd, g_42sh->func_ast->children[i - 1]->value) == 0)
+                return i;
         }
     return (0);
 }
