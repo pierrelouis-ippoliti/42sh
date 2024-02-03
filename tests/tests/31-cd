@@ -27,3 +27,7 @@ cd cd ; cd cd
 ls ; cd .. ; ls ; cd -; ls
 cd --
 cd - ; ls
+unset PWD ; cd ..
+unset PWD ; cd .. ; echo $PWD
+unset OLDPWD ; cd .. ; echo $OLDPWD
+cd .. ; echo $PWD ; cd .. ; echo $OLDPWD $PWD

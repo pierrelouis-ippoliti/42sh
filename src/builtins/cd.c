@@ -23,7 +23,8 @@ int change_dir(const char *dest)
     char buffer[4096];
     if (getcwd(buffer, sizeof(buffer)) != NULL)
     {
-        ret = setenv("OLDPWD", getenv("PWD"), 1);
+        if (getenv("PWD"))
+            ret = setenv("OLDPWD", getenv("PWD"), 1);
         ret = setenv("PWD", buffer, 1);
     }
     return (ret);
