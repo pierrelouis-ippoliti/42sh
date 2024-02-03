@@ -7,6 +7,12 @@ echo hola""""""""""""
 echo hola"''''''''''"
 echo hola''''''''''''
 echo hola'""""""""""'
+var=TOTO; echo "$var"
+var=TOTO; echo "\$var"
+var=TOTO; echo "'$var'"
+var=TOTO; echo '"$var"'
+var=TOTO; echo '\"$var\"'
+var=TOTO; echo "Ceci est une \"$var"
 e"cho hola"
 echo "hola     "
 echo ""hola"
