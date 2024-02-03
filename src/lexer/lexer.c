@@ -18,7 +18,7 @@ void lexer_free(struct lexer *lexer)
 {
     if (!lexer)
         return;
-    free(lexer);
+    hfree(lexer);
 }
 
 void pretty_print_token(struct token token)
