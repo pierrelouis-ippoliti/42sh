@@ -30,5 +30,7 @@ int export_builtin(char **args);
 int unset_builtin(char **args);
 int dot(char **args);
 int nb_arg(char **args);
+int is_valid_id(char *var);
+int write_ret_export_error(char *var);
 
 #endif /* BUILTINS_H */
