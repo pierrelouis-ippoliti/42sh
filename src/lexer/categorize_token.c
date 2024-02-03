@@ -18,13 +18,6 @@ static int is_ionumber(char *token_content, struct lexer *lexer)
     return 0;
 }
 
-static int contain_parenthesis(char *token_content)
-{
-    if (!strchr(token_content, '(') || !strchr(token_content, ')'))
-        return 0;
-    return 1;
-}
-
 static int __categorize_token(char *token_content)
 {
     if (!strcmp(token_content, "&"))
@@ -71,8 +64,6 @@ int categorize_token(char *token_content, struct lexer *lexer)
         return TOKEN_EOI;
     else if (is_ionumber(token_content, lexer))
         return TOKEN_IONUMBER;
-    else if (contain_parenthesis(token_content))
-        return TOKEN_ERROR;
     else
         return TOKEN_WORD;
 }
