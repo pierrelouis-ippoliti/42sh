@@ -9,9 +9,9 @@ echo "Hello world !" > outfiles/a
 echo "Hello world again !" >> outfiles/a
 cat tests/a | grep "again"
 ls -l /repertoire_inexistant 2>&1 > outfiles/erreurs.txt
-ls /repertoire_inexistant > tests/sortie.txt 2> outfiles/erreurs_bis.txt
-ls > tests/sortie_et_erreurs.txt 2>&1 || echo "La commande a échoué avec le code $?"
-echo 'Bonjour' > tests/sortie_et_erreurs.txt 2>&1 || echo "La commande a échoué avec le code $?"
+ls /repertoire_inexistant > outfiles/sortie.txt 2> outfiles/erreurs_bis.txt
+ls > outfiles/sortie_et_erreurs.txt 2>&1 || echo "La commande a échoué avec le code $?"
+echo 'Bonjour' > outfiles/sortie_et_erreurs.txt 2>&1 || echo "La commande a échoué avec le code $?"
 echo test >outfiles/b
 echo test 2>outfiles/c
 echo lol 1>outfiles/d

@@ -62,5 +62,6 @@ int exec_pipeline(struct ast_node *ast)
             close(previous_fd);
         previous_fd = fd[0];
     }
-    return (wait_exec(pids, ast->children_count));
+    g_42sh->last_exit_status = wait_exec(pids, ast->children_count);
+    return (g_42sh->last_exit_status);
 }

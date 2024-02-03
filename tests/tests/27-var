@@ -1,11 +1,18 @@
 echo $? | echo $? | echo $?
 echo $?$
 echo $?
+echo ${?}
+echo ${UID}
+echo ${a}
+echo ${HOME}
+echo ${PWD} ${HOME}
+echo ${PWD}${HOME}
 echo $UID
 echo $HOME9
 echo $9HOME
 echo $HOME%
 echo $PWD$HOME
+echo Bonjour ${USER} !
 echo Le path de mon HOME est $HOME
 echo $USER$var\$USER$USER\$USERtest$USER
 echo $hola*

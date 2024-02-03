@@ -3,11 +3,8 @@ lib_LIBRARIES = libvector.a
 libvector_a_SOURCES =  \
   vector_init.c \
   vector_destroy.c \
-  vector_remove.c \
   vector_resize.c \
   vector_reset.c \
-  vector_print.c \
-  vector_insert.c \
   vector_append.c \
   vector.h
 
