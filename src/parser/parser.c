@@ -2,6 +2,7 @@
 
 #include "../main/shell.h"
 #include "../pretty_printer/pretty_printer.h"
+#include "../ast/ast.h"
 
 enum redirection_type convert_redir_type(enum token_type token)
 {
