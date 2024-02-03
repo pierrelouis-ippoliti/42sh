@@ -22,16 +22,22 @@ size_t expand_double_quotes(char **value, size_t incr, size_t *dq_counter)
             {
                 (*dq_counter)++;
                 size_t incr_bis = incr;
-                while (incr_bis != (length - 1))
+				hlog("teste", ERR_ERROR, NULL);
+                while (incr_bis < (length - 1))
                 {
                     *(value_copy + incr_bis) = *(value_copy + incr_bis + 1);
                     incr_bis++;
                 }
+				hlog("teste2", ERR_ERROR, NULL);
                 length--;
                 *(value_copy + length) = '\0';
                 incr--;
             }
         }
+		else if (*(value_copy + incr) == '$')
+		{
+			incr = expand_dollar(&value_copy, incr);
+		}
         incr++;
     }
     *value = value_copy;

@@ -39,8 +39,8 @@ void free_shell(void)
     while (current != NULL)
     {
         struct assignment *next = current->next;
-        free(current->name);
-        free(current->value);
+        hfree(current->name);
+        hfree(current->value);
         // free(current);
         current = next;
     }

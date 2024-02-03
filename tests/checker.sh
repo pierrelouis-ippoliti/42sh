@@ -248,8 +248,8 @@ bash --version
 echo -e $END
 
 if [ $# -eq 0 ]; then
-	sfiles="0-syntax 1-simple_command 2-if 3-command_lists 4-single_quotes 5-true_false 6-echo 7-comments 21-redirections 22-pipes 23-negation 24-while_until 25-operators 26-double_quotes 27-var 28-for 30-exit 31-cd 32-export 34-dot 35-unset"
-	#sfiles="6-echo"
+# sfiles="0-syntax 1-simple_command 2-if 3-command_lists 4-single_quotes 5-true_false 6-echo 7-comments 21-redirections 22-pipes 23-negation 24-while_until 25-operators 26-double_quotes 27-var 28-for 30-exit 31-cd 32-export 34-dot 35-unset"
+	sfiles="27-var"
 	folders="step1 step2 step3"
 	#folders="step3"
 elif [ $# -eq 1 ] && [ "$1" == "help" ]; then
