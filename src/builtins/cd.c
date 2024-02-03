@@ -21,22 +21,11 @@ int change_dir(const char *dest)
     return (ret);
 }
 
-int len_arg(char **args)
-{
-    int i = 0;
-
-    if (!args)
-        return (0);
-    while (args[i])
-        i++;
-    return (i);
-}
-
 int cd(char **args)
 {
-    int len = len_arg(args);
+    int len = nb_arg(args);
 
-    if (len == 1)
+    if (len == 0)
     {
         const char *home = getenv("HOME");
         if (home)
@@ -44,9 +33,9 @@ int cd(char **args)
         else
             return (1);
     }
-    else if (len == 2)
+    else if (len == 1)
     {
-        change_dir(args[1]);
+        return (change_dir(args[1]));
     }
     else
     {
