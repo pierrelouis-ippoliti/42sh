@@ -107,7 +107,9 @@ int main(int argc, char **argv)
             hlog("AST NULL", ERR_ERROR, NULL);
             return 2;
         }
-        g_42sh->ast = expand(g_42sh->ast);
+        g_42sh->ast = expand(&g_42sh->ast);
+        if (!(g_42sh->ast))
+            return 2;
         if (g_42sh->prettyprinter)
             pretty_print(g_42sh->ast);
         status = exec(g_42sh->ast);

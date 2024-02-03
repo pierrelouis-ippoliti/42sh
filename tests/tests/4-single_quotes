@@ -12,3 +12,8 @@ if true ';' then echo bonjour; else echo bonsoir; fi
 'echo' salut
 'echo' 'salut' ';'
 ''echo'' machin
+echo 'Bon'jour'
+'e'"c"ho "b"'o'nj'o'"u"r
+echo ''Bonjour'
+echo 'Bonjour''
+echo '''Bon'jour'''

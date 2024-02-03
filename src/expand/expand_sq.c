@@ -4,16 +4,16 @@
 #include "../err/err.h"
 #include "expand.h"
 
-size_t expand_single_quotes(char **value, size_t incr)
+size_t expand_single_quotes(char **value, size_t incr, size_t *sq_counter)
 {
     char *value_copy = *value;
-    size_t sq_counter = 0;
+    *sq_counter = 0;
     size_t length = strlen(value_copy);
-    while ((*(value_copy + incr) != '\0') && (sq_counter != 2))
+    while ((*(value_copy + incr) != '\0') && (*sq_counter != 2))
     {
         if (*(value_copy + incr) == '\'')
         {
-            sq_counter++;
+            (*sq_counter)++;
             size_t incr_bis = incr;
             while (incr_bis != (length - 1))
             {
