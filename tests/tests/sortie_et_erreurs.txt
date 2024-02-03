@@ -1,13 +1,1 @@
-Makefile
-Makefile.am
-Makefile.in
-bash_outfiles
-bin_outfiles
-checker.sh
-hmap
-infiles
-lexer
-outfiles
-parser
-report.xml
-tests
+Bonjour

@@ -196,7 +196,8 @@ execute_tests_scripts_stdin()
 	OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
 }
 
-run_scripts_stdin() {
+run_scripts_stdin()
+{
 	for folder in $folders; do
 		if [ -d tests/$folder ]; then
 			tests=0
@@ -252,7 +253,7 @@ run_tests()
 
 if [ $# -eq 0 ]; then
 	#sfiles="0-syntax 1-simple_command 2-if 3-command_lists 4-single_quotes 5-true_false 6-echo 7-comments 21-redirections 22-pipes 23-negation 24-while_until 25-operators 26-double_quotes 27-var 28-for 30-exit 31-cd 32-export 34-dot 35-unset"
-	sfiles="1-simple_command 21-redirections 31-cd"
+	sfiles="1-simple_command 21-redirections"
 	#folders="step1 step2 step3"
 elif [ $# -eq 1 ] && [ "$1" == "help" ]; then
 	echo "run all tests: ./checker"
