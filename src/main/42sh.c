@@ -112,7 +112,10 @@ int main(int argc, char **argv)
         if (!(g_42sh->ast))
             return 2;
         if (g_42sh->prettyprinter)
+        {
             pretty_print(g_42sh->ast);
+            pretty_print(g_42sh->func_ast);
+        }
         status = exec(g_42sh->ast);
         token = lexer_pop(g_42sh->lexer);
         token = lexer_peek(g_42sh->lexer);

@@ -20,5 +20,6 @@ int is_func(char *cmd)
 int exec_func(struct ast_node *ast)
 {
     int func = is_func(ast->children[0]->value);
-    return exec(g_42sh->func_ast->children[func]);
+    hlog("PASS HERE", ERR_ERROR, NULL);
+    return exec(g_42sh->func_ast->children[func]->children[0]);
 }
