@@ -4,7 +4,7 @@
 
 struct lexer *lexer_init(struct io_backend *input)
 {
-    struct lexer *lexer = malloc(sizeof(struct lexer));
+    struct lexer *lexer = hmalloc(sizeof(struct lexer));
     if (!lexer)
         return NULL;
 
