@@ -1,0 +1,5 @@
+bar() {
+    echo foobar
+}
+
+bar
