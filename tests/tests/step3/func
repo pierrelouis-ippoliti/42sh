@@ -1,4 +1,4 @@
 bar() { echo foobar; }; bar
 bar () { echo foobar; }; bar
 bar ( ) { echo foobar; }; bar
-first() { echo a; }; second { first; echo b; }; third { first; second; echo c; }; third
+first() { echo a; }; second() { first; echo b; }; third() { first; second; echo c; }; third
