@@ -14,19 +14,30 @@ enum parser_status funcdec(struct lexer **lexer, struct ast_node **ast,
         return PARSER_UNEXPECTED_TOKEN;
 
     token = lexer_peek(*lexer);
-    if (token.type != TOKEN_WORD
-        || (token.type == TOKEN_WORD && strcmp(token.value, "(")))
+    if (token.type != TOKEN_WORD)
         return PARSER_UNEXPECTED_TOKEN;
 
-    token = lexer_pop(*lexer);
-    token = lexer_peek(*lexer);
+    if (!strcmp(token.value, "()"))
+    {
+        token = lexer_pop(*lexer);
+        token = lexer_peek(*lexer);
+    }
+    else
+    {
+        if (token.type != TOKEN_WORD
+            || (token.type == TOKEN_WORD && strcmp(token.value, "(")))
+            return PARSER_UNEXPECTED_TOKEN;
 
-    if (token.type != TOKEN_WORD
-        || (token.type == TOKEN_WORD && strcmp(token.value, ")")))
-        return PARSER_UNEXPECTED_TOKEN;
+        token = lexer_pop(*lexer);
+        token = lexer_peek(*lexer);
 
-    token = lexer_pop(*lexer);
-    token = lexer_peek(*lexer);
+        if (token.type != TOKEN_WORD
+            || (token.type == TOKEN_WORD && strcmp(token.value, ")")))
+            return PARSER_UNEXPECTED_TOKEN;
+
+        token = lexer_pop(*lexer);
+        token = lexer_peek(*lexer);
+    }
 
     while (token.type == TOKEN_NEWLINE)
     {

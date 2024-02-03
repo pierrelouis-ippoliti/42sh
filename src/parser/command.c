@@ -46,8 +46,6 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
         first_word->value = valtoken;
         token = lexer_pop(*lexer);
         token = lexer_peek(*lexer);
-        hlog("first_word: %s and next_word: %s", ERR_ERROR, first_word->value,
-             token.value);
 
         char *name = strtok(first_word->value, "=");
         char *value = strtok(NULL, "=");
