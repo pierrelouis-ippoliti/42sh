@@ -6,8 +6,8 @@ stages:
 build-job:
   image: ubuntu:bionic
   stage: build
-  script: apt update && apt upgrade -y;
-    apt install -y autoconf automake make gcc g++ libasan5;
+  script: apt-get update && apt-get upgrade -y;
+    apt-get install -y autoconf automake make gcc g++ libasan5;
     autoreconf --install;
     CFLAGS="-fsanitize=address -g" ./configure;
     make
@@ -32,7 +32,7 @@ clang-format:
 moulinette:
   image: ubuntu:bionic
   stage: test
-  script: apt update && apt install -y bash coreutils bc libasan4;
+  script: apt-get update && apt-get install -y bash coreutils bc libasan4;
     cd tests;
     bash checker.sh
   artifacts:
