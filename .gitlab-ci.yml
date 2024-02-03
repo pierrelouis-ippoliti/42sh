@@ -9,7 +9,7 @@ build-job:
   script: apt-get update && apt-get upgrade -y;
     apt-get install -y autoconf automake make gcc g++ libasan5;
     autoreconf --install;
-    CFLAGS="-fsanitize=address -g" ./configure;
+    CFLAGS="-fsanitize=address -g3" ./configure;
     make
   artifacts:
     when: always
@@ -34,7 +34,7 @@ moulinette:
   stage: test
   script: apt-get update && apt-get install -y bash coreutils bc libasan6;
     cd tests;
-    bash checker.sh
+    bash checker.sh;
   artifacts:
     when: always
     paths:

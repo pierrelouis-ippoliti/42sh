@@ -29,3 +29,6 @@ src/42sh
 *.xml
 .vscode
 42sh
+*.gcno
+*.gcda
+report.html
