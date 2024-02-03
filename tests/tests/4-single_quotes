@@ -7,6 +7,9 @@ echo test ';'
 if true; then echo bonjour; else echo bonsoir; 'fi'
 'if' true ; then echo bonjour; else echo bonsoir; fi
 if true ';' then echo bonjour; else echo bonsoir; fi
+var=TOTO; echo '$var';
+var=TOTO; echo '"$var"'
+var=TOTO; echo 'Ceci est \'$var'
 'true'
 'false'
 'echo' salut
