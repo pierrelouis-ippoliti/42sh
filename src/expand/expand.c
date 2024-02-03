@@ -17,9 +17,9 @@ static int __expand(struct ast_node **ast)
     if ((*ast)->value)
     {
         char *value_bis = (*ast)->value;
-        if (!strchr(token_content, '(') || !strchr(token_content, ')'))
+        if (strchr(value_bis, '(') || strchr(value_bis, ')'))
         {
-            if (strchr(token_content, '\'') && strchr(token_content, '"'))
+            if (!strchr(value_bis, '\'') && !strchr(value_bis, '"'))
                 return 1;
         }
 
