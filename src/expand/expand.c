@@ -68,7 +68,7 @@ static int __expand(struct ast_node **ast)
                 }
             }
             else if (*(value_bis + incr) == '=')
-            {  
+            {
                 char *name = strtok(value_bis, "=");
                 char *value = strtok(NULL, "=");
                 if (value && is_valid_var_name(name))
