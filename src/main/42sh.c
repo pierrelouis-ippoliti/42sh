@@ -27,6 +27,9 @@ int init_shell(void)
     g_42sh->arg_count = 0;
     g_42sh->pwd = NULL;
     g_42sh->ifs = strdup(" \t\n");
+    struct ast_node *func_ast = ast_create(NODE_ROOT, NULL);
+    g_42sh->func_ast = func_ast;
+    g_42sh->prettyprinter = 0;
     return 1;
 }
 
@@ -54,12 +57,10 @@ void free_shell(void)
 
     free(g_42sh);
 }
-
 int main(int argc, char **argv)
 {
     if (!init_shell())
         return (hlog("Failed allocation of struct shell", ERR_ERROR, NULL), 1);
-    g_42sh->prettyprinter = 0;
 
     g_42sh->arg = argv + 1;
     g_42sh->arg_count = argc - 1;

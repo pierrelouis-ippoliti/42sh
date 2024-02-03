@@ -29,6 +29,8 @@ struct shell
     int prettyprinter;
     struct assignment *assignment;
 
+    struct ast_node *func_ast;
+
     int last_exit_status;
     char **arg;
     int arg_count;
