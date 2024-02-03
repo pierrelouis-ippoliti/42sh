@@ -14,6 +14,7 @@ libexec_a_SOURCES =  \
   simple_command.c \
   compound_list.c \
   and_or.c \
+  fundec.c \
   exec.h
 
 libexec_a_CPPFLAGS = -I$(top_srcdir)/src
