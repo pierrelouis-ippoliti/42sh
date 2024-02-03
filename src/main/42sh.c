@@ -20,7 +20,7 @@ int init_shell(void)
     if (!g_42sh)
         return 0;
     g_42sh->hmap = hmap_init();
-    g_42sh->vector = vector_init(4096);
+    g_42sh->vector = vector_init(VECTOR_DEFAULT_SIZE);
     g_42sh->ionumber = 0;
     g_42sh->assignment = NULL;
     g_42sh->arg = NULL;

@@ -12,7 +12,7 @@ struct token lexer_pop(struct lexer *lexer)
     token.value = value;
     token.type = categorize_token(value, lexer);
 
-    g_42sh->vector = vector_reset(g_42sh->vector, 4096);
+    g_42sh->vector = vector_reset(g_42sh->vector, VECTOR_DEFAULT_SIZE);
 
     return token;
 }
