@@ -20,7 +20,7 @@ int init_shell(void)
     if (!g_42sh)
         return 0;
     g_42sh->hmap = hmap_init();
-    g_42sh->vector = vector_init(4096);
+    g_42sh->vector = vector_init(VECTOR_DEFAULT_SIZE);
     g_42sh->ionumber = 0;
     g_42sh->assignment = NULL;
     g_42sh->arg = NULL;
@@ -107,7 +107,9 @@ int main(int argc, char **argv)
             hlog("AST NULL", ERR_ERROR, NULL);
             return 2;
         }
-        g_42sh->ast = expand(g_42sh->ast);
+        g_42sh->ast = expand(&g_42sh->ast);
+        if (!(g_42sh->ast))
+            return 2;
         if (g_42sh->prettyprinter)
             pretty_print(g_42sh->ast);
         status = exec(g_42sh->ast);
@@ -115,18 +117,5 @@ int main(int argc, char **argv)
         token = lexer_peek(g_42sh->lexer);
     }
     free_shell();
-
-    /*lexer_init(g_42sh->io);
-    g_42sh->ast = parse(g_42sh->lexer);
-    if (!(g_42sh->ast))
-    {
-        hlog("AST NULL", ERR_ERROR, NULL);
-        return 1;
-    }
-    g_42sh->ast = expand(g_42sh->ast);
-    if (g_42sh->prettyprinter)
-        pretty_print(g_42sh->ast);
-    int status = exec(g_42sh->ast);
-    free_shell();*/
     return status;
 }

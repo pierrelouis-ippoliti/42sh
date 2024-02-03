@@ -10,6 +10,9 @@ while false; do echo a; false;
 while ; do echo a; false; done
 while ; do; done
 while
+'while' true; do echo 'Hello world!'; done
+while true; 'do' echo 'Hello world!'; done
+while true; do echo 'Hello world!'; 'done'
 until true; do echo a; false; done
 until true; do echo a false; done
 until true; echo a; false;
@@ -22,3 +25,4 @@ until true; do echo a; false;
 until ; do echo a; false; done
 until ; do; done
 until
+count=0; until [ $count -ge 5 ]; do echo "Compteur : $count"; ((count++)); done

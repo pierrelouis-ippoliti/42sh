@@ -115,7 +115,10 @@ int exec_simple_command(struct ast_node *ast)
     {
         status[c] = init_redir(red[c]);
         if (status[c] == 0)
+        {
             hlog("Error with redirect", ERR_ERROR, NULL);
+            return (1);
+        }
         c++;
     }
     if (is_builtin(ast->children[0]->value))
