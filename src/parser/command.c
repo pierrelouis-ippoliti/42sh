@@ -37,10 +37,17 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
         }
         return parser_status;
     }
-
     else if (token.type == TOKEN_WORD)
     {
-        char *name = strtok(token.value, "=");
+        struct token *first_word = hmalloc(sizeof(struct token));
+        first_word->type = token.type;
+        char *valtoken = hmalloc(sizeof(char) * (strlen(token.value) + 1));
+        strcpy(valtoken, token.value);
+        first_word->value = valtoken;
+        token = lexer_pop(*lexer);
+        token = lexer_peek(*lexer);
+
+        char *name = strtok(first_word->value, "=");
         char *value = strtok(NULL, "=");
         if (value)
         {
@@ -55,38 +62,22 @@ enum parser_status command(struct lexer **lexer, struct ast_node **ast)
             new_assignment->next = g_42sh->assignment;
             g_42sh->assignment = new_assignment;
 
-            lexer_pop(*lexer);
-            token = lexer_peek(*lexer);
+            // lexer_pop(*lexer);
+            // token = lexer_peek(*lexer);
 
             return PARSER_OK;
         }
+        else if (token.type == TOKEN_WORD
+                 && (strstr(first_word->value, "()")
+                     || !strcmp(token.value, "()")
+                     || !strcmp(token.value, "(")))
+            parser_status = funcdec(lexer, ast, first_word);
         else
-        {
-            parser_status = simple_command(lexer, ast, NULL);
-            return parser_status;
-        }
-    }
-
-    else
-    {
-        if (token.type == TOKEN_WORD)
-        {
-            struct token *first_word = hmalloc(sizeof(struct token));
-            first_word->type = token.type;
-            char *valtoken = hmalloc(sizeof(char) * (strlen(token.value) + 1));
-            strcpy(valtoken, token.value);
-            first_word->value = valtoken;
-            token = lexer_pop(*lexer);
-            token = lexer_peek(*lexer);
-            if (token.type == TOKEN_WORD && !strcmp(token.value, "()"))
-                parser_status = funcdec(lexer, ast, first_word);
-            else
-                parser_status = simple_command(lexer, ast, first_word);
-        }
-        else
-            parser_status = simple_command(lexer, ast, NULL);
+            parser_status = simple_command(lexer, ast, first_word);
         return parser_status;
     }
+    else
+        return simple_command(lexer, ast, NULL);
 }
 
 void pretty_print_list(struct assignment *assignments)

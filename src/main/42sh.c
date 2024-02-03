@@ -27,6 +27,9 @@ int init_shell(void)
     g_42sh->arg_count = 0;
     g_42sh->pwd = NULL;
     g_42sh->ifs = strdup(" \t\n");
+    struct ast_node *func_ast = ast_create(NODE_ROOT, NULL);
+    g_42sh->func_ast = func_ast;
+    g_42sh->prettyprinter = 0;
     return 1;
 }
 
@@ -54,12 +57,10 @@ void free_shell(void)
 
     free(g_42sh);
 }
-
 int main(int argc, char **argv)
 {
     if (!init_shell())
         return (hlog("Failed allocation of struct shell", ERR_ERROR, NULL), 1);
-    g_42sh->prettyprinter = 0;
 
     g_42sh->arg = argv + 1;
     g_42sh->arg_count = argc - 1;
@@ -108,10 +109,14 @@ int main(int argc, char **argv)
             return 2;
         }
         g_42sh->ast = expand(&g_42sh->ast);
+        g_42sh->func_ast = expand(&g_42sh->func_ast);
         if (!(g_42sh->ast))
             return 2;
         if (g_42sh->prettyprinter)
+        {
             pretty_print(g_42sh->ast);
+            pretty_print(g_42sh->func_ast);
+        }
         status = exec(g_42sh->ast);
         token = lexer_pop(g_42sh->lexer);
         token = lexer_peek(g_42sh->lexer);

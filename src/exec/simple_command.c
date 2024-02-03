@@ -123,6 +123,8 @@ int exec_simple_command(struct ast_node *ast)
     }
     if (is_builtin(ast->children[0]->value))
         status_code = exec_builtin(ast);
+    else if (is_func(ast->children[0]->value))
+        status_code = exec_func(ast);
     else
         status_code = exec_extern_command(ast);
     for (size_t i = c; i > 0; i--)

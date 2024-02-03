@@ -17,6 +17,12 @@ static int __expand(struct ast_node **ast)
     if ((*ast)->value)
     {
         char *value_bis = (*ast)->value;
+        if (strchr(value_bis, '(') || strchr(value_bis, ')'))
+        {
+            if (!strchr(value_bis, '\'') && !strchr(value_bis, '"'))
+                return 1;
+        }
+
         size_t incr = 0;
         size_t counter = 0;
 

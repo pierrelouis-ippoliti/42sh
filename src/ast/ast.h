@@ -39,6 +39,8 @@ enum node_type
     NODE_SIMPLE_COMMAND,
     NODE_SHELL_COMMAND,
 
+    NODE_FUNDEF,
+
     NODE_AND_IF,
     NODE_OR_IF,
     NODE_IF,
