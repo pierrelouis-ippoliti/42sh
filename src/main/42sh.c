@@ -109,6 +109,7 @@ int main(int argc, char **argv)
             return 2;
         }
         g_42sh->ast = expand(&g_42sh->ast);
+        g_42sh->func_ast = expand(&g_42sh->func_ast);
         if (!(g_42sh->ast))
             return 2;
         if (g_42sh->prettyprinter)
