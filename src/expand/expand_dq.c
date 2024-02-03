@@ -27,8 +27,6 @@ size_t expand_double_quotes(char **value, size_t incr, size_t *dq_counter)
                 }
                 length--;
                 *(value_copy + length) = '\0';
-                // hlog("VALUE COPY SECOND: %s, %d, %d", ERR_ERROR, value_copy,
-                // incr_bis, length);
                 incr--;
             }
         }
