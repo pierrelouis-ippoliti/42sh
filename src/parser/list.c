@@ -30,9 +30,10 @@ enum parser_status list(struct lexer **lexer, struct ast_node **ast)
             if (token.type == TOKEN_SEMI)
                 return PARSER_UNEXPECTED_TOKEN;
             else if (token.type == TOKEN_WORD
-                && (strcmp(token.value, "if") && strcmp(token.value, "then")
-                    && strcmp(token.value, "else")
-                    && strcmp(token.value, "elif")))
+                     && (strcmp(token.value, "if")
+                         && strcmp(token.value, "then")
+                         && strcmp(token.value, "else")
+                         && strcmp(token.value, "elif")))
             {
                 struct ast_node *ast_and_or = ast_create(NODE_AND_OR, NULL);
                 parser_status = and_or(lexer, &ast_and_or);

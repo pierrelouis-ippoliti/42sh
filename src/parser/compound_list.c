@@ -56,14 +56,16 @@ enum parser_status compound_list(struct lexer **lexer, struct ast_node **ast)
 
     token = lexer_peek(*lexer);
 
-    if (token.type == TOKEN_SEMI || token.type == TOKEN_NEWLINE || token.type == TOKEN_AND)
+    if (token.type == TOKEN_SEMI || token.type == TOKEN_NEWLINE
+        || token.type == TOKEN_AND)
     {
-        struct ast_node *ast_compound_list = ast_create(NODE_COMPOUND_LIST, NULL);
+        struct ast_node *ast_compound_list =
+            ast_create(NODE_COMPOUND_LIST, NULL);
         ast_add_node(&ast_compound_list, *ast);
         *ast = ast_compound_list;
 
         while (token.type == TOKEN_SEMI || token.type == TOKEN_NEWLINE
-            || token.type == TOKEN_AND)
+               || token.type == TOKEN_AND)
         {
             token = lexer_pop(*lexer);
             token = lexer_peek(*lexer);

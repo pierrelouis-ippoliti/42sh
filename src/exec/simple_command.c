@@ -121,7 +121,7 @@ int exec_simple_command(struct ast_node *ast)
         }
         c++;
     }
-//    printf("is_builtin: %d\n", is_builtin(ast->children[0]->value));
+    //    printf("is_builtin: %d\n", is_builtin(ast->children[0]->value));
     if (is_builtin(ast->children[0]->value))
         status_code = exec_builtin(ast);
     else if (is_func(ast->children[0]->value))
