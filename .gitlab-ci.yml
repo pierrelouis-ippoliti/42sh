@@ -9,7 +9,7 @@ build-job:
   script: apt-get update && apt-get upgrade -y;
     apt-get install -y autoconf automake make gcc g++ libasan5;
     autoreconf --install;
-    CFLAGS="-fsanitize=address -g3 --coverage" ./configure;
+    CFLAGS="-fsanitize=address -g3" ./configure;
     make
   artifacts:
     when: always
@@ -32,10 +32,9 @@ clang-format:
 moulinette:
   image: ubuntu:jammy
   stage: test
-  script: apt-get update && apt-get install -y bash coreutils bc libasan6 gcovr;
+  script: apt-get update && apt-get install -y bash coreutils bc libasan6;
     cd tests;
     bash checker.sh;
-    gcovr
   artifacts:
     when: always
     paths:
