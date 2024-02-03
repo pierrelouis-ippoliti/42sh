@@ -1,31 +1,5 @@
 #include "builtins.h"
 
-int valid_char(char c)
-{
-    int i = 0;
-    static char *wrongs = "0123456789?*@$!%_.%#{}+";
-
-    while (wrongs[i])
-        if (c == wrongs[i++])
-            return (0);
-    return (1);
-}
-
-int write_ret_export_error(char *var)
-{
-    fprintf(stderr, "42sh: export: '%s': not a valid identifier\n", var);
-    return (0);
-}
-
-int is_valid_id(char *var)
-{
-    int i = 0;
-    while (var[i])
-        if (!valid_char(var[i++]))
-            return (write_ret_export_error(var));
-    return (1);
-}
-
 int set_empty(char *arg)
 {
     if (!is_valid_id(arg))

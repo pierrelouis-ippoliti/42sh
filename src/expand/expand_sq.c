@@ -7,7 +7,7 @@
 size_t expand_single_quotes(char **value, size_t incr, size_t *sq_counter)
 {
     char *value_copy = *value;
-    (*sq_counter) = 0;
+    *sq_counter = 0;
     size_t length = strlen(value_copy);
     while ((*(value_copy + incr) != '\0') && (*sq_counter != 2))
     {

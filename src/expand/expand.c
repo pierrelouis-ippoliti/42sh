@@ -1,10 +1,22 @@
 #include "expand.h"
 
-struct ast_node *expand(struct ast_node *ast)
+static struct ast_node *expand_exit(struct ast_node **ast, int exit_code)
 {
-    if (ast->value)
+    if (!exit_code)
+        return *ast;
+    else
     {
-        char *value_bis = ast->value;
+        hlog("Unexpected EOI while looking for a quote", ERR_ERROR, NULL);
+        ast_destroy(&(g_42sh->ast));
+        return NULL;
+    }
+}
+
+static int __expand(struct ast_node **ast)
+{
+    if ((*ast)->value)
+    {
+        char *value_bis = (*ast)->value;
         size_t incr = 0;
         size_t counter = 0;
 
@@ -19,8 +31,7 @@ struct ast_node *expand(struct ast_node *ast)
                 else
                 {
                     incr = expand_single_quotes(&value_bis, incr, &counter);
-                    if (incr < (strlen(value_bis) - 1) && (*(value_bis + incr) == '\'' || *(value_bis + incr) == '"'))
-                        incr--;
+                    incr--;
                 }
             }
             else if (*(value_bis + incr) == '"')
@@ -32,6 +43,8 @@ struct ast_node *expand(struct ast_node *ast)
                     incr = expand_double_quotes(&value_bis, incr, &counter);
                     if (incr < (strlen(value_bis) - 1) && (*(value_bis + incr) == '"' || *(value_bis + incr) == '\''))
                         incr--;
+                    if (*(value_bis + incr) == '"')
+                        incr--;
                 }
             }
             else if (*(value_bis + incr) == '$')
@@ -42,16 +55,28 @@ struct ast_node *expand(struct ast_node *ast)
                     incr = expand_dollar(&value_bis, incr);
             }
 
+            if (counter != 0 && counter != 2)
+                return 1;
+
             incr++;
         }
-        ast->value = value_bis;
+        (*ast)->value = value_bis;
     }
 
     size_t incr = 0;
-    while (incr != ast->children_count)
+    int return_code = 0;
+    while (incr != (*ast)->children_count)
     {
-        ast->children[incr] = expand(ast->children[incr]);
+        return_code = __expand(&((*ast)->children[incr]));
+        if (return_code)
+            return return_code;
         incr++;
     }
-    return ast;
+    return 0;
+}
+
+struct ast_node *expand(struct ast_node **ast)
+{
+    int return_code = __expand(ast);
+    return expand_exit(ast, return_code);
 }

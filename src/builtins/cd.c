@@ -4,7 +4,15 @@ int change_dir(const char *dest)
 {
     int ret;
     if (strcmp(dest, "-") == 0)
+    {
         ret = chdir(getenv("OLDPWD"));
+        printf("%s\n", getenv("OLDPWD"));
+        fflush(stdout);
+    }
+    else if (strcmp(dest, "--") == 0)
+    {
+        return (0);
+    }
     else
         ret = chdir(dest);
     if (ret == -1)
@@ -46,7 +54,7 @@ int cd(char **args)
     }
     else if (len == 2)
     {
-        change_dir(args[1]);
+        return (change_dir(args[1]));
     }
     else
     {

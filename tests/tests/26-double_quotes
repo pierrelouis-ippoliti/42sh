@@ -9,6 +9,9 @@ echo hola''''''''''''
 echo hola'""""""""""'
 e"cho hola"
 echo "hola     "
+echo ""hola"
+echo "hola""
+echo ""ho"la""
 echo ""hola
 echo "" hola
 echo ""             hola

@@ -8,7 +8,6 @@ struct vector *vector_resize(struct vector *vector, size_t n)
     {
         vector->data = hrealloc(vector->data, sizeof(char) * n);
         vector->capacity = n;
-        vector->size = n;
     }
     else if (vector->capacity < n)
     {

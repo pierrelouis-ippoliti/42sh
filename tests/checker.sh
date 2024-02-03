@@ -3,6 +3,7 @@ BIN="./../src/42sh"
 REF="bash --posix"
 REPORT="report.xml"
 
+
 if [ ! -f $BIN ]; then
 	echo "Binary not found"
 	ls ../src
@@ -24,7 +25,8 @@ PRT=$(echo -e "\nexit\n" | $BIN | tail -n 2 | head -n 1 | sed "s/\x1B\[[0-9;]\{1
 REMOVE_COLORS="sed s/\x1B\[[0-9;]\{1,\}[A-Za-z]//g"
 REMOVE_EXIT="grep -v exit$"
 
-execute_tests_prompt() {
+execute_tests_prompt()
+{
 	rm -rf outfiles/*
 	rm -rf bash_outfiles/*
 	BASH_OUTPUT=$(echo -e "$line" | $REF 2>/dev/null)
@@ -42,7 +44,8 @@ execute_tests_prompt() {
 	OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
 }
 
-execute_tests_string() {
+execute_tests_string()
+{
 	start=$(date +'%s.%N')
 
 	TIMEOUT_SEC=0.3
@@ -72,7 +75,8 @@ execute_tests_string() {
 	OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
 }
 
-print_test_result() {
+print_test_result()
+{
 	if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT" && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
 		echo -ne ✅
 		echo -e $GREY " $name" $END
@@ -105,7 +109,8 @@ print_test_result() {
 	fi
 }
 
-log_test_result() {
+log_test_result()
+{
 	nline=$(echo $name | sed 's/\&/\&#38;/g' | sed 's/</\&#60;/g' | sed 's/>/\&#62;/g' | sed "s/'/\&#39;/g" | sed 's/\"/\&#34;/g' | sed 's/\\/\&#92;/g')
 	if [[ "$BIN_OUTPUT" == "$BASH_OUTPUT" && "$BIN_EXITCODE" == "$BASH_EXITCODE" && -z $OUTFILES_DIFF ]]; then
 		echo '<'testcase id\=\"$tests\" classname\=\"$testsuitename\" name\=\"$nline\" time=\"$BIN_TIME\"'/>' >>$REPORT
@@ -132,7 +137,8 @@ log_test_result() {
 	fi
 }
 
-run_tests_string() {
+run_tests_string()
+{
 	for file in $sfiles; do
 		if [ -r "tests/$file" ] && [ -s "tests/$file" ]; then
 			tests=0
@@ -161,7 +167,8 @@ run_tests_string() {
 
 }
 
-execute_tests_scripts_stdin() {
+execute_tests_scripts_stdin()
+{
 	start=$(date +'%s.%N')
 
 	TIMEOUT_SEC=0.3
@@ -190,7 +197,8 @@ execute_tests_scripts_stdin() {
 	OUTFILES_DIFF=$(diff bash_outfiles bin_outfiles)
 }
 
-run_scripts_stdin() {
+run_scripts_stdin()
+{
 	for folder in $folders; do
 		if [ -d tests/$folder ]; then
 			tests=0
@@ -216,7 +224,8 @@ run_scripts_stdin() {
 	done
 }
 
-run_tests() {
+run_tests()
+{
 	rm -rf outfiles
 	rm -rf bash_outfiles
 	rm -rf bin_outfiles
@@ -243,9 +252,11 @@ run_tests() {
 
 # PROGRAM
 
+echo -e $GREY; bash --version ; echo -e $END
+
 if [ $# -eq 0 ]; then
 	#sfiles="0-syntax 1-simple_command 2-if 3-command_lists 4-single_quotes 5-true_false 6-echo 7-comments 21-redirections 22-pipes 23-negation 24-while_until 25-operators 26-double_quotes 27-var 28-for 30-exit 31-cd 32-export 34-dot 35-unset"
-	sfiles="4-single_quotes"
+	sfiles="4-single_quotes 26-double_quotes"
 	#folders="step1 step2 step3"
 elif [ $# -eq 1 ] && [ "$1" == "help" ]; then
 	echo "run all tests: ./checker"

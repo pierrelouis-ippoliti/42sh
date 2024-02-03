@@ -5,6 +5,7 @@
 
 #include "../hmap/hmap.h"
 
+#define VECTOR_DEFAULT_SIZE 128
 struct vector
 {
     size_t size;

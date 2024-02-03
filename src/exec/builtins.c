@@ -38,9 +38,6 @@ int is_builtin(char *cmd)
 
     for (int i = 0; bcmd[i]; i++)
         if (strcmp(cmd, bcmd[i]) == 0)
-        {
-            // printf("cmd vaut %s", cmd);
             return (1);
-        }
     return (0);
 }

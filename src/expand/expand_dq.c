@@ -6,8 +6,7 @@
 size_t expand_double_quotes(char **value, size_t incr, size_t *dq_counter)
 {
     char *value_copy = *value;
-    (*dq_counter) = 0;
-    // size_t dq_counter = 0;
+    *dq_counter = 0;
     size_t length = strlen(value_copy);
     while ((*(value_copy + incr) != '\0') && (*dq_counter != 2))
     {

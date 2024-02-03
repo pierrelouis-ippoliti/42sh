@@ -11,7 +11,9 @@ int _dot(char *file)
     g_42sh->ast = parse(g_42sh->lexer);
     if (!g_42sh->ast)
         return (1);
-    g_42sh->ast = expand(g_42sh->ast);
+    g_42sh->ast = expand(&g_42sh->ast);
+    if (!g_42sh->ast)
+        return (1);
     int status = exec(g_42sh->ast);
     free_shell();
     _exit(status);
